@@ -1,0 +1,11 @@
+# Tool pesanti (installabili, non da tracciare)
+tools/ghidra/
+tools/ghidra_12.2.zip
+tools/ghidra_release.json
+
+# Progetto Ghidra (binario 133MB + lock/log)
+ghidra_proj/
+
+# Output temporanei tool
+tools/*.output
+qwen_launch.log
