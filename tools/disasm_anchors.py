@@ -39,7 +39,13 @@ def main():
     for name, vaddr, span, rawptr, rawsize in sections:
         print(f"  {name:8s} vaddr={vaddr:#010x} span={span:#09x} raw={rawptr:#09x} rawsize={rawsize:#09x}")
 
-    rvas = [int(a, 16) for a in sys.argv[1:]] or [0x40BDFD0, 0x709140, 0x251C3B0]
+    # Formato arg: <RVA_hex>[@<max_insn>]  (default: stop al primo ret, max 16)
+    rvas, limits = [], {}
+    for a in (sys.argv[1:] or ["40BDFD0", "709140", "251C3B0"]):
+        r, _, n = a.partition("@")
+        rvas.append(int(r, 16))
+        if n:
+            limits[rvas[-1]] = int(n)
 
     md = Cs(CS_ARCH_X86, CS_MODE_64)
     rip_re = re.compile(r"\[rip ([+-]) (0x[0-9a-fA-F]+)\]")
@@ -50,7 +56,8 @@ def main():
         if off is None:
             print("  !! RVA non mappata in nessuna section")
             continue
-        code = data[off:off + 96]
+        max_insn = limits.get(rva, 16)
+        code = data[off:off + max_insn * 16]
         count = 0
         for insn in md.disasm(code, image_base + rva):
             extra = ""
@@ -61,7 +68,7 @@ def main():
                 extra = f"    ; rip-rel -> VA {resolved:#x} (RVA {resolved - image_base:#x})"
             print(f"  {insn.address:#x}: {insn.mnemonic:8s} {insn.op_str}{extra}")
             count += 1
-            if insn.mnemonic == "ret" or count >= 16:
+            if insn.mnemonic == "ret" or count >= max_insn:
                 break
 
 if __name__ == "__main__":

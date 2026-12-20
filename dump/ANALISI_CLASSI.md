@@ -76,13 +76,51 @@ PhysicsScene 0x28 · BattleDataCollections 0x30 · **WorldEntitiesModel 0x38** �
 3. **script.json = 230MB flat**: chiavi ScriptMethod/ScriptString/ScriptMetadata/ScriptMetadataMethod/Addresses; Address = 0x180000000+RVA (decimale)
 4. **Re-dump** a ogni update Steam (build EA caldissima, GameAssembly mod. 18/12)
 
+## 🌳 ROOT RUNTIME — WorldModel holder + static slot (T2+T4, capstone, 21/12/2026)
+
+### T2 — Radice static slot (FATTO, capstone su 0x40BDFD0/0x40BDF90)
+- `get_References` e `get_ComputedReferences` **condividono lo STESSO static slot** in `.data`: **RVA 0x74B1DE8**
+- Catena runtime: `slot = [base + 0x74B1DE8]` → `refs = [slot + 0xB8]` → References = `refs[0x0]`, ComputedReferences = `refs[0x8]`
+- Lazy-init: flag byte **0x78E02B7** (References) / **0x78E02B9** (ComputedReferences); fn init condivisa RVA **0x63CC30**
+
+### T4 — Holder di WorldModel (investigazione CHIUSA: holder opaco al managed)
+`.ctor` WorldModel @ **RVA 0x412FD80** (disasm 600 insn, `tools\out_ctor_world.txt`):
+- **Guardia lazy propria** a RVA **0x78E03A9** (`cmp byte ptr [rip+0x37b0617]`) — stessa famiglia dei flag T2; i 4 riferimenti rip-rel al byte sono a RVA 0x412a32c / 0x412a34d / 0x41302c0 / 0x41302d8
+- Chiama `RVA_GameModels_LazyInitFn` (0x63CC30) ~30 volte, poi costruisce i sub-object e li salva in `this` a 0x10…0xA0
+
+**Grafo di costruzione (15 thunk, mappati 1:1 sui field dichiarati):**
+| Sub-object | RVA ctor | Offset WorldModel |
+|------------|----------|-------------------|
+| BattleDataCollections | 0x425D230 | 0x30 |
+| **WorldEntitiesModel** | 0x41132B0 | **0x38** ⭐ |
+| PhysicsBodiesModel | 0x4199F00 | 0x40 |
+| SafeZoneWorldModel | 0x411DF50 | 0x58 |
+| OwnedVehiclesModel | 0x41956E0 | 0x60 |
+| RaycastModel | 0x4158B20 | 0x78 |
+| SphereCastModel | 0x4141F30 | 0x80 |
+| ChangeSubscribeEntityModel | 0x4227910 | 0x88 |
+| BVHTree (ctor + BuildTree Slot 4) | 0x40BC560 / 0x40B9550 | interno |
+| KinematicObjectObstacleSystem : IUpdateSystem | 0x856390 | interno |
+| BattleModeDescription.get_HitBoxesEnabled | 0x37C1970 | arg ctor RaycastModel (`bool hitBoxesEnabled`) |
+| Dictionary/Dictionary/List shared | 0x2BA84E0 / 0x2C620E0 / 0x1B56A80 | Collections interni |
+
+**Cinque dead-end sulla ricerca del holder** (chi istanzia/tiene WorldModel):
+1. Scan callers rel32 `E8` su 0x412FD80 → **0 call-site**
+2. Typed managed refs a WorldModel (10) / IWorldModel (2) → **solo dichiarazioni**, nessun holder
+3. Scan LE64 VA 0x18412FD80 in .rdata/.data → **0**
+4. Scan LE32 byte `80 FD 41 04` → **0**
+5. Scan rip-relative disp32 su tutti i target (scanner `tools\scan_rip.py`, **validato** da self-test sul guard 0x78E03A9 → 4 hit corretti) → **`total hits: 0`** (`tools\out_rip_ctor.txt`)
+
+**Verdetto T4**: WorldModel non ha holder/creator raggiungibile dal managed con call diretta o puntatore codificato in image — **è creato e detenuto dal C++ nativo** (o raggiunto solo via la catena static slot T2 e/o via Game+0xE0 → GameModel+0x10 → BattleModel → WorldModel+0x38). Per l'external reader la via pratica resta la **catena gestita nota** (BattleModel → WorldModel+0x38), non serve il holder.
+
 ## ⏭ APERTI (passano da Ghidra/live)
-- [ ] Holder di WorldModel (chi lo istanzia/tiene? non è field privato → DI container o property chain)
-- [ ] Root runtime: come risolvere GameModels static slot (Ghidra su get_References 0x40BDFD0 → `mov rax,[rip+X]`) oppure via il2cpp API/scan
-- [ ] Confermare offset `_value` = 0x18 in BasePrimitiveData<T>
+- [x] Holder di WorldModel → **T4: opaco al managed (5 dead-end verificati, scanner validato)** — vedi ROOT RUNTIME
+- [x] Root runtime: static slot GameModels → **T2: 0x74B1DE8 → +0xB8 refs** — vedi ROOT RUNTIME
+- [x] Offset `_value` = 0x18 in BasePrimitiveData<T> → **T3: CONFIRMED** (get_Value 0x709140 = `mov eax,[rcx+0x18]`)
 - [ ] Dictionary<int,T> di ROB RUN: layout .NET standard o custom? (verificare namespace in dump.cs)
-- [ ] Consumer di MoveInput (motore movimento) — Ghidra su GameAssembly.dll
+- [ ] Consumer di MoveInput (motore movimento) — Ghidra su GameAssembly.dll → T5
 - [ ] RE EAC-EOS + provider cheat (spoofer)
+- [ ] Conferma incrociata T4/T5 con xref Ghidra (import in corso: `ghidra_proj\import.log`)
 
 ## 🗂 ARTIFACTS
 | File | Contenuto |

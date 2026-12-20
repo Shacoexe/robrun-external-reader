@@ -1,0 +1,60 @@
+--- 0x856390 @line 15733
+    CLASS: public class KinematicObjectObstacleSystem : IUpdateSystem // TypeDefIndex: 447
+    public void .ctor(PhysicsSceneModel physicsSceneModel, PhysicsLinkedListData<KinematicVsCharacterSpecialCollisionData> kinematicVsCharacterSpecialCollisions, PhysicsLinkedListData<KinematicVsVehicleSpecialCollisionData> kinematicVsVehicleSpecialCollisions) { }
+    
+--- 0x37C1970 @line 63815
+    CLASS: public class BattleModeDescription : MyEnumItem // TypeDefIndex: 1244
+    public bool get_HitBoxesEnabled() { }
+    
+--- 0x40B9550 @line 145160
+    CLASS: public class BVHTree : IBVHTree // TypeDefIndex: 3327
+    public BVHTreeData BuildTree(int capacity) { }
+    
+--- 0x40BC560 @line 145292
+    CLASS: public class BVHTree : IBVHTree // TypeDefIndex: 3327
+    public void .ctor() { }
+    
+--- 0x411DF50 @line 150993
+    CLASS: public class SafeZoneWorldModel // TypeDefIndex: 3353
+    public void .ctor(PhysicsSceneModel physicsSceneModel, WorldEntitiesModel worldEntitiesModel, PhysicsBodiesModel physicsBodiesModel, SphereCastModel sphereCastModel, RaycastModel raycastModel) { }
+    
+--- 0x41132B0 @line 152376
+    CLASS: public class WorldEntitiesModel // TypeDefIndex: 3364
+    public void .ctor() { }
+    
+--- 0x4141F30 @line 158864
+    CLASS: public class SphereCastModel // TypeDefIndex: 3504
+    public void .ctor(PhysicsBodiesModel physicsBodiesModel, IBroadPhaseCallback broadPhaseCallback) { }
+    
+--- 0x4158B20 @line 163200
+    CLASS: public class RaycastModel // TypeDefIndex: 3600
+    public void .ctor(PhysicsSceneModel physicsSceneModel, PhysicsBodiesModel physicsBodiesModel, bool hitBoxesEnabled) { }
+    
+--- 0x4199F00 @line 170403
+    CLASS: public class PhysicsBodiesModel // TypeDefIndex: 3754
+    public void .ctor() { }
+    }
+--- 0x41956E0 @line 170848
+    CLASS: public class OwnedVehiclesModel // TypeDefIndex: 3766
+    public void .ctor() { }
+    }
+--- 0x4227910 @line 186274
+    CLASS: public class ChangeSubscribeEntityModel // TypeDefIndex: 4140
+    public void .ctor(WorldEntitiesModel worldEntitiesModel, InteractRaycastModel interactRaycastModel) { }
+    
+--- 0x425D230 @line 195736
+    CLASS: public class BattleDataCollections : IBattleDataCollections // TypeDefIndex: 4308
+    public void .ctor() { }
+    }
+--- 0x2BA84E0 @line 732891
+    CLASS: public class Dictionary<TKey, TValue> : IDictionary<TKey, TValue>, ICollection<KeyValuePair<TKey, TValue>>, IEnumerable<KeyValuePair<TKey, TValue>>, IEnumerable, IDictionary, ICollection, IReadOnlyDictionary<TKey, TValue>, IReadOnlyCollection<KeyValuePair<TKey, TValue>>, ISerializable, IDeserializationCallback // TypeDefIndex: 13672
+    |-Dictionary<object, AsyncOperationHandle<object>>..ctor
+    |-Dictionary<object, Nullable<Int32Enum>>..ctor
+--- 0x2C620E0 @line 733524
+    CLASS: public class Dictionary<TKey, TValue> : IDictionary<TKey, TValue>, ICollection<KeyValuePair<TKey, TValue>>, IEnumerable<KeyValuePair<TKey, TValue>>, IEnumerable, IDictionary, ICollection, IReadOnlyDictionary<TKey, TValue>, IReadOnlyCollection<KeyValuePair<TKey, TValue>>, ISerializable, IDeserializationCallback // TypeDefIndex: 13672
+    |-Dictionary<PhysicsBodyId, int>..ctor
+    |
+--- 0x1B56A80 @line 763402
+    CLASS: public class List<T> : IList<T>, ICollection<T>, IEnumerable<T>, IEnumerable, IList, ICollection, IReadOnlyList<T>, IReadOnlyCollection<T> // TypeDefIndex: 13693
+    |-List<AsyncOperationHandle<object>>..ctor
+    |-List<DataPoint<int>>..ctor
