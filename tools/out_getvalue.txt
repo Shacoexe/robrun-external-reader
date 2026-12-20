@@ -1,0 +1,24 @@
+ImageBase: 0x180000000  Sections:
+  .text    vaddr=0x00001000 span=0x0706e00 raw=0x0000400 rawsize=0x0706e00
+  il2cpp   vaddr=0x00708000 span=0x563ce00 raw=0x0707200 rawsize=0x563ce00
+  .rdata   vaddr=0x05d45000 span=0x152d800 raw=0x5d44000 rawsize=0x152d800
+  .data    vaddr=0x07273000 span=0x092a160 raw=0x7271800 rawsize=0x0657a00
+  .pdata   vaddr=0x07b9e000 span=0x041ae00 raw=0x78c9200 rawsize=0x041ae00
+  .tls     vaddr=0x07fb9000 span=0x0000200 raw=0x7ce4000 rawsize=0x0000200
+  .fptable vaddr=0x07fba000 span=0x0000200 raw=0x7ce4200 rawsize=0x0000200
+  .reloc   vaddr=0x07fbb000 span=0x0235600 raw=0x7ce4400 rawsize=0x0235600
+
+=== RVA 0x709140 (VA 0x180709140) -> file off 0x708340 ===
+  0x180709140: mov      eax, dword ptr [rcx + 0x18]
+  0x180709143: ret      
+
+=== RVA 0x251c3b0 (VA 0x18251c3b0) -> file off 0x251b5b0 ===
+  0x18251c3b0: mov      dword ptr [rcx + 0x18], edx
+  0x18251c3b3: mov      rcx, qword ptr [rcx + 0x20]
+  0x18251c3b7: test     rcx, rcx
+  0x18251c3ba: je       0x18251c3cb
+  0x18251c3bc: mov      rax, qword ptr [rcx + 0x18]
+  0x18251c3c0: mov      rdx, qword ptr [rcx + 0x28]
+  0x18251c3c4: mov      rcx, qword ptr [rcx + 0x40]
+  0x18251c3c8: jmp      rax
+  0x18251c3cb: ret      

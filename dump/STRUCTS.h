@@ -22,6 +22,13 @@ constexpr uint32_t RVA_HealthModel_SetHealth  = 0x41DF4E0;
 constexpr uint32_t RVA_FireModel_Start        = 0x4213A20;
 constexpr uint32_t RVA_FireModel_Stop         = 0x4213A70;
 constexpr uint32_t RVA_GameModels_get_References = 0x40BDFD0; // per RE: legge static slot → root References
+constexpr uint32_t RVA_GameModels_get_ComputedReferences = 0x40BDF90;
+
+// ✅ T2 NOTTE 20/12 — static slot GameModels (capstone su 0x40BDFD0/0x40BDF90, VERIFICATO)
+constexpr uint32_t RVA_GameModels_StaticSlot        = 0x74B1DE8; // .data: puntatore all'istanza GameModels
+constexpr uint32_t RVA_GameModels_InitFlag_Refs     = 0x78E02B7; // byte flag lazy-init References
+constexpr uint32_t RVA_GameModels_InitFlag_CRefs    = 0x78E02B9; // byte flag lazy-init ComputedReferences
+constexpr uint32_t RVA_GameModels_LazyInitFn        = 0x63CC30;  // fn init condivisa (chiamata da entrambi i getter)
 
 // TypeDefIndex (per scansione metadati/runtime)
 constexpr uint16_t TID_HealthModel            = 3946;
@@ -40,17 +47,20 @@ constexpr uint16_t TID_GameModel              = 27673; // IDevelopGameModel
 // IPrimitiveData<T> / BasePrimitiveData<T>  (doppia indirezione sul valore)
 //
 // Il dumper v39 riporta TUTTI i campi a 0x0 (quirk generici fully-shared).
-// Layout atteso (header Il2Cpp standard, da VERIFICARE in Ghidra su
-// BasePrimitiveData<int>::get_Value o get/set di NullablePrimitiveData<T>):
+// ✅ T3 NOTTE 20/12 — CONFIRMATO via capstone (BasePrimitiveData<int>):
+//   get_Value  RVA 0x709140:   mov eax,[rcx+0x18]; ret
+//   set_Value  RVA 0x251C3B0:  mov [rcx+0x18],edx (+ invoke delegate Changed via [rcx+0x20])
+//   ctor RVA 0x7088B0: arg stored a [rbx+0x10] = _serializer, tail-jmp ctor base.
+//   → _value @ 0x18 CONFIRMED (dword/int32), Changed handler delegate @ 0x20.
 // ---------------------------------------------------------------------------
 struct BasePrimitiveData /*<T>*/ {
     void* _vtable;       // 0x00 klass
     void* _monitor;      // 0x08
     void* _serializer;   // 0x10  IPrimitiveSerializer<T>*
-    // T _value;          // 0x18  <== ⚠ OFFSET DA CONFERMARE (int qui)
+    // T _value;          // 0x18  <== ✅ T3 CONFIRMED (int qui)
     void* _changed;      // 0x20  PrimitiveDataProviderChangedHandler (delegate)
 };
-constexpr uint32_t OFF_PrimitiveData_Value = 0x18; // ⚠ da verificare live/RE
+constexpr uint32_t OFF_PrimitiveData_Value = 0x18; // ✅ T3 confermato (capstone, get_Value 0x709140)
 
 // Lettura health (doppia indirezione):
 //   healthModel = *(void**)((char*)privateModel + 0x1B0)
@@ -211,8 +221,21 @@ struct WorldEntitiesModel {
 
 // ---------------------------------------------------------------------------
 // GameModels  (static class, TID 3335) — ROOT bootstrap
-// static field References @0x0, ComputedReferences @0x8 (slot statici)
-// get_References RVA 0x40BDFD0: in Ghidra → mov rax,[rip+X] → offset static slot
+// ✅ T2 NOTTE 20/12 (capstone, verificato su GameAssembly.dll):
+//   entrambi i getter condividono LO STESSO static slot in .data:
+//     GameModels obj = *(void**)(GAMEASSEMBLY_BASE + 0x74B1DE8)
+//   get_References (0x40BDFD0):
+//     lazy-init (flag byte RVA 0x78E02B7, fn 0x63CC30)
+//     → obj → [+0xB8] → [+0x0]  = References
+//   get_ComputedReferences (0x40BDF90):
+//     flag 0x78E02B9 → obj → [+0xB8] → [+0x8] = ComputedReferences
+//   (= blob references: References @ +0x0, ComputedReferences @ +0x8)
+//
+//  CATENA RUNTIME EXTERNAL READER (T2):
+//    slot = *(uintptr_t*)(GameAssembly_base + 0x74B1DE8)   // modulo caricato: base reale
+//    refs = *(void**)((char*)slot + 0xB8)
+//    References          = *(void**)refs          // +0x0
+//    ComputedReferences  = *(void**)((char*)refs + 0x8)
 // ---------------------------------------------------------------------------
 struct GameModelsStatics {
     void* References;                    // static slot 0x0
@@ -239,8 +262,8 @@ struct GameModel {
 // CATENA COMPLETA (bootstrap → ESP)
 // ---------------------------------------------------------------------------
 //
-// [ROOT — TODO Ghidra/live]  GameModels (static, RVA get_References 0x40BDFD0)
-//   oppure: istance classe Game → Game+0xE0 GameModel
+// [ROOT ✅ T2 capstone]  static slot RVA 0x74B1DE8 → GameModels obj → +0xB8 → blob refs
+//   (alternativa: istanza classe Game → Game+0xE0 GameModel — holder TODO T4)
 //
 // GameModel+0x10  → BattleModel
 // BattleModel+0x18 → BattleConnectionModel  (+0x30 _entityId = EntityId locale)
@@ -249,7 +272,7 @@ struct GameModel {
 // WorldEntitiesModel+0x18 → Dictionary<int, BattleCharacterModel>  (_battleCharacters)
 //
 // BattleCharacterModel+0x10 → PrivateModel → +0x1B0 Health (HealthModel)
-// HealthModel+0x10 → IPrimitiveData<int> → +0x18 _value (⚠ confermare) = HP
+// HealthModel+0x10 → IPrimitiveData<int> → +0x18 _value (✅ T3 confermato) = HP
 // BattleCharacterModel+0xC0 → FireModel (+0x10 _isFiring)
 // BattleCharacterModel+0xF0 → IsDead (IPrimitiveModel<bool>)
 // BattleCharacterModel+0x110 → DamageImmuneModel ⭐

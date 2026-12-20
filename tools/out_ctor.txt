@@ -1,0 +1,27 @@
+ImageBase: 0x180000000  Sections:
+  .text    vaddr=0x00001000 span=0x0706e00 raw=0x0000400 rawsize=0x0706e00
+  il2cpp   vaddr=0x00708000 span=0x563ce00 raw=0x0707200 rawsize=0x563ce00
+  .rdata   vaddr=0x05d45000 span=0x152d800 raw=0x5d44000 rawsize=0x152d800
+  .data    vaddr=0x07273000 span=0x092a160 raw=0x7271800 rawsize=0x0657a00
+  .pdata   vaddr=0x07b9e000 span=0x041ae00 raw=0x78c9200 rawsize=0x041ae00
+  .tls     vaddr=0x07fb9000 span=0x0000200 raw=0x7ce4000 rawsize=0x0000200
+  .fptable vaddr=0x07fba000 span=0x0000200 raw=0x7ce4200 rawsize=0x0000200
+  .reloc   vaddr=0x07fbb000 span=0x0235600 raw=0x7ce4400 rawsize=0x0235600
+
+=== RVA 0x7088b0 (VA 0x1807088b0) -> file off 0x707ab0 ===
+  0x1807088b0: mov      qword ptr [rsp + 8], rbx
+  0x1807088b5: push     rdi
+  0x1807088b6: sub      rsp, 0x20
+  0x1807088ba: mov      rdi, rdx
+  0x1807088bd: mov      rbx, rcx
+  0x1807088c0: xor      edx, edx
+  0x1807088c2: call     0x180711280
+  0x1807088c7: lea      rcx, [rbx + 0x10]
+  0x1807088cb: mov      qword ptr [rbx + 0x10], rdi
+  0x1807088cf: mov      rdx, rdi
+  0x1807088d2: mov      rbx, qword ptr [rsp + 0x30]
+  0x1807088d7: add      rsp, 0x20
+  0x1807088db: pop      rdi
+  0x1807088dc: jmp      0x18063bf60
+  0x1807088e1: int3     
+  0x1807088e2: int3     
