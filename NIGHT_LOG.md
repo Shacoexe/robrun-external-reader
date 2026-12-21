@@ -95,4 +95,12 @@
 - Esito: FATTO (compile check nel batch (e) finale)
 - Dettaglio: chain: ResolveGameModels → HexDumpChain → FindWorldModel (scan blob, stdout soppresso) → ResolveWorldEntities (+0x38 → +0x18) → PrintEntities (count/freeList/len + prime 5 entry id/hp). PrintEntities ora referenziata → C4505 rimosso legittimamente.
 - File toccati: `external_reader\main.cpp`
+- Commit: 2698a7f
+
+## [~14:52] T7(e) — rebuild finale Release|x64: 0 errori / 0 warning — FATTO
+
+- Azione: MSBuild `/t:Rebuild /v:m` su `external_reader.sln` Release|x64 (toolset v145) → log `tools\out_t7e_msbuild.txt`; findstr `error warning C4 C5 ->` sul log.
+- Esito: **FATTO — 0 errori / 0 warning** (findstr matcha solo la riga `external_reader.vcxproj -> …\x64\Release\external_reader.exe`). Exe aggiornato: **28,160 byte, 12/21/2026 14:52**. Criterio T7(e) ✅.
+- Dettaglio: T7 completo — (c)+(d) `d728960`, (b) `52e24f7`, (a) `2698a7f`, (e) questo commit. Exe live-ready: proximo passo = test live smurf (utente): `external_reader.exe [pid]` → verificare base ≠ preferred, slot 0x74B1DE8 valido, holder WorldModel trovato, entity count > 0, HP coerenti.
+- File toccati: `NIGHT_REPORT2.md`, `NIGHT_LOG.md`
 - Commit: (commit successivo)
