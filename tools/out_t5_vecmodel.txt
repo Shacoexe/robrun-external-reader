@@ -1,0 +1,78 @@
+155703: public class VectorInputModel // TypeDefIndex: 3422
+155704: {
+155705: 	// Fields
+155706: 	private float _x; // 0x10
+155707: 	private float _y; // 0x14
+155708: 	private bool _contains; // 0x18
+155709: 
+155710: 	// Properties
+155711: 	public float X { get; }
+155712: 	public float Y { get; }
+155713: 	public bool Contains { get; }
+155714: 
+155715: 	// Methods
+155716: 
+155717: 	// RVA: 0x793110 Offset: 0x792310 VA: 0x180793110
+155718: 	public float get_X() { }
+155719: 
+155720: 	// RVA: 0x793120 Offset: 0x792320 VA: 0x180793120
+155721: 	public float get_Y() { }
+155722: 
+155723: 	// RVA: 0x8D1410 Offset: 0x8D0610 VA: 0x1808D1410
+155724: 	public bool get_Contains() { }
+155725: 
+155726: 	// RVA: 0x4149F50 Offset: 0x4149150 VA: 0x184149F50
+155727: 	public void Set(float x, float y) { }
+155728: 
+155729: 	// RVA: 0x4149F40 Offset: 0x4149140 VA: 0x184149F40
+155730: 	public void Clear() { }
+155731: 
+155732: 	// RVA: 0x708710 Offset: 0x707910 VA: 0x180708710
+155733: 	public void .ctor() { }
+155734: }
+155735: 
+155736: // Namespace: Models.Models.UserRegion
+155737: public class UserRegionModel // TypeDefIndex: 3423
+155738: {
+155739: 	// Fields
+155740: 	private readonly IPrimitiveData<bool> _isJoining; // 0x10
+155741: 	private readonly IPrimitiveData<bool> _isLeaving; // 0x18
+155742: 	private readonly IPrimitiveData<bool> _isDataInRegion; // 0x20
+155743: 	private readonly IPrimitiveData<RegionClusterDescription> _region; // 0x28
+155744: 	private readonly IPrimitiveData<long> _leaveRegionCooldownTs; // 0x30
+155745: 	private readonly IPrimitiveData<long> _connectRegionCooldownEndTs; // 0x38
+155746: 	[CompilerGenerated]
+155747: 	private readonly RegionConnectionModel <RegionConnectionModel>k__BackingField; // 0x40
+155748: 
+155749: 	// Properties
+155750: 	public RegionConnectionModel RegionConnectionModel { get; }
+155751: 	public bool CanPerformInRegionActions { get; }
+155752: 	public bool CanPerformNotInRegionActions { get; }
+155753: 	public bool IsInProcess { get; }
+155754: 	public bool IsJoining { get; }
+155755: 	public bool IsLeaving { get; }
+155756: 	public RegionClusterDescription Region { get; }
+155757: 	private bool HasRegion { get; }
+155758: 	public bool IsInRegion { get; }
+155759: 	public bool IsDataInRegion { get; }
+155760: 	public long LeaveRegionCooldownTs { get; set; }
+155761: 	public long ConnectRegionCooldownEndTs { get; }
+155762: 
+155763: 	// Methods
+155764: 
+155765: 	// RVA: 0x4149970 Offset: 0x4148B70 VA: 0x184149970
+155766: 	public void .ctor(UserCommonPartData commonPart, UserClientPartData clientPart, IPrimitiveData<bool> isDataInRegion) { }
+155767: 
+155768: 	[CompilerGenerated]
+155769: 	// RVA: 0x7481A0 Offset: 0x7473A0 VA: 0x1807481A0
+155770: 	public RegionConnectionModel get_RegionConnectionModel() { }
+155771: 
+155772: 	// RVA: 0x4149A80 Offset: 0x4148C80 VA: 0x184149A80
+155773: 	public bool get_CanPerformInRegionActions() { }
+155774: 
+155775: 	// RVA: 0x4149AB0 Offset: 0x4148CB0 VA: 0x184149AB0
+155776: 	public bool get_CanPerformNotInRegionActions() { }
+155777: 
+155778: 	// RVA: 0x4149C40 Offset: 0x4148E40 VA: 0x184149C40
+155779: 	public bool get_IsInProcess() { }
+155780: 

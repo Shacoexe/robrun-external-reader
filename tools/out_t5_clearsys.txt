@@ -1,0 +1,21 @@
+14990: public class ClearMoveInputSystem : System<VectorInputModel> // TypeDefIndex: 406
+14991: {
+14992: 	// Methods
+14993: 
+14994: 	// RVA: 0x3869340 Offset: 0x3868540 VA: 0x183869340 Slot: 7
+14995: 	protected override void Tick(ITick tick) { }
+14996: 
+14997: 	// RVA: 0x38693B0 Offset: 0x38685B0 VA: 0x1838693B0
+14998: 	public void .ctor() { }
+14999: }
+15000: 
+15001: // Namespace: Models.Systems
+15002: public class ClearTriggersEventsSystem : IUpdateSystem // TypeDefIndex: 407
+15003: {
+15004: 	// Fields
+15005: 	private readonly ITriggersEventsModel _triggersEvents; // 0x10
+15006: 
+15007: 	// Methods
+15008: 
+15009: 	// RVA: 0x7088B0 Offset: 0x707AB0 VA: 0x1807088B0
+15010: 	public void .ctor(ITriggersEventsModel triggersEvents) { }

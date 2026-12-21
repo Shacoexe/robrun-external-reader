@@ -1,0 +1,46 @@
+15845: public class MoveDirectionSystem : System<ValueTuple<BattleCharacterConfig, VectorInputModel, IMoveDirectionModel, ITransformModel>> // TypeDefIndex: 453
+15846: {
+15847: 	// Fields
+15848: 	private const float _eps = 0.01;
+15849: 
+15850: 	// Methods
+15851: 
+15852: 	// RVA: 0x3875130 Offset: 0x3874330 VA: 0x183875130 Slot: 7
+15853: 	protected override void Tick(ITick tick) { }
+15854: 
+15855: 	// RVA: 0x3875470 Offset: 0x3874670 VA: 0x183875470
+15856: 	public void .ctor() { }
+15857: }
+15858: 
+15859: // Namespace: Models.Systems
+15860: public class PhysicsDebugClientNotPredictedCollectSubTickTransformSystem : IUpdateSystem // TypeDefIndex: 454
+15861: {
+15862: 	// Fields
+15863: 	private readonly PhysicsSceneModel _physicsSceneModel; // 0x10
+15864: 	private readonly List<CarModel> _notPredictedCars; // 0x18
+15865: 	private readonly List<HelicopterModel> _notPredictedHelicopters; // 0x20
+15866: 	private readonly List<BattleCharacterModel> _notPredictedBattleCharacters; // 0x28
+15867: 	private readonly List<KinematicObjectsControllerModel> _notPredictedKinematicObjectsControllers; // 0x30
+15868: 	private readonly PhysicsDebugEnabledModel _physicsDebugEnabledModel; // 0x38
+15869: 	private readonly IPhysicsDebugModel _physicsDebugModel; // 0x40
+15870: 
+15871: 	// Methods
+15872: 
+15873: 	// RVA: 0x873A10 Offset: 0x872C10 VA: 0x180873A10
+15874: 	public void .ctor(PhysicsSceneModel physicsSceneModel, List<CarModel> notPredictedCars, List<HelicopterModel> notPredictedHelicopters, List<BattleCharacterModel> notPredictedBattleCharacters, List<KinematicObjectsControllerModel> notPredictedKinematicObjectsControllers, PhysicsDebugEnabledModel physicsDebugEnabledModel, IPhysicsDebugModel physicsDebugModel) { }
+15875: 
+15876: 	// RVA: 0x38754B0 Offset: 0x38746B0 VA: 0x1838754B0 Slot: 4
+15877: 	public void Update(ITick tick) { }
+15878: }
+15879: 
+15880: // Namespace: Models.Systems
+15881: public class PhysicsDebugClientNotPredictedVehiclesSpringStateSystem : IUpdateSystem // TypeDefIndex: 455
+15882: {
+15883: 	// Fields
+15884: 	private readonly List<CarModel> _notPredictedCars; // 0x10
+15885: 	private readonly List<HelicopterModel> _notPredictedHelicopters; // 0x18
+15886: 	private readonly PhysicsDebugEnabledModel _physicsDebugEnabledModel; // 0x20
+15887: 	private readonly IPhysicsDebugModel _physicsDebugModel; // 0x28
+15888: 
+15889: 	// Methods
+15890: 

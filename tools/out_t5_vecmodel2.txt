@@ -1,0 +1,36 @@
+=== hit 1 @ riga 155703 ===
+155671: 	public RadioStationModel get_RadioStation() { }
+155672: 
+155673: 	[CompilerGenerated]
+155674: 	// RVA: 0x851F00 Offset: 0x851100 VA: 0x180851F00
+155675: 	public VehicleDirtLevelModel get_DirtLevel() { }
+155676: 
+155677: 	[CompilerGenerated]
+155678: 	// RVA: 0x851E60 Offset: 0x851060 VA: 0x180851E60
+155679: 	public ClanBattleVehicleTeamOwnerModel get_ClanBattleTeamOwner() { }
+155680: 
+155681: 	[CompilerGenerated]
+155682: 	// RVA: 0x414B3F0 Offset: 0x414A5F0 VA: 0x18414B3F0
+155683: 	public float get_VerticalDistanceFromPivotToGroundInRest() { }
+155684: 
+155685: 	[CompilerGenerated]
+155686: 	// RVA: 0x414B400 Offset: 0x414A600 VA: 0x18414B400
+155687: 	public float get_VerticalLocalCenterFromGroundInRestRelativeToPivot() { }
+155688: 
+155689: 	[CompilerGenerated]
+155690: 	// RVA: 0x8520A0 Offset: 0x8512A0 VA: 0x1808520A0
+155691: 	public BreachStateEntityModel get_TrunkBreachModel() { }
+155692: 
+155693: 	[CompilerGenerated]
+155694: 	// RVA: 0x851E80 Offset: 0x851080 VA: 0x180851E80
+155695: 	public IHitBoxAccessModel get_HitBoxAccess() { }
+155696: 
+155697: 	[CompilerGenerated]
+155698: 	// RVA: 0x851E90 Offset: 0x851090 VA: 0x180851E90
+155699: 	public VehicleTickDataModel get_TickData() { }
+155700: }
+155701: 
+155702: // Namespace: Models.Models.VectorInput
+155703: public class VectorInputModel // TypeDefIndex: 3422
+
+-- total hits: 1

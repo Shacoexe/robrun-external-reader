@@ -113,12 +113,61 @@ PhysicsScene 0x28 · BattleDataCollections 0x30 · **WorldEntitiesModel 0x38** �
 
 **Verdetto T4**: WorldModel non ha holder/creator raggiungibile dal managed con call diretta o puntatore codificato in image — **è creato e detenuto dal C++ nativo** (o raggiunto solo via la catena static slot T2 e/o via Game+0xE0 → GameModel+0x10 → BattleModel → WorldModel+0x38). Per l'external reader la via pratica resta la **catena gestita nota** (BattleModel → WorldModel+0x38), non serve il holder.
 
+## 🏃 MOVIMENTO — VectorInputModel + consumer MoveInput (T5, capstone, 21/12/2026)
+
+**Modello**: `VectorInputModel` — ns `Models.Models.VectorInput`, **TID 3422** (dump.cs 155703–155734):
+
+| Campo | Offset | Tipo |
+|-------|--------|------|
+| `_x` | **0x10** | float |
+| `_y` | **0x14** | float |
+| `_contains` | 0x18 | bool |
+
+Metodi reali (RVA): `get_X` 0x793110 · `get_Y` 0x793120 · `get_Contains` 0x8D1410 · **`Set(x,y)` 0x4149F50** · **`Clear()` 0x4149F40** · `.ctor` 0x708710.
+Lettura external = `ReadFloat(charat(base+0xA8)+0x10)`, `+0x14`, byte `+0x18`.
+
+**⚠ Trappola grep**: "MoveInput" = 71 hit su ≥6 tipi scollegati (CarMoveInputDescription EnumItem TID 2669, CarController* systems, `CharacterInterruptionDependencyDescription.MoveInput` @0xA8/@0x190, `<MoveInput>k__BackingField` vari, `IPrimitiveData<bool> _isMoveInput`). "VectorInputModel" = solo 11 hit: 13391, 13419, 14487, 14990, 15845, 16385, 16401, 155703, 197518, 197711, 197884.
+
+**Accessor**: `BattleCharacterModel` (TID 4336) `+0xA8 <MoveInput>k__BackingField` (line 197518) → prop `MoveInput` 197711 → getter `get_MoveInput()` **197884**.
+
+### Consumer (chi legge VectorInputModel)
+
+| Sistema | TID | Tuple generica | Tick RVA | Firma chiave |
+|---------|-----|----------------|----------|--------------|
+| **MoveDirectionSystem** | 453 | `<BattleCharacterConfig, VectorInputModel, IMoveDirectionModel, ITransformModel>` | **0x3875130** (Slot 7) | `protected override void Tick(ITick)`; campo unico `const float _eps = 0.01` (const → no offset) |
+| **ClearMoveInputSystem** | 406 | `<VectorInputModel>` | **0x3869340** (Slot 7) | `Tick(ITick)` — azzera input a fine tick |
+| **CharacterControllerInputSystem** | 381 | `<int, CharacterControllerModel, VectorInputModel, LookDirectionModel, IPrimitiveModel<bool>>` | **0x37070F0** (Slot 7) | + `static WriteInputToDebug(PhysicsDebugBattleCharacterTickData, in Vector2, in Vector3)` **0x3707530**; campi `_physicsDebugEnabledModel` 0x38 / `_physicsDebugModel` 0x40; ctor 0x3707560 |
+| CharacterControllerInputVelocitySystem | 382 | `<int, CharacterControllerModel, MoveSpeedModel, IPrimitiveModel<bool>, IEventModel, BattleCharacterDamageZoneModel>` | 0x37085C0 (Slot 7) | consumer **MoveSpeedModel** (speed hook Fase C); `_tickDeltaTime` 0x38 |
+| ApplyInputSystem | — | `<int, InputModel, HealthModel, VectorInputModel, LookDirectionInputModel, IEventModel, FireModel, …>` | @13391 | + `CheckUseItemOnMove(UsableItemDescription, VectorInputModel, CharacterControllerModel)` @13419 |
+| RotationYawSystem | — | `<CharacterControllerModel, CharacterVelocityModel, IPrimitiveModel<bool>, ITransformModel, CharacterReplicated…>` | @16385 | `GetDesiredYaw(BattleStanceModel, CharacterControllerStateDescription, Vector2 characterMoveInput, LookDirectionModel…)` @16401; `IsMoveInputBlocked(KnockoutModel, …)` @16404 |
+| AdaptMoveInputToSprintSystem | 329 | `<CharacterControllerModel, SprintModel, ITransformModel, LookDirectionModel>` | @13337 | `static RotateYawVectorTowardsMoveInput(Vector2, Vector2, PhysicsCharacterConfig)` @13345 |
+
+### Proof capstone — MoveDirectionSystem.Tick @ 0x3875130 (`tools\out_t5_mds_tick.txt`)
+
+```
+0x18387513d: cmp byte ptr [rip + 0x4069e98], 0   ; lazy-init flag RVA 0x78defdc
+0x183875150: call 0x18063cc30                    ; = T2 RVA_GameModels_LazyInitFn (conferma incrociata T2!)
+0x183875178: cmp dword ptr [r14 + 0x34], eax     ; guard count tuple
+0x1838751e0: mov rax, qword ptr [r14 + 0x28]     ; array tuple
+0x1838751ed: cmp esi, [rax + 0x18]               ; length array
+0x183875205: mov r15, [rdi+rax+0x38]
+0x183875213: movss xmm2, dword ptr [rcx + 0x14]  ; *** VectorInputModel._y ***
+0x18387521b: movss xmm1, dword ptr [rcx + 0x10]  ; *** VectorInputModel._x ***
+0x183875228: call 0x18176bc80                    ; ctor Vector2(x,y)
+0x18387524e: call 0x184c01b20 ; test al,al; jne  ; gate Contains/eps
+0x183875262: call 0x184c02f40                    ; poi scrive in IMoveDirectionModel/ITransformModel
+```
+
+⇒ **contratto di lettura confermato a machine code**: Tick legge `_x`/`_y` inline (no getter call), costruisce Vector2, gate su Contains, applica al move/transform.
+
+**Nota hook Fase C**: il consumer principale sovrascrive `Tick(ITick)` (Slot 7), non `Update` (i siblings IUpdateSystem usano Slot 4). Per speed/no-recoil: hook `CharacterControllerInputVelocitySystem.Tick` (0x37085C0) o `MoveDirectionSystem.Tick` (0x3875130); per god-mode il chokepoint resta `HealthModel.Damage`.
+
 ## ⏭ APERTI (passano da Ghidra/live)
 - [x] Holder di WorldModel → **T4: opaco al managed (5 dead-end verificati, scanner validato)** — vedi ROOT RUNTIME
 - [x] Root runtime: static slot GameModels → **T2: 0x74B1DE8 → +0xB8 refs** — vedi ROOT RUNTIME
 - [x] Offset `_value` = 0x18 in BasePrimitiveData<T> → **T3: CONFIRMED** (get_Value 0x709140 = `mov eax,[rcx+0x18]`)
 - [ ] Dictionary<int,T> di ROB RUN: layout .NET standard o custom? (verificare namespace in dump.cs)
-- [ ] Consumer di MoveInput (motore movimento) — Ghidra su GameAssembly.dll → T5
+- [x] Consumer di MoveInput (motore movimento) — ✅ T5 fatto via capstone (sezione MOVIMENTO; cross-check Ghidra opzionale)
 - [ ] RE EAC-EOS + provider cheat (spoofer)
 - [ ] Conferma incrociata T4/T5 con xref Ghidra (import in corso: `ghidra_proj\import.log`)
 
