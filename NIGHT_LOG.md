@@ -62,3 +62,13 @@
   - main.cpp: PID da argv[1] o EnumProcesses su "ROB RUN.exe" (no CreateProcess); OpenProcess QUERY_LIMITED_INFORMATION|VM_READ; base GameAssembly runtime via EnumProcessModulesEx (fallback GAMEASSEMBLY_BASE); loop 1s → ResolveGameModels (static slot T2) + HexDumpChain + PrintEntities (count + prime 5 entry: id @0x38, hp via Private+0x1B0 → Health+0x10 → _value@0x18).
 - File toccati: external_reader\{external_reader.sln, external_reader.vcxproj, main.cpp, Memory.h, Bootstrap.h, Dictionary.h}, .gitignore, tools\t6_fixes_patch*.py, tools\t6_dict_methods.py, tools\out_t6_*.txt
 - Commit: {commit}
+
+## [~06:20] T1 — follow-up OOM import headless + heap fix + re-import — FATTO
+
+- Azione: notifica background tardiva da `bg_d038f38c` → l'import headless di GameAssembly.dll era **FAILED exit 1** con `java.lang.OutOfMemoryError: Java heap space`, non "ancora in esecuzione" come scritto nel report. Diagnosi stack: OOM in `StackVariableAnalyzer.analyzeLocation` → `NewFunctionStackAnalysisCmd.createStackPointerVariables` → `SymbolicPropogator.flowConstants` → `DbCache.getCachedInstance`; e in `StringsAnalyzer.added` → `NGramUtils.startNewSession` → `ModelLogProbabilities.<init>` (NGramUtils.java:546) → `Abort due to Headless analyzer error` (HeadlessAnalyzer.analyzeProgram:1065).
+- Causa: heap JVM di default (~2GB) contro GameAssembly.dll 133MB → OOM durante l'analysis.
+- Fix: append `VMARGS=-Xms2G` + `VMARGS=-Xmx12G` a `tools\ghidra\ghidra_12.2_PUBLIC\support\launch.properties` (righe 207/208; RAM totale 31.14 GB; `-Xmx` assente nel file originale).
+- Re-import: `analyzeHeadless.bat ... -import GameAssembly.dll -overwrite` in background (`bg_b3a7b07b`, pid 11376). Non-blocking: l'analysis serve solo ai cross-check opzionali (T4 xref `0x412FD80`, T5 VectorInputModel), entrambi gia chiusi via capstone.
+- Esito: T1 resta ✅ **lato install** (Ghidra + headless funzionanti); bullet T1 del report corretto; COMMIT CHAIN riallineato.
+- File toccati: `NIGHT_REPORT.md`, `NIGHT_LOG.md`, `tools\ghidra\ghidra_12.2_PUBLIC\support\launch.properties`, `tools\t1_fix_report.py`, `tools\t1_fix_chain.py`, `tools\t1_log_append.py`
+- Commit: 090a58b

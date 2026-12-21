@@ -88,5 +88,6 @@ c66285d T5: esito
 007656f T5: log
 8813f94 T6: esito
 ba53e5d T6: log
-840728d report notte: T1-T6 tutti FATTO   ← HEAD
+840728d report notte: T1-T6 tutti FATTO
+090a58b T1: fix esito headless (OOM) + heap 12G   ← HEAD
 ```
