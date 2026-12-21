@@ -104,3 +104,12 @@
 - Dettaglio: T7 completo — (c)+(d) `d728960`, (b) `52e24f7`, (a) `2698a7f`, (e) `a19f220`. Exe live-ready: proximo passo = test live smurf (utente): `external_reader.exe [pid]` → verificare base ≠ preferred, slot 0x74B1DE8 valido, holder WorldModel trovato, entity count > 0, HP coerenti.
 - File toccati: `NIGHT_REPORT2.md`, `NIGHT_LOG.md`
 - Commit: a19f220
+
+## [~17:26] T0 — settings.json self-tuning (checkpointing + telemetry) — FATTO
+
+- Azione: merge in `C:\Users\norum\.qwen\settings.json` (v0.30.9, fuori repo): aggiunti `"general": { "checkpointing": { "enabled": true } }` e `"telemetry": { "enabled": false }`; preservati `ui`, `env`, `modelProviders` (ctx 65536, wireApi chat-completions), `security`, `model`, `$version: 4`. Validato: JSON parse OK + chiavi lette indietro OK.
+- Esito: **FATTO** (riavvio CLI per /about clean = passo utente)
+- Dettaglio — verifica chiavi (docs locali + codice pacchetto installato): (1) `general.checkpointing` = path canonico per `V1_TO_V2_MIGRATION_MAP` in `chunk-HIBNCTOC.js` (unica occorrenza package-wide) ma **assente da settings.md** e **mai letto literalmente** dal codice v0.30.9: il runtime usa `fileCheckpointingEnabled ?? (!sdkMode && interactive)` → **già true di default in CLI interattiva**; disabilitato se `tools.executionSandbox` (enableFileCheckpointing() throw), ACP host-read-only, SSH workspace, execution workers. Key aggiunto = innocuo + future-proof. (2) `telemetry.enabled` documentato in settings.md (~L790), override env `QWEN_TELEMETRY_ENABLED` assente → effettivo. (3) `context.fileFiltering.respectGitIgnore` default **già true** (settings.md L394) → nessuna modifica necessaria; repo .gitignore copre tools/ghidra + ghidra_proj.
+- Scostamenti: checkpointing non documentato ma canonico + on-by-default (vedi sopra); `tools.exclude` deprecato → `permissions.deny` (settings.md L442); sezione tools/coreTools/exclude **assente** in settings.json → nessuna esclusione applicata, proposta solo advisory (dettagli in NIGHT_REPORT3 — decisione utente).
+- File toccati: `C:\Users\norum\.qwen\settings.json`, `NIGHT_LOG.md`
+- Commit: (sotto)
