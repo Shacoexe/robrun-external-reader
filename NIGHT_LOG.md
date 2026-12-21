@@ -14,7 +14,7 @@
 - Azione: disasm 0x40BDFD0 (get_References) + 0x40BDF90 (get_ComputedReferences) con tools\disasm_anchors.py
 - Esito: FATTO — entrambi i getter condividono LO STESSO static slot RVA **0x74B1DE8** (.data). Chain runtime: `slot=[base+0x74B1DE8]` → `refs=[slot+0xB8]` → References=refs[0x0], ComputedReferences=refs[0x8]. Lazy-init: flag byte 0x78E02B7/0x78E02B9, fn condivisa RVA 0x63CC30.
 - File toccati: dump\STRUCTS.h (costanti + sezione GameModelsStatics + catena bootstrap), tools\out_gm.txt
-- Commit: (vedi successivo)
+- Commit: 71a23c4 (T4: esito) + 3ef4a88 (T4: log timestamp)
 
 ## [~23:20] T3 — offset _value BasePrimitiveData<T> (capstone, senza Ghidra) — FATTO
 - Azione: RVA get_Value/set_Value via node streaming su dump.cs → get_Value 0x709140, set_Value 0x251C3B0 → disasm capstone (tools\disasm_anchors.py, out tools\out_getvalue.txt)
@@ -33,4 +33,18 @@
 - Azione: disasm ctor WorldModel 0x412FD80@600 insn (tools\out_ctor_world.txt) + thunk_class.py sui 15 thunk chiamati (out_thunk_owners.txt) + 5 scan holder: rel32 E8 callers (scan_callers.py), typed managed refs, LE64 VA 0x18412FD80, LE32 `80 FD 41 04`, rip-rel disp32 (tools\scan_rip.py — fix bug numsec letto da lfanew+4 invece di +6, validato self-test guard 0x78E03A9 → 4 hit). Ghidra import ancora in corso (java pid 3256) → T4 chiuso con capstone, xref Ghidra solo conferma differita.
 - Esito: FATTO — holder **opaco al managed**: 0 call-site, 0 typed refs, 0 LE64, 0 LE32, 0 rip-rel → WorldModel creato/detenuto dal C++ nativo o raggiunto via catena gestita nota. Grafo costruzione completo: 15 thunk mappati 1:1 sui field 0x10…0xA0 (WorldEntitiesModel ctor 0x41132B0 → offset 0x38 ⭐); guardia lazy propria RVA 0x78E03A9 (4 ref sites 0x412a32c/0x412a34d/0x41302c0/0x41302d8); ~30 call a LazyInitFn 0x63CC30. Scrittura: sezione "ROOT RUNTIME" in dump\ANALISI_CLASSI.md + 3 APERTI spuntati (T2/T3/T4).
 - File toccati: dump\ANALISI_CLASSI.md, NIGHT_LOG.md, tools\scan_rip.py (fix), tools\out_rip_ctor.txt, tools\out_rip_selftest.txt, tools\out_thunk_owners.txt, tools\out_ctor_world.txt
-- Commit: (vedi successivo)
+- Commit: 71a23c4 (T4: esito) + 3ef4a88 (T4: log timestamp)
+
+## [~01:48] T5 — Consumer MoveInput / VectorInputModel — FATTO (via capstone)
+
+- Azione: xref `VectorInputModel` + consumer `MoveInput` (grep mirato dump.cs + disasm capstone di `MoveDirectionSystem.Tick` 0x3875130)
+- Esito: FATTO
+- Dettaglio:
+  - **VectorInputModel** TID 3422 (ns Models.Models.VectorInput): `_x` 0x10 float, `_y` 0x14 float, `_contains` 0x18 bool; get_X 0x793110, get_Y 0x793120, get_Contains 0x8D1410, Set(float,float) 0x4149F50, Clear() 0x4149F40, ctor 0x708710.
+  - **Proof capstone consumer**: `MoveDirectionSystem.Tick` (TID 453, RVA 0x3875130, Slot 7) legge `[rcx+0x10]`/`[rcx+0x14]` **inline** (no getter) → costruisce Vector2 → gate Contains/eps → scrive in IMoveDirectionModel/ITransformModel. Cross-check T2: chiama 0x63cc30 dentro guard lazy-init. Listing: tools\out_t5_mds_tick.txt.
+  - Altri consumer: ClearMoveInputSystem.Tick 0x3869340 (TID 406); CharacterControllerInputSystem.Tick 0x37070F0 + WriteInputToDebug 0x3707530 (TID 381); CharacterControllerInputVelocitySystem.Tick 0x37085C0 (TID 382 — consumer MoveSpeedModel = **target speed hook Fase C**); ApplyInputSystem @13391 (+CheckUseItemOnMove @13419); RotationYawSystem @16385 (+GetDesiredYaw @16401, IsMoveInputBlocked @16404); AdaptMoveInputToSprintSystem TID 329 (@13337).
+  - ⚠ Grep collision: "MoveInput" = 71 hit su 6+ tipi scollegati (car, enum, packet) vs "VectorInputModel" = 11 hit — usare solo il secondo.
+  - Accessor chain BattleCharacterModel: field `<MoveInput>k__BackingField` @197518 (0xA8) → prop @197711 → `get_MoveInput()` @197884.
+  - ⇒ External read: `ReadFloat(charat(base+0xA8)+0x10 / +0x14)`, byte 0x18 = contains.
+- File toccati: dump\STRUCTS.h (block T5: RVA VectorInput+consumer, 6 TID, struct VectorInputModel, linea CATENA), dump\ANALISI_CLASSI.md (sezione MOVIMENTO + APERTI tickato), tools\t5_structs_patch.py, tools\out_t5_*.txt
+- Commit: c66285d
