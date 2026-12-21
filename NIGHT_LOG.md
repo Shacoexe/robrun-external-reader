@@ -79,4 +79,12 @@
 - Esito: FATTO (compile check nel batch (e) finale)
 - Dettaglio: err codes mappati: ERROR_NOACCESS(5)/INVALID_PARAMETER(87) → DENIED; ERROR_PARTIAL_COPY → PARTIAL; VirtualQueryEx fallito con qerr≠PARTIAL_COPY → indirizzo illeggibile. `mbi.State` MEM_FREE/MEM_RESERVE → BAD-ADDR, MEM_COMMIT → DENIED/RPM-FAIL, MEM_OTHER.
 - File toccati: `external_reader\Memory.h`
-- Commit: (vedi git)
+- Commit: d728960
+
+## [~14:45] T7(b) — discovery holder WorldModel: scan blob References/ComputedReferences — FATTO
+
+- Azione: `Bootstrap.h` — `FindWorldModel(h, r)`: prova `ScanBlobForWorldModel` su References poi ComputedReferences. Per ogni candidato `c`: `obj=*(c+0x38)` → `dict=*(obj+0x18)` → validazione `dict::Count` ∈ [1,200] + almeno una entry con `*(value+0x38)` > 0 (prime 8). Max 512 candidati per blob; esito ✅ stampa holder/dict/count(eval), ❌ candidati valutati. Se entrambi i blob falliscono → dump primi 64 puntatori di entrambi per analisi offline.
+- Esito: FATTO
+- Dettaglio: `RpmQuiet` soppressione fd-level stdout→NUL durante lo scan (migliaia di hop falliti attesi brucerebbero il budget live); `_dup/_dup2/_fileno/_close` da `<io.h>`. Fix C4996: `dup2` (POSIX deprecato) → `_dup2` ×3 — promoted-to-error a WarningLevel Level4. Rebuild Release|x64 `/t:Rebuild`: 0 errori / 0 warning, exe 19,968 byte @ 14:39.
+- File toccati: `external_reader\Bootstrap.h`
+- Commit: (commit successivo)
