@@ -10,7 +10,7 @@
 | (c)+(d) | Trace diagnostica hop RPM + WARNING fallback preferred base | `d728960` |
 | (b) | Discovery holder WorldModel — scan blob References/ComputedReferences | `52e24f7` |
 | (a) | Cablare loop `main.cpp` (chain live completa) | `2698a7f` |
-| (e) | Rebuild finale Release|x64 + report | questo commit |
+| (e) | Rebuild finale Release|x64 + report | `a19f220` |
 
 ## Cosa è stato fatto
 
