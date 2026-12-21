@@ -72,3 +72,11 @@
 - Esito: T1 resta ✅ **lato install** (Ghidra + headless funzionanti); bullet T1 del report corretto; COMMIT CHAIN riallineato.
 - File toccati: `NIGHT_REPORT.md`, `NIGHT_LOG.md`, `tools\ghidra\ghidra_12.2_PUBLIC\support\launch.properties`, `tools\t1_fix_report.py`, `tools\t1_fix_chain.py`, `tools\t1_log_append.py`
 - Commit: 090a58b
+
+## [~13:55] T7 — external reader live-ready: trace (c) + warning fallback (d) — FATTO
+
+- Azione: `Memory.h` — (c) `ReadMem` diventa choke point tracciato: nuovo `TraceRpmFailure(h, addr, size, err, got)` con probe `VirtualQueryEx` → classifica [BAD-ADDR MEM_FREE/MEM_RESERVE] vs [DENIED MEM_COMMIT, RPM negato — EAC?] vs [PARTIAL-COPY] (anche RPM==TRUE con `got < size` ora tracciato, prima passava come successo silenzioso solo se… no: ora `got < size` → false + trace). (d) `FindGameAssemblyBase`: `enumOk` esplicito; WARNING distinto per "EnumProcessModulesEx fallito (err=N)" vs "modulo non fra i moduli enumerati (N)" + WARNING fallback preferred base (ASLR → quasi certamente sbagliata).
+- Esito: FATTO (compile check nel batch (e) finale)
+- Dettaglio: err codes mappati: ERROR_NOACCESS(5)/INVALID_PARAMETER(87) → DENIED; ERROR_PARTIAL_COPY → PARTIAL; VirtualQueryEx fallito con qerr≠PARTIAL_COPY → indirizzo illeggibile. `mbi.State` MEM_FREE/MEM_RESERVE → BAD-ADDR, MEM_COMMIT → DENIED/RPM-FAIL, MEM_OTHER.
+- File toccati: `external_reader\Memory.h`
+- Commit: (vedi git)
