@@ -216,7 +216,7 @@ inline uintptr_t FindGameAssemblyBase(HANDLE h, uintptr_t fallback = GAMEASSEMBL
                             static_cast<unsigned long>(GetLastError()));
             }
             CloseHandle(snap);
-            if (found) return static_cast<uintptr_t>(me.modBaseAddr);
+            if (found) return reinterpret_cast<uintptr_t>(me.modBaseAddr);
         }
     } else {
         std::printf("[mod] WARNING: GetProcessId(handle) = 0 (pid sconosciuto) — skip toolhelp32\n");

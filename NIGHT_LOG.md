@@ -144,4 +144,12 @@
 - Esito: **FATTO** (compile check nel batch T8c)
 - Dettaglio: ordine finale **toolhelp32 → EnumProcessModulesEx → fallback preferred base**; i WARNING pre-esistenti (T7d) sono intatti, più 3 warning nuovi non-silenzi (snapshot INVALID_HANDLE_VALUE + err, `Module32FirstW` fallito + err, `GetProcessId`=0 → skip). Perché serve: toolhelp32 legge la PEB via kernel e **non** dipende dalle ACL del process handle → sopravvive dove `EnumProcessModulesEx` muore con err=5, che è esattamente la failure mode del live test 21/12.
 - File toccati: `external_reader\Memory.h`, `NIGHT_LOG.md`
+- Commit: `20c3556` (T8a+T8b insieme — stesso file, edit sorgente senza build intermedia)
+
+## [~18:50] T8(c) — rebuild MSBuild Release|x64 (toolset v145) — FATTO
+
+- Azione: Rebuild `external_reader.sln` via MSBuild VS18 BuildTools (`C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\MSBuild\Current\Bin\MSBuild.exe`, risolto con vswhere), log `tools\out_t8c_msbuild.txt`.
+- Esito: **FATTO — 0 errori / 0 warning**, exe aggiornato `external_reader\x64\Release\external_reader.exe` 29.184 B @ 18:46.
+- Dettaglio: primo rebuild → **1 errore C2440** in `Memory.h(219)`: `static_cast<uintptr_t>(me.modBaseAddr)` (BYTE*→intero) rifiutato da MSVC → fix `reinterpret_cast<uintptr_t>`. Secondo rebuild pulito (findstr "error warning C4 C5 ->" → sola riga di link `->`).
+- File toccati: `external_reader\Memory.h` (1 riga), `NIGHT_LOG.md`, `tools\out_t8c_msbuild.txt`
 - Commit: (sotto)
