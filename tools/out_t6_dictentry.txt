@@ -1,0 +1,14 @@
+578805: 	|-Array.InternalEnumerator<Dictionary.Entry<ImmutableArray<byte>, BlobHandle>>..ctor
+578806: 	|-Array.InternalEnumerator<Dictionary.Entry<LRUCache.Key<uint, object>, LRUCache.Entry<uint, object>>>..ctor
+578807: 	|-Array.InternalEnumerator<Dictionary.Entry<KeyValuePair<object, object>, object>>..ctor
+578808: 	|-Array.InternalEnumerator<Dictionary.Entry<StructMultiKey<object, object>, object>>..ctor
+578809: 	|-Array.InternalEnumerator<Dictionary.Entry<ValueTuple<int, int>, int>>..ctor
+578810: 	|-Array.InternalEnumerator<Dictionary.Entry<ValueTuple<int, int>, object>>..ctor
+578811: 	|-Array.InternalEnumerator<Dictionary.Entry<ValueTuple<Int32Enum, int>, object>>..ctor
+578812: 	|-Array.InternalEnumerator<Dictionary.Entry<ValueTuple<Int32Enum, Int32Enum>, int>>..ctor
+578813: 	|-Array.InternalEnumerator<Dictionary.Entry<ValueTuple<Int32Enum, Int32Enum>, object>>..ctor
+578814: 	|-Array.InternalEnumerator<Dictionary.Entry<ValueTuple<Int32Enum, object>, EnumData>>..ctor
+-- total hits: 4706
+926055: public struct EntryPreProcessor.AllocSize // TypeDefIndex: 15360
+926115: private struct EntryProcessor.MaskMesh // TypeDefIndex: 15362
+-- total hits: 2

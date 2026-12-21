@@ -9,3 +9,8 @@ ghidra_proj/
 # Output temporanei tool
 tools/*.output
 qwen_launch.log
+
+# Output build external_reader (exe/obj/pdb non da tracciare)
+external_reader/x64/
+external_reader/external_reader/
+external_reader/*.vcxproj.user

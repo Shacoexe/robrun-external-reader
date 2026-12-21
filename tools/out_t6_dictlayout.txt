@@ -1,0 +1,82 @@
+732679: public class Dictionary<TKey, TValue> : IDictionary<TKey, TValue>, ICollection<KeyValuePair<TKey, TValue>>, IEnumerable<KeyValuePair<TKey, TValue>>, IEnumerable, IDictionary, ICollection, IReadOnlyDictionary<TKey, TValue>, IReadOnlyCollection<KeyValuePair<TKey, TValue>>, ISerializable, IDeserializationCallback // TypeDefIndex: 13672
+732680: {
+732681: 	// Fields
+732682: 	private int[] _buckets; // 0x0
+732683: 	private Dictionary.Entry<TKey, TValue>[] _entries; // 0x0
+732684: 	private int _count; // 0x0
+732685: 	private int _freeList; // 0x0
+732686: 	private int _freeCount; // 0x0
+732687: 	private int _version; // 0x0
+732688: 	private IEqualityComparer<TKey> _comparer; // 0x0
+732689: 	private Dictionary.KeyCollection<TKey, TValue> _keys; // 0x0
+732690: 	private Dictionary.ValueCollection<TKey, TValue> _values; // 0x0
+732691: 	private object _syncRoot; // 0x0
+732692: 
+732693: 	// Properties
+732694: 	public int Count { get; }
+732695: 	public Dictionary.KeyCollection<TKey, TValue> Keys { get; }
+732696: 	private ICollection<TKey> System.Collections.Generic.IDictionary<TKey,TValue>.Keys { get; }
+732697: 	private IEnumerable<TKey> System.Collections.Generic.IReadOnlyDictionary<TKey,TValue>.Keys { get; }
+732698: 	public Dictionary.ValueCollection<TKey, TValue> Values { get; }
+732699: 	private ICollection<TValue> System.Collections.Generic.IDictionary<TKey,TValue>.Values { get; }
+732700: 	private IEnumerable<TValue> System.Collections.Generic.IReadOnlyDictionary<TKey,TValue>.Values { get; }
+732701: 	public TValue Item { get; set; }
+732702: 	private bool System.Collections.Generic.ICollection<System.Collections.Generic.KeyValuePair<TKey,TValue>>.IsReadOnly { get; }
+732703: 	private bool System.Collections.ICollection.IsSynchronized { get; }
+732704: 	private object System.Collections.ICollection.SyncRoot { get; }
+732705: 	private bool System.Collections.IDictionary.IsFixedSize { get; }
+732706: 	private bool System.Collections.IDictionary.IsReadOnly { get; }
+732707: 	private ICollection System.Collections.IDictionary.Keys { get; }
+732708: 	private ICollection System.Collections.IDictionary.Values { get; }
+732709: 	private object System.Collections.IDictionary.Item { get; set; }
+732710: 
+732711: 	// Methods
+732712: 
+732713: 	// RVA: -1 Offset: -1
+732714: 	public void .ctor() { }
+732715: 	/* GenericInstMethod :
+732716: 	|
+732717: 	|-RVA: 0x2A5AD40 Offset: 0x2A59F40 VA: 0x182A5AD40
+732718: 	|-Dictionary<ImmutableArray<byte>, BlobHandle>..ctor
+732719: 	|
+732720: 	|-RVA: 0x2A5BF10 Offset: 0x2A5B110 VA: 0x182A5BF10
+732721: 	|-Dictionary<LRUCache.Key<uint, object>, LRUCache.Entry<uint, object>>..ctor
+732722: 	|
+732723: 	|-RVA: 0x2A5B570 Offset: 0x2A5A770 VA: 0x182A5B570
+732724: 	|-Dictionary<KeyValuePair<object, object>, object>..ctor
+732725: 	|
+732726: 	|-RVA: 0x2A5B610 Offset: 0x2A5A810 VA: 0x182A5B610
+732727: 	|-Dictionary<StructMultiKey<object, object>, object>..ctor
+732728: 	|
+732729: 	|-RVA: 0x2A6BDC0 Offset: 0x2A6AFC0 VA: 0x182A6BDC0
+732730: 	|-Dictionary<ValueTuple<int, int>, int>..ctor
+732731: 	|-Dictionary<ValueTuple<int, int>, object>..ctor
+732732: 	|
+732733: 	|-RVA: 0x2A6D8E0 Offset: 0x2A6CAE0 VA: 0x182A6D8E0
+732734: 	|-Dictionary<ValueTuple<Int32Enum, int>, object>..ctor
+732735: 	|
+732736: 	|-RVA: 0x2A6E590 Offset: 0x2A6D790 VA: 0x182A6E590
+732737: 	|-Dictionary<ValueTuple<Int32Enum, Int32Enum>, int>..ctor
+732738: 	|-Dictionary<ValueTuple<Int32Enum, Int32Enum>, object>..ctor
+732739: 	|
+732740: 	|-RVA: 0x2A6EC10 Offset: 0x2A6DE10 VA: 0x182A6EC10
+732741: 	|-Dictionary<ValueTuple<Int32Enum, object>, EnumData>..ctor
+732742: 	|
+732743: 	|-RVA: 0x2A81420 Offset: 0x2A80620 VA: 0x182A81420
+732744: 	|-Dictionary<ValueTuple<LocaleIdentifier, object>, AsyncOperationHandle<object>>..ctor
+732745: 	|
+732746: 	|-RVA: 0x2A800C0 Offset: 0x2A7F2C0 VA: 0x182A800C0
+732747: 	|-Dictionary<ValueTuple<object, int>, ValueTuple<object, int>>..ctor
+732748: 	|-Dictionary<ValueTuple<object, int>, int>..ctor
+732749: 	|-Dictionary<ValueTuple<object, int>, object>..ctor
+732750: 	|
+732751: 	|-RVA: 0x2A7FF60 Offset: 0x2A7F160 VA: 0x182A7FF60
+732752: 	|-Dictionary<ValueTuple<object, object>, ValueTuple<bool, object>>..ctor
+732753: 	|-Dictionary<ValueTuple<object, object>, ValueTuple<object, object>>..ctor
+732754: 	|-Dictionary<ValueTuple<object, object>, bool>..ctor
+732755: 	|-Dictionary<ValueTuple<object, object>, object>..ctor
+732756: 	|
+732757: 	|-RVA: 0x2A95890 Offset: 0x2A94A90 VA: 0x182A95890
+732758: 	|-Dictionary<ValueTuple<uint, uint>, uint>..ctor
+732759: 	|
+732760: 	|-RVA: 0x2A95910 Offset: 0x2A94B10 VA: 0x182A95910
