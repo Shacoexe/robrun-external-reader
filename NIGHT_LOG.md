@@ -128,4 +128,20 @@
 - Esito: **FATTO** — ctx caricato **65536** ✅ (edit JSON **sopravvissuto** al reload, la GUI non lo ha riscritto); VRAM **9.365 MiB / 12227 MiB (76,6%)** = **−1,3 GiB** rispetto ai 10.663 pre-tuning; TTL 1h attivo; micro completion **HTTP 200 in 47,2 s** totali (load mmap 36,33 GB + 28 tok prompt + 8 tok completion).
 - Dettaglio: gli 8 token della micro completion sono finiti tutti in `reasoning_content` (finish_reason=length) → modello ragiona prima di rispondere; test futuri con max_tokens ≥ 32 se serve vedere `content`. ESITI completi in `LMS_TUNING.md` (tabella before/after + passi 3-5 spuntati).
 - File toccati: `LMS_TUNING.md`, `NIGHT_LOG.md`
+- Commit: f24ed36
+
+## [~18:15] T8(a) — OpenTarget: catena 3 livelli con level vincente stampato — FATTO
+
+- Azione: `Memory.h` → `mem::OpenTarget(DWORD pid)` riscritta con array `Level levels[]` a **3 tentativi sequenziali**: `L1 QUERY_INFORMATION|VM_READ` → `L2 QUERY_LIMITED_INFORMATION|VM_READ` → `L3 QUERY_LIMITED_INFORMATION` (senza VM_READ). Per ogni tentativo KO: `[open] PID=%lu → <level> KO (err=%lu)`; al primo handle valido: `[open] PID=%lu → VINCE <level>`.
+- Esito: **FATTO** (compile check nel batch T8c)
+- Dettaglio: motivazione dal live test 21/12 16:38 (`C:\Users\Public\live_test1.txt`): `EnumProcessModulesEx err=5` (ACCESS_DENIED) → se EAC nega `QUERY_INFORMATION` la L1 muore subito e il livello che vince va comunque in stdout (diagnosi: L2 = RPM probabile OK, L3 = RPM fallirà singolarmente). Fix intra-sessione: la prima stesura aveva la catena a 2 livelli (partenza da L2) con stampa `OK (err hint=…)` + calcolo `ERROR_ACCESS_DENIED` → riallineata al brief (3 livelli + `VINCE <name>`), comment block e codice ora coerenti.
+- File toccati: `external_reader\Memory.h`, `NIGHT_LOG.md`
+- Commit: (sotto)
+
+## [~18:25] T8(b) — FindGameAssemblyBase: toolhelp32 come path primario — FATTO
+
+- Azione: `Memory.h` → `#include <tlhelp32.h>`; dentro `FindGameAssemblyBase` aggiunto **path primario toolhelp32** prima di `EnumProcessModulesEx`: `CreateToolhelp32Snapshot(TH32CS_SNAPMODULE | TH32CS_SNAPMODULE32, pid)` (pid via `GetProcessId(h)`) + `Module32FirstW`/`Module32NextW` loop → match su `szModule`/`szExePath` == `GameAssembly.dll` (case-insensitive) → `return (uintptr_t)me.modBaseAddr` con stampa `[mod] toolhelp32: GameAssembly.dll base=0x%llX (%lu moduli)`.
+- Esito: **FATTO** (compile check nel batch T8c)
+- Dettaglio: ordine finale **toolhelp32 → EnumProcessModulesEx → fallback preferred base**; i WARNING pre-esistenti (T7d) sono intatti, più 3 warning nuovi non-silenzi (snapshot INVALID_HANDLE_VALUE + err, `Module32FirstW` fallito + err, `GetProcessId`=0 → skip). Perché serve: toolhelp32 legge la PEB via kernel e **non** dipende dalle ACL del process handle → sopravvive dove `EnumProcessModulesEx` muore con err=5, che è esattamente la failure mode del live test 21/12.
+- File toccati: `external_reader\Memory.h`, `NIGHT_LOG.md`
 - Commit: (sotto)

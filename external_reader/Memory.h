@@ -11,6 +11,7 @@
 #pragma once
 #include <windows.h>
 #include <psapi.h>
+#include <tlhelp32.h>
 #include <cstdint>
 #include <cstdio>
 #include <cstring>
@@ -63,16 +64,34 @@ inline std::optional<DWORD> FindPidByName(const wchar_t* exeName) {
     return std::nullopt;
 }
 
-// Attach in lettura. PROCESS_VM_READ può essere negato da EAC: in quel caso
-// si ritenta con sola QUERY_LIMITED_INFORMATION (le letture falliranno
-// singolarmente, il trace lo dirà).
+// Attach in lettura — T8(a): catena di fallback, LEVEL VINCENTE stampato.
+//   L1: QUERY_INFORMATION | VM_READ      (miglior caso: query piena + lettura)
+//   L2: QUERY_LIMITED_INFORMATION | VM_READ
+//   L3: QUERY_LIMITED_INFORMATION        (RPM fallirà singolarmente)
+// Live test 21/12: EnumProcessModulesEx err=5 → se EAC nega QUERY_INFORMATION
+// la L1 muore subito; quale livello vince va SEMPRE in stdout (diagnosi).
 inline HANDLE OpenTarget(DWORD pid) {
-    HANDLE h = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION | PROCESS_VM_READ,
-                           FALSE, pid);
-    if (!h) {
-        h = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, FALSE, pid);
+    struct Level { DWORD access; const char* name; };
+    const Level levels[] = {
+        { PROCESS_QUERY_INFORMATION | PROCESS_VM_READ,
+          "L1 QUERY_INFORMATION|VM_READ" },
+        { PROCESS_QUERY_LIMITED_INFORMATION | PROCESS_VM_READ,
+          "L2 LIMITED|VM_READ" },
+        { PROCESS_QUERY_LIMITED_INFORMATION,
+          "L3 LIMITED" },
+    };
+    for (const Level& lv : levels) {
+        HANDLE h = OpenProcess(lv.access, FALSE, pid);
+        if (h) {
+            std::printf("[open] PID=%lu → VINCE %s\n",
+                        static_cast<unsigned long>(pid), lv.name);
+            return h;
+        }
+        std::printf("[open] PID=%lu → %s KO (err=%lu)\n",
+                    static_cast<unsigned long>(pid), lv.name,
+                    static_cast<unsigned long>(GetLastError()));
     }
-    return h;
+    return nullptr;
 }
 
 // ---------------------------------------------------------------------------
@@ -154,13 +173,56 @@ inline std::optional<uint8_t> ReadByte(HANDLE h, uintptr_t addr) {
     return ReadVal<uint8_t>(h, addr);
 }
 
-// Base runtime di GameAssembly.dll nel target: EnumProcessModulesEx cerca
-// il modulo per nome; fallback al preferred base di STRUCTS.h.
+// Base runtime di GameAssembly.dll nel target.
+//
+// T8(b): ordine di risoluzione
+//   1. CreateToolhelp32Snapshot(SNAPMODULE|SNAPMODULE32) — NON dipende dalle
+//      ACL del process handle: usa la PEB via kernel, quindi sopravvive dove
+//      EnumProcessModulesEx muore con err=5 (live test 21/12 16:38).
+//   2. EnumProcessModulesEx (psapi) — se toolhelp32 non trova il modulo.
+//   3. preferred base di STRUCTS.h — fallback.
 //
 // T7(d): con ASLR il preferred base è quasi certamente SBAGLIATO → se si
-// ricade nel fallback (EnumProcessModulesEx fallito, o modulo non trovato)
-// si stampà WARNING esplicito invece di morire silenziosamente.
+// ricade nel fallback (entrambi i path falliti, o modulo non trovato)
+// si stampa WARNING esplicito invece di morire silenziosamente.
 inline uintptr_t FindGameAssemblyBase(HANDLE h, uintptr_t fallback = GAMEASSEMBLY_BASE) {
+    // ---- 1. toolhelp32 (primario: non richiede PROCESS_QUERY_INFORMATION) ----
+    const DWORD pid = GetProcessId(h);
+    if (pid != 0) {
+        HANDLE snap = CreateToolhelp32Snapshot(TH32CS_SNAPMODULE | TH32CS_SNAPMODULE32, pid);
+        if (snap == INVALID_HANDLE_VALUE) {
+            std::printf("[mod] WARNING: CreateToolhelp32Snapshot fallito (err=%lu) — provo EnumProcessModulesEx\n",
+                        static_cast<unsigned long>(GetLastError()));
+        } else {
+            MODULEENTRY32W me{};
+            me.dwSize = sizeof(me);
+            bool found = false;
+            DWORD modCount = 0;
+            if (Module32FirstW(snap, &me)) {
+                do {
+                    ++modCount;
+                    // szModule è già il nome base; il confronto è per nome.
+                    if (_wcsicmp(me.szModule, L"GameAssembly.dll") == 0 ||
+                        _wcsicmp(me.szExePath, L"GameAssembly.dll") == 0) {
+                        std::printf("[mod] toolhelp32: GameAssembly.dll base=0x%llX (%lu moduli)\n",
+                                    (unsigned long long)(uintptr_t)me.modBaseAddr,
+                                    static_cast<unsigned long>(modCount));
+                        found = true;
+                        break;
+                    }
+                } while (Module32NextW(snap, &me));
+            } else {
+                std::printf("[mod] WARNING: Module32FirstW fallito (err=%lu) — provo EnumProcessModulesEx\n",
+                            static_cast<unsigned long>(GetLastError()));
+            }
+            CloseHandle(snap);
+            if (found) return static_cast<uintptr_t>(me.modBaseAddr);
+        }
+    } else {
+        std::printf("[mod] WARNING: GetProcessId(handle) = 0 (pid sconosciuto) — skip toolhelp32\n");
+    }
+
+    // ---- 2. EnumProcessModulesEx (secondario: richiede ACL sul process) ----
     HMODULE mods[2048];
     DWORD needed = 0;
     bool enumOk = EnumProcessModulesEx(h, mods, sizeof(mods), &needed,
