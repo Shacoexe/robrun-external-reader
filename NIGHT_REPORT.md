@@ -11,7 +11,9 @@
 - winget → "No package found matching input criteria" (exit -1978335212) → fallback: zip GitHub release.
 - Ghidra **12.2 PUBLIC** portable in `tools\ghidra\ghidra_12.2_PUBLIC\` (zip 569.712.708 byte, exit 0).
 - `analyzeHeadless.bat -version` verificato (esce 1 col banner usage — atteso, non failure).
-- Import GameAssembly.dll headless (`bg_d038f38c`): java.exe PID 3256, ~2.1 GB RSS, import.log 21.465 byte — **ancora in esecuzione a fine notte** (non-blocking, loggato).
+- Import GameAssembly.dll headless (`bg_d038f38c`): **FAILED exit 1** — `java.lang.OutOfMemoryError: Java heap space`. Catene stack: `StackVariableAnalyzer.analyzeLocation` -> `NewFunctionStackAnalysisCmd.createStackPointerVariables` -> `SymbolicPropogator.flowConstants` -> `DbCache.getCachedInstance`; e `StringsAnalyzer.added` -> `NGramUtils.startNewSession` -> `ModelLogProbabilities.<init>` (NGramUtils.java:546) -> `ERROR Abort due to Headless analyzer error: Java heap space` (HeadlessAnalyzer.analyzeProgram:1065).
+- **Causa + fix heap**: heap JVM di default ~2GB contro 133MB di GameAssembly => OOM in analysis. Fix: `VMARGS=-Xms2G` + `VMARGS=-Xmx12G` in append a `tools\ghidra\ghidra_12.2_PUBLIC\support\launch.properties` (righe 207/208; RAM totale 31.1GB, `-Xmx` assente nel file originale). Re-import `-overwrite` rilanciato in background (`bg_b3a7b07b`, pid 11376).
+- => T1 resta ✅ **lato install** (Ghidra + headless funzionanti); l'analysis del database serve solo ai cross-check opzionali (T4 xref `0x412FD80`, T5 VectorInputModel), entrambi gia chiusi via capstone.
 - 570MB albero Ghidra entrato in git (commit 561c52f) → `.gitignore` + `git rm --cached` → 3802ac1.
 - File toccati: `tools\ghidra\`, `.gitignore`, `ghidra_proj\import.log`.
 - Commit: **3802ac1** (+ pulizia 561c52f).
@@ -85,5 +87,6 @@ c484d1f T2: ...
 c66285d T5: esito
 007656f T5: log
 8813f94 T6: esito
-ba53e5d T6: log   ← HEAD
+ba53e5d T6: log
+840728d report notte: T1-T6 tutti FATTO   ← HEAD
 ```
