@@ -65,14 +65,21 @@
 
 1. ✅ Edit JSON: `contextLength` 131072 → 65536 (file qui sopra, **non in git** — fuori dal repo)
 2. ✅ LMS_TUNING.md + NIGHT_LOG + commit T-LMS
-3. ⚠️ **Restart server** (taglia il backend dell'agente, JIT reload 10-20s) — `lms server restart` o unload+load
-4. Smoke test: `GET /v1/models` (verificare `loaded_context_length` = 65536 via `/api/v0/models`) + micro chat completion con timing
-5. Verifica VRAM: nvidia-smi (atteso ≤ 85% di 12227 MiB)
+3. ✅ **Riload** via `lms unload qwen4-35b-a3b-uncensored` + micro completion come trigger JIT (`unloadPreviousJITModelOnLoad: true`) — nessun `lms server restart` → il backend dell'agente si riprende da solo
+4. ✅ Smoke test: `lms ps` → loaded_context_length = 65536 + micro chat completion con timing
+5. ✅ Verifica VRAM: nvidia-smi → 9.365 MiB = **76,6%** di 12227 MiB (< 85% atteso)
 
-## Smoke test (esiti)
+## Smoke test — ESITI (21/12/2026 ~18:00)
 
-_(da compilare dopo restart — questo turno muore col restart)_
+Procedura usata: `lms unload` → micro completion POST `/v1/chat/completions` ("Rispondi solo: PONG", max_tokens 8) come trigger del JIT reload.
 
-- `GET /api/v0/models` → loaded_context_length: ___
-- Micro completion: ___ ms first-token / ___ t/s
-- nvidia-smi VRAM: ___ MiB
+| Metrica | Prima (ctx 131072) | Dopo (ctx 65536) |
+|---|---|---|
+| `loaded_context_length` (`lms ps`) | 131072 | **65536** ✅ |
+| VRAM nvidia-smi | 10.663 MiB (87%) | **9.365 MiB (76,6%)** → **−1,3 GiB liberi** |
+| Parallel / slot | 1 | 1 ✅ |
+| Micro completion | — | **HTTP 200 in 47,2 s totali** (load mmap 36,33 GB + prompt 28 tok + 8 tok completion; finish_reason=length su reasoning token = atteso) |
+
+- ✅ Edit JSON **sopravvissuto** al reload (la GUI non lo ha riscritto)
+- ✅ TTL 1h attivo (jitModelTTL 3600s) — reload JIT automatico dopo inattività
+- Nota: gli 8 token sono finiti tutti in `reasoning_content` (il modello ragiona prima di rispondere) → test futuri con max_tokens ≥ 32 se serve vedere `content`

@@ -117,7 +117,15 @@
 ## [~17:55] T-LMS — LM Studio tuning (ctx 65536, KV q8_0, FA on, 1 slot) — FATTO
 
 - Azione: ispezione `.lmstudio\` + `lms` CLI + bundle worker. Config load per-modello individuata in `.internal\user-concrete-model-default-config\AtomicChat\Qwen4-35B-A3B-Uncensored-GGUF\Qwen4-35B-A3B-Uncensored-AD-IQ4_XS-00001-of-00002.gguf.json` → edit **`llm.load.contextLength` 131072 → 65536** (unica modifica; altri 12 campi preservati verbatim). Documentazione in `LMS_TUNING.md`.
-- Esito: **FATTO** (restart server = passo finale, taglia il backend dell'agente; smoke test dopo restart)
+- Esito: **FATTO** — config edit + riload + smoke test completati (vedi entry esiti ~18:00)
 - Dettaglio: già configurati e verificati ✓ — KV K+V **q8_0**, flash attention **on** (forma bool+stringa), mmap loadMode, `numParallelSessions: 1` (2 slot = 2×36 GB > 31.1 GiB RAM → slot unico by design), `offloadRatio: 1` + `numCpuExpertLayersRatio: 0.8537` (MoE experts ~85% su CPU, split empírico a 85% VRAM di 12227 MiB), `cpuThreadPoolSize: 8` = core fisici 7800X3D single-CCD, `keepModelInMemory:false`/`tryDirectIO:false` coerenti con mmap su modello > RAM. `evalBatchSize`: key `llm.load.llama.evalBatchSize` nel bundle, default **512** int≥1 machineDependent, assente da config → default runtime llama.cpp, non esposta da `lms load`. Deviazioni brief: modello **36.33 GB** (non ~20), ctx caricato **131072** (non 241152), `--gpu` accetta ratio non layer count, `--estimate-only` inaffidabile con expert offload (stima 36.92 GiB full-GPU ignorando lo split). Runtime: llama.cpp cuda13-avx2 **2.89.0**. ⚠ GUI LM Studio running (6 proc) → verificare edit sopravviva al restart.
 - File toccati: `.internal\user-concrete-model-default-config\...\Qwen4-35B-A3B-Uncensored-AD-IQ4_XS-00001-of-00002.gguf.json` (fuori repo), `LMS_TUNING.md`, `NIGHT_LOG.md`
+- Commit: (sotto)
+
+## [~18:00] T-LMS (esiti) — riload JIT + smoke test post-tuning — FATTO
+
+- Azione: riload **senza** `lms server restart` → `lms unload qwen4-35b-a3b-uncensored` + micro completion POST `/v1/chat/completions` come trigger JIT (`unloadPreviousJITModelOnLoad: true`) → il backend dell'agente si ripende da solo. Baseline prima: `lms ps` ctx 131072, nvidia-smi 10.663 MiB. Poi verifica post-reload.
+- Esito: **FATTO** — ctx caricato **65536** ✅ (edit JSON **sopravvissuto** al reload, la GUI non lo ha riscritto); VRAM **9.365 MiB / 12227 MiB (76,6%)** = **−1,3 GiB** rispetto ai 10.663 pre-tuning; TTL 1h attivo; micro completion **HTTP 200 in 47,2 s** totali (load mmap 36,33 GB + 28 tok prompt + 8 tok completion).
+- Dettaglio: gli 8 token della micro completion sono finiti tutti in `reasoning_content` (finish_reason=length) → modello ragiona prima di rispondere; test futuri con max_tokens ≥ 32 se serve vedere `content`. ESITI completi in `LMS_TUNING.md` (tabella before/after + passi 3-5 spuntati).
+- File toccati: `LMS_TUNING.md`, `NIGHT_LOG.md`
 - Commit: (sotto)
