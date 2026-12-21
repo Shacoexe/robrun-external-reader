@@ -136,7 +136,7 @@
 - Esito: **FATTO** (compile check nel batch T8c)
 - Dettaglio: motivazione dal live test 21/12 16:38 (`C:\Users\Public\live_test1.txt`): `EnumProcessModulesEx err=5` (ACCESS_DENIED) → se EAC nega `QUERY_INFORMATION` la L1 muore subito e il livello che vince va comunque in stdout (diagnosi: L2 = RPM probabile OK, L3 = RPM fallirà singolarmente). Fix intra-sessione: la prima stesura aveva la catena a 2 livelli (partenza da L2) con stampa `OK (err hint=…)` + calcolo `ERROR_ACCESS_DENIED` → riallineata al brief (3 livelli + `VINCE <name>`), comment block e codice ora coerenti.
 - File toccati: `external_reader\Memory.h`, `NIGHT_LOG.md`
-- Commit: (sotto)
+- Commit: `20c3556` (con T8b — stesso file)
 
 ## [~18:25] T8(b) — FindGameAssemblyBase: toolhelp32 come path primario — FATTO
 
@@ -152,4 +152,11 @@
 - Esito: **FATTO — 0 errori / 0 warning**, exe aggiornato `external_reader\x64\Release\external_reader.exe` 29.184 B @ 18:46.
 - Dettaglio: primo rebuild → **1 errore C2440** in `Memory.h(219)`: `static_cast<uintptr_t>(me.modBaseAddr)` (BYTE*→intero) rifiutato da MSVC → fix `reinterpret_cast<uintptr_t>`. Secondo rebuild pulito (findstr "error warning C4 C5 ->" → sola riga di link `->`).
 - File toccati: `external_reader\Memory.h` (1 riga), `NIGHT_LOG.md`, `tools\out_t8c_msbuild.txt`
+- Commit: `46ffdf8`
+
+## [~19:05] Report finale — NIGHT_REPORT3.md — FATTO
+
+- Azione: stesura `NIGHT_REPORT3.md` — esiti T0 / T-LMS / T8(a,b,c), catena commit `0e840ad` → `e9cc16c` → `f24ed36` → `20c3556` → `46ffdf8`, advisory esclusioni tools (target `permissions.deny`, decisione utente), checklist retest live in 8 punti.
+- Esito: **FATTO** — sessione T0 + LMS + T8 chiusa. Prossimo passo lato utente: retest live `external_reader.exe [pid]` su smurf (hot-swap).
+- File toccati: `NIGHT_REPORT3.md`, `NIGHT_LOG.md`
 - Commit: (sotto)
