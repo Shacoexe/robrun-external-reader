@@ -87,4 +87,12 @@
 - Esito: FATTO
 - Dettaglio: `RpmQuiet` soppressione fd-level stdout→NUL durante lo scan (migliaia di hop falliti attesi brucerebbero il budget live); `_dup/_dup2/_fileno/_close` da `<io.h>`. Fix C4996: `dup2` (POSIX deprecato) → `_dup2` ×3 — promoted-to-error a WarningLevel Level4. Rebuild Release|x64 `/t:Rebuild`: 0 errori / 0 warning, exe 19,968 byte @ 14:39.
 - File toccati: `external_reader\Bootstrap.h`
+- Commit: 52e24f7
+
+## [~15:00] T7(a) — cablare il loop main.cpp (chain live completa) — FATTO
+
+- Azione: `main.cpp` — dopo `HexDumpChain`: `boot::FindWorldModel(h, *gm)` → se nullopt `[scan] holder WorldModel non trovato (dump 64 ptr sopra)`; altrimenti `[scan] holder=0x…` → `boot::ResolveWorldEntities` → se ok `[we] worldEntities/dict` → `PrintEntities(h, dict)`. Rimosso `[[maybe_unused]]` da `PrintEntities` (C4505 non serve più). Aggiornato header comment (T4 holder nativo → discovery live T7a/b).
+- Esito: FATTO (compile check nel batch (e) finale)
+- Dettaglio: chain: ResolveGameModels → HexDumpChain → FindWorldModel (scan blob, stdout soppresso) → ResolveWorldEntities (+0x38 → +0x18) → PrintEntities (count/freeList/len + prime 5 entry id/hp). PrintEntities ora referenziata → C4505 rimosso legittimamente.
+- File toccati: `external_reader\main.cpp`
 - Commit: (commit successivo)

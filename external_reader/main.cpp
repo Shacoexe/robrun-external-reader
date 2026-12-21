@@ -3,9 +3,8 @@
 //  Loop 1s: entity count + prime 5 entry (Id, hp se risolvibile).
 //  ⚠ SOLO COMPILE-TEST stasera (regola T6: non testare col gioco — live
 //    domani, smurf, utente presente). Nessuna injection, solo RPM.
-//  ⚠ Il holder di WorldModel è nativo (T4): il passo GameModels.refs →
-//    WorldModel è TODO runtime → finché non risolve, stampi il dump della
-//    catena GameModels e lo stato di ogni passo.
+//  ⚠ Il holder di WorldModel è nativo (T4): discovery live via scan dei blob
+//    References/ComputedReferences (T7 a/b); se fallisce → dump 64 ptr entrambi.
 //
 //  Uso:  external_reader.exe [pid]
 //        (senza arg → FindPidByName "ROB RUN.exe"; NO CreateProcess)
@@ -36,7 +35,7 @@ static void HexDumpChain(HANDLE h, const boot::GameModelsRefs& r) {
     }
 }
 
-[[maybe_unused]] static void PrintEntities(HANDLE h, uintptr_t dic) {
+static void PrintEntities(HANDLE h, uintptr_t dic) {
     const auto len = dict::EntriesLen(h, dic);
     const auto cnt = dict::Count(h, dic);
     std::printf("[dic] _count=%s _freeList=%s entries_len=%s\n",
@@ -103,9 +102,25 @@ int main(int argc, char** argv) {
                         (unsigned long long)(gaBase + RVA_GameModels_StaticSlot));
         } else {
             HexDumpChain(h, *gm);
-            // TODO live: holder WorldModel da References blob (T4: nativo).
-            // Qui si tenta il holder se individuabile; altrimenti stop pulito.
-            std::printf("[todo] holder WorldModel: scan References blob (live)\n");
+
+            // T7(a): discovery holder WorldModel → entities → prime 5 entry.
+            const auto wm = boot::FindWorldModel(h, *gm);
+            if (!wm) {
+                std::printf("[scan] holder WorldModel non trovato "
+                            "(dump 64 ptr sopra per analisi offline)\n");
+            } else {
+                std::printf("[scan] holder WorldModel = 0x%llX\n",
+                            (unsigned long long)*wm);
+                const auto tgt = boot::ResolveWorldEntities(h, *wm);
+                if (!tgt) {
+                    std::printf("[-] ResolveWorldEntities fallita: WM+0x38 → WE, WE+0x18 → dict\n");
+                } else {
+                    std::printf("[we ] worldEntities=0x%llX dict=0x%llX\n",
+                                (unsigned long long)tgt->worldEntities,
+                                (unsigned long long)tgt->battleCharsDict);
+                    PrintEntities(h, tgt->battleCharsDict);
+                }
+            }
         }
 
         Sleep(1000);
