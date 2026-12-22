@@ -9,6 +9,9 @@
 //  Uso:  external_reader.exe [pid]
 //        (senza arg → FindPidByName "ROB RUN.exe"; NO CreateProcess)
 // ============================================================================
+#ifndef _CRT_SECURE_NO_WARNINGS
+#define _CRT_SECURE_NO_WARNINGS 1 // getenv (T9)
+#endif
 #include <windows.h>
 #include <cstdio>
 #include <cstdlib>
@@ -20,7 +23,7 @@
 #include "Dictionary.h"
 
 static void HexDumpChain(HANDLE h, const boot::GameModelsRefs& r) {
-    std::printf("[gm ] slot=0x%llX refsBlob=0x%llX refs=0x%llX crefs=0x%llX\n",
+    mem::Logf("[gm ] slot=0x%llX refsBlob=0x%llX refs=0x%llX crefs=0x%llX\n",
                 (unsigned long long)r.obj, (unsigned long long)r.refsBlob,
                 (unsigned long long)r.references,
                 (unsigned long long)r.computedRefs);
@@ -29,7 +32,7 @@ static void HexDumpChain(HANDLE h, const boot::GameModelsRefs& r) {
     for (int i = 0; i < 8; ++i) {
         const auto p = mem::ReadPtr(h, r.references + i * 8);
         if (p) {
-            std::printf("[gm ]   refs[%d] = 0x%llX\n", i,
+            mem::Logf("[gm ]   refs[%d] = 0x%llX\n", i,
                         (unsigned long long)*p);
         }
     }
@@ -38,7 +41,7 @@ static void HexDumpChain(HANDLE h, const boot::GameModelsRefs& r) {
 static void PrintEntities(HANDLE h, uintptr_t dic) {
     const auto len = dict::EntriesLen(h, dic);
     const auto cnt = dict::Count(h, dic);
-    std::printf("[dic] _count=%s _freeList=%s entries_len=%s\n",
+    mem::Logf("[dic] _count=%s _freeList=%s entries_len=%s\n",
                 cnt ? std::to_string(*cnt).c_str() : "??",
                 [&] { const auto f = mem::ReadVal<int32_t>(h, dic + dict::OFF_DICT_FREE_LIST);
                      return f ? std::to_string(*f).c_str() : "??"; }(),
@@ -54,17 +57,31 @@ static void PrintEntities(HANDLE h, uintptr_t dic) {
         const auto id = mem::ReadVal<int32_t>(h, e->value + 0x38); // Id @0x38
         const auto hp = boot::ReadHealth(h, e->value);
 
-        std::printf("[ent] slot=%u key=%d id=%s hp=%s\n", i, e->key,
+        mem::Logf("[ent] slot=%u key=%d id=%s hp=%s\n", i, e->key,
                     id ? std::to_string(*id).c_str() : "??",
                     hp ? std::to_string(*hp).c_str() : "??");
     }
     if (printed == 0) {
-        std::printf("[ent] (nessuna entry valida — hold o layout da rivedere)\n");
+        mem::Logf("[ent] (nessuna entry valida — hold o layout da rivedere)\n");
     }
 }
 
 int main(int argc, char** argv) {
+    mem::LogInit(); // T9(4): log UTF-8 su file + stdout
     std::printf("=== ROB RUN external reader (T6 scaffale) ===\n");
+
+    // --- T9(3): env ROBRUN_BASE (hex) override del preferred base ---
+    if (const char* env = std::getenv("ROBRUN_BASE")) {
+        mem::g_envBase = static_cast<uintptr_t>(std::strtoull(env, nullptr, 16));
+        if (mem::g_envBase)
+            mem::Logf("[env] ROBRUN_BASE=0x%llX\n",
+                      (unsigned long long)mem::g_envBase);
+        else
+            mem::Logf("[env] ROBRUN_BASE='%s' parse KO — ignorata\n", env);
+    }
+
+    // --- T12: driver L2 selector (ROBRUN_DRIVER=1 → \\.\ROBRUN) ---
+    mem::DrvInit();
 
     // --- PID: arg o discovery per nome (NO CreateProcess) ---
     DWORD pid = 0;
@@ -73,32 +90,59 @@ int main(int argc, char** argv) {
     } else {
         const auto found = mem::FindPidByName(L"ROB RUN.exe");
         if (!found) {
-            std::printf("[-] 'ROB RUN.exe' non trovato fra i processi attivi.\n");
+            mem::Logf("[-] 'ROB RUN.exe' non trovato fra i processi attivi.\n");
             return 1;
         }
         pid = *found;
     }
-    std::printf("[pid] target PID=%lu\n", static_cast<unsigned long>(pid));
+    mem::Logf("[pid] target PID=%lu\n", static_cast<unsigned long>(pid));
 
     HANDLE h = mem::OpenTarget(pid);
     if (!h) {
-        std::printf("[-] OpenProcess fallito (pid=%lu, err=%lu) — EAC?\n",
-                    static_cast<unsigned long>(pid), GetLastError());
+        mem::Logf("[-] OpenProcess fallito (pid=%lu, err=%lu) — EAC?\n",
+                  static_cast<unsigned long>(pid), GetLastError());
         return 1;
     }
 
-    const uintptr_t gaBase = mem::FindGameAssemblyBase(h);
-    std::printf("[mod] GameAssembly.dll base=0x%llX%s\n",
-                (unsigned long long)gaBase,
-                gaBase == GAMEASSEMBLY_BASE ? " (preferred)" : " (runtime)");
+    // --- T9(1)+(2): probe [vq] sulla catena GameModels, [pbi] su ntdll ---
+    mem::VqProbeChain(h);
+
+    // --- T10: PEB read probe (gate VM_READ) + Ldr walk (base discovery) ---
+    // PbiProbe restituisce la PebBaseAddress viva (MAI hardcodata).
+    // PebImageBaseProbe = RPM su PebBase+0x10: se passa, VM_READ funziona
+    // (ipotesi b uccisa) e si autorizza il walk; se err=5 → L2 driver, STOP.
+    uintptr_t ldrBase = 0;
+    if (const auto peb = mem::PbiProbe(h)) {
+        if (mem::PebImageBaseProbe(h, *peb)) {
+            if (const auto b = mem::LdrWalkGameAssembly(h, *peb))
+                ldrBase = *b;
+        }
+        // gate KO → il verdetto è già loggato da PebImageBaseProbe
+    } else {
+        mem::Logf("[peb] PBI senza PebBaseAddress → skip PEB probe + Ldr walk\n");
+    }
+
+    const uintptr_t gaBase = ldrBase ? ldrBase : mem::FindGameAssemblyBase(h);
+    mem::Logf("[mod] GameAssembly.dll base=0x%llX%s\n",
+              (unsigned long long)gaBase,
+              ldrBase ? " (ldr-walk)"
+                      : (mem::g_drvBase && gaBase == *mem::g_drvBase)
+                            ? " (driver)" // T12: Ldr walk kernel-side
+                      : (mem::g_smiBase && gaBase == *mem::g_smiBase)
+                            ? " (smi)" // T11: NtQuerySystemInformation(12)
+                      : gaBase == GAMEASSEMBLY_BASE
+                            ? " (preferred)"
+                            : (mem::g_envBase && gaBase == mem::g_envBase)
+                                  ? " (env)"
+                                  : " (runtime)");
 
     // --- Loop 1s ---
     while (true) {
-        std::printf("\n--- tick ---\n");
+        mem::Logf("\n--- tick ---\n");
 
         const auto gm = boot::ResolveGameModels(h, gaBase);
         if (!gm) {
-            std::printf("[-] GameModels slot vuoto (0x%llX) — gioco in menu?\n",
+            mem::Logf("[-] GameModels slot vuoto (0x%llX) — gioco in menu?\n",
                         (unsigned long long)(gaBase + RVA_GameModels_StaticSlot));
         } else {
             HexDumpChain(h, *gm);
@@ -106,16 +150,16 @@ int main(int argc, char** argv) {
             // T7(a): discovery holder WorldModel → entities → prime 5 entry.
             const auto wm = boot::FindWorldModel(h, *gm);
             if (!wm) {
-                std::printf("[scan] holder WorldModel non trovato "
+                mem::Logf("[scan] holder WorldModel non trovato "
                             "(dump 64 ptr sopra per analisi offline)\n");
             } else {
-                std::printf("[scan] holder WorldModel = 0x%llX\n",
+                mem::Logf("[scan] holder WorldModel = 0x%llX\n",
                             (unsigned long long)*wm);
                 const auto tgt = boot::ResolveWorldEntities(h, *wm);
                 if (!tgt) {
-                    std::printf("[-] ResolveWorldEntities fallita: WM+0x38 → WE, WE+0x18 → dict\n");
+                    mem::Logf("[-] ResolveWorldEntities fallita: WM+0x38 → WE, WE+0x18 → dict\n");
                 } else {
-                    std::printf("[we ] worldEntities=0x%llX dict=0x%llX\n",
+                    mem::Logf("[we ] worldEntities=0x%llX dict=0x%llX\n",
                                 (unsigned long long)tgt->worldEntities,
                                 (unsigned long long)tgt->battleCharsDict);
                     PrintEntities(h, tgt->battleCharsDict);

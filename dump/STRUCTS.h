@@ -301,7 +301,10 @@ struct GameModel {
 // ---------------------------------------------------------------------------
 //
 // [ROOT ✅ T2 capstone]  static slot RVA 0x74B1DE8 → GameModels obj → +0xB8 → blob refs
-//   (alternativa: istanza classe Game → Game+0xE0 GameModel — holder TODO T4)
+// [holder WorldModel ✅ T4 CLOSED] holder OPACO al managed: ctor 0x412FD80 (12 param),
+//   0 call-site rel32, 0 typed refs, 0 LE64/LE32/rip-rel → creato/detuto dal C++ nativo.
+//   → Risoluzione in Fase A = catena gestita nota: Game+0xE0 → GameModel+0x10 → BattleModel
+//     → WorldModel+0x38 (NON cercare il holder). Dettaglio: ANALISI_CLASSI.md §ROOT RUNTIME.
 //
 // GameModel+0x10  → BattleModel
 // BattleModel+0x18 → BattleConnectionModel  (+0x30 _entityId = EntityId locale)
@@ -318,11 +321,15 @@ struct GameModel {
 // BattleCharacterModel+0xA8 → VectorInputModel (+0x10 _x, +0x14 _y, +0x18 _contains) — ✅ T5
 
 // ---------------------------------------------------------------------------
-// Dictionary<int, T> — layout .NET (per iterazione entries in external read)
+// Dictionary<int, T> — ✅ T6 NOTTE 20/12 (dump.cs 732679–757756, TID 13672)
+// RISOLTO: è il Dictionary<TKey,TValue> STANDARD di mscorlib/System.Private.CoreLib
+// (tutti i metodi RVA: -1 = shared generics, nessun corpo custom) → layout canonico.
 // ---------------------------------------------------------------------------
-// entries array:  Dictionary+0x18 (pointer a array di Entry{int key; T value;})
-// count:          Dictionary+0x20? (verificare: in .NET Core _count è a 0x20?)
-// ⚠ VERIFICARE con il runtime di ROB RUN (potrebbe essere Dictionary custom:
-//   controllare namespace Dictionary<,> in dump.cs)
-// ALTERNATIVA più safe per external reader: hook-free scan della entry array
-// dopo aver risolto il pointer a 0x18.
+struct DictionaryEntries { void* _vtable; void* _monitor; };  // Entry[] (array)
+// Layout Dictionary<TKey,TValue> (dai field pointer):
+//   0x18  _entries   Entry[]* — array di Entry { TKey key @0x0 (int); TValue value @0x8 (ptr) }
+//   0x20  _count     int32    numero entry vive
+//   0x24  _freeList  int32    head free list (-1 se vuota)
+// Stride Entry = 16 byte (4 key + 4 padding + 8 value ptr).
+// External read: iterate i = 0.._count-1 sulla entry array, scarta i su free list.
+// external_reader\Dictionary.h = scan hook-free già implementato (T6).

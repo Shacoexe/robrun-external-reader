@@ -20,8 +20,9 @@ GameModels (STATIC class, TID 3335)
          ├─ BattleModel+0x18 → BattleConnectionModel (TID 4313)
          │    └─ +0x30 _entityId (IPrimitiveData<int>) = EntityId locale
          ├─ BattleModel+0x90 → IBattleEntitiesModel
-         └─ WorldModel (TID 3349) [holder TODO — non è field privato da nessuna parte,
-              iniezione DI/property → da trovare in Ghidra]
+         └─ WorldModel (TID 3349) [holder ✅ T4 CHIUSO — opaco al managed: 0 call-site,
+              0 typed refs, 0 LE64/LE32/rip-rel → creato/detuto dal C++ nativo;
+              si raggiunge SOLO via la catena Game+0xE0 qui sopra]
              └─ WorldModel+0x38 → WorldEntitiesModel (TID 3364)
                  └─ +0x18 Dictionary<int, BattleCharacterModel> _battleCharacters ⭐
 ```
@@ -51,9 +52,9 @@ Metodi REALI: `Start` **0x4213A20** · `Stop` **0x4213A70** · get_IsInProcess 0
 ### IPrimitiveData<T> → BasePrimitiveData<T> (TID 32132/32133/32134)
 - Interfaccia: solo `Value {get;set;}` (slot 0/1)
 - **⚠ Quirk dumper v39**: tutti i field di BasePrimitiveData riportati a 0x0 (generici fully-shared)
-- Layout atteso: klass 0x0, monitor 0x8, `_serializer` 0x10, **`_value` 0x18**, `_changed` 0x20
-- → **da confermare** in Ghidra su `BasePrimitiveData<int>` get_Value o live-scan
-- Ctor BasePrimitiveData<int> RVA: 0x7088B0 (ista nel blocco GenericInstMethod)
+- ✅ **T3 NOTTE 20/12 — CONFIRMED via capstone**: layout klass 0x0, monitor 0x8, `_serializer` 0x10, **`_value` 0x18**, `_changed` 0x20
+  - `get_Value` RVA 0x709140 = `mov eax,[rcx+0x18]; ret` · `set_Value` 0x251C3B0 = `mov [rcx+0x18],edx` + delegate Changed via [rcx+0x20]
+  - Ctor BasePrimitiveData<int> RVA 0x7088B0: store +0x10 = _serializer, tail-jmp ctor base
 
 ### BattleCharacterModel (TID 4336) — 105 field, 0x10..0x350
 Highlights: Id 0x38 · Transform 0x58 · MoveInput 0xA8 · Velocity 0xB8 · **FireModel 0xC0** · IsDead 0xF0 · **DamageImmune 0x110⭐** · HitBoxAccess 0x120 · IsSprinting 0x148 · Weapon 0x150 · WeaponReload 0x158 · InVehicle 0x1D0 · **Role 0x210** (robber/cop) · CharacterSpeed 0x180 · Knockout 0x2A0 · Revival 0x2A8
@@ -166,10 +167,10 @@ Lettura external = `ReadFloat(charat(base+0xA8)+0x10)`, `+0x14`, byte `+0x18`.
 - [x] Holder di WorldModel → **T4: opaco al managed (5 dead-end verificati, scanner validato)** — vedi ROOT RUNTIME
 - [x] Root runtime: static slot GameModels → **T2: 0x74B1DE8 → +0xB8 refs** — vedi ROOT RUNTIME
 - [x] Offset `_value` = 0x18 in BasePrimitiveData<T> → **T3: CONFIRMED** (get_Value 0x709140 = `mov eax,[rcx+0x18]`)
-- [ ] Dictionary<int,T> di ROB RUN: layout .NET standard o custom? (verificare namespace in dump.cs)
+- [x] Dictionary<int,T> di ROB RUN → **T6 ANSWERED**: Dictionary standard mscorlib (TID 13672, dump.cs 732679–757756): `_entries` 0x18, `_count` 0x20, `_freeList` 0x24, stride Entry 16 byte (key@0x0, value@0x8); tutti i metodi RVA:-1 (shared generics) → layout canonico + scan hook-free (in `external_reader\Dictionary.h`)
 - [x] Consumer di MoveInput (motore movimento) — ✅ T5 fatto via capstone (sezione MOVIMENTO; cross-check Ghidra opzionale)
 - [ ] RE EAC-EOS + provider cheat (spoofer)
-- [ ] Conferma incrociata T4/T5 con xref Ghidra (import in corso: `ghidra_proj\import.log`)
+- [ ] Conferma incrociata T4/T5 con xref Ghidra — ⚠ stato 21/12: **full analysis OOM 2× anche con -Xmx12G** (X86Analyzer 07:00 + NGramUtils 03:40); l'import **-noanalysis è andato a buon fine** (`import_noanalysis3.log`, `REPORT: Import succeeded`, DB salvato in `ghidra_proj\robrun.rep` ~391MB). Opzione: script headless che disassembla i function noti per indirizzo (0x412FD80, 0x3875130) senza full analysis; oppure analysis selettiva per-analyzer. Priorità BASSA: T2-T5 già provati a machine code via capstone.
 
 ## 🗂 ARTIFACTS
 | File | Contenuto |

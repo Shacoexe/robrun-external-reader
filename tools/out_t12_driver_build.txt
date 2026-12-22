@@ -1,0 +1,16 @@
+=== T12 DRIVER BUILD Tue 12/22/2026 19:22:46.54 === 
+WVER=10.0.26100.0 
+VSINSTALL=C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools 
+MSVCVER=14.51.36231 
+CLX=C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.51.36231\bin\Hostx64\x64 
+--- cl /kernel --- 
+Microsoft (R) C/C++ Optimizing Compiler Version 19.51.36260 for x64
+Copyright (C) Microsoft Corporation.  All rights reserved.
+
+robrun_driver.cpp
+=== CL EXIT 0 
+--- link /DRIVER --- 
+Microsoft (R) Incremental Linker Version 14.51.36260.0
+Copyright (C) Microsoft Corporation.  All rights reserved.
+
+=== LINK EXIT 0 Tue 12/22/2026 19:22:47.29 

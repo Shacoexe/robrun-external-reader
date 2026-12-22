@@ -65,17 +65,24 @@ reverse engineering IL2CPP, hooking nativi, bypass EAC-EOS. Priorità assoluta: 
 - **Fase B — Validazione Damage chokepoint**: cella `_health` prima/dopo colpo in combate reale.
 - **Fase C — Internal (solo se serve)**: hook `HealthModel.Damage` (god-mode) + `FireModel.Start/Stop` (no-recoil) via manual-map loader + MinHook, overlay D3D12.
 
+## 🌙 DEBRIEF NOTTE 20→21/12 (toolbox chat, 21/12)
+
+- T1–T6 tutti FATTO e **verificati su disco**: exe in `external_reader\x64\Release\`, STRUCTS.h + ANALISI_CLASSI.md aggiornati (T2 slot 0x74B1DE8, T3 _value 0x18, T4 holder opaco, T5 VectorInput, T6 Dictionary confermato 0x18/0x20/0x24 stride 16)
+- Ghidra: DB ~391MB in `ghidra_proj\` — **import -noanalysis OK** (`import_noanalysis3.log` "Import succeeded"); full analysis **OOM 2× anche con -Xmx12G** (X86Analyzer/ScalarOperandAnalyzer) → cross-check Ghidra T4/T5 = **priorità BASSA** (capstone = proof a machine code, T4 ha 5 dead-end)
+- HEAD git: **b196568** (reflog = chain NIGHT_REPORT + 1 commit "T1: log")
+
 ## ⏳ TASK AL RIPRESA (in ordine)
 
-1. ~~ANALISI_CLASSI.md~~ ✅ rigenerato sessione 3 (toolbox)
-2. ~~Follow-up dump (a/b/c)~~ ✅ sessione 3 → `dump\STRUCTS.h` + `dump\ANALISI_CLASSI.md`:
-   - HealthModel sta in **BattleCharacterPrivateModel+0x1B0** (TID 4325), NON in BattleCharacterModel
-   - BasePrimitiveData<T>: quirk v39 field a 0x0 → _value atteso **0x18** (⚠ confermare Ghidra)
-   - Root: GameModels static (getter RVA 0x40BDFD0) / Game+0xE0 → GameModel+0x10 → BattleModel+0x18/+0x90
-   - ⚠ Holder WorldModel = DI, TODO Ghidra
-3. **Ghidra headless** su GameAssembly.dll: (a) disasm GameModels.get_References → static slot; (b) BasePrimitiveData<int>.get_Value → _value offset; (c) holder WorldModel; (d) consumer MoveInput
-4. RE EAC-EOS (.sys/.exe + start_protected_game.exe) e RE provider cheat (spoofer)
-5. Scaffale C++ external reader (catena STRUCTS.h) → test live smurf
+1. ~~Ghidra headless T2-T5~~ ✅ notte via capstone (Ghidra cross-check de-prioritized)
+2. ~~Scaffale C++ external reader~~ ✅ T6 build pulita — ma **non cablato del tutto** (review toolbox 21/12 → T7)
+3. **T7 — external reader live-ready** (Qwen Code: modifica C++ + rebuild MSBuild Release|x64, toolset v145):
+   - **(a) CABLARE il loop**: in `main.cpp` `PrintEntities` è `[[maybe_unused]]` e mai chiamato; dopo `ResolveGameModels` manca tutto il passo WorldModel→entities. Loop target: ResolveGameModels → discovery WorldModel → `boot::ResolveWorldEntities` → `PrintEntities`
+   - **(b) Discovery WorldModel** da blob References/ComputedReferences: scan puntatori; per ogni candidato `c`: leggi `*(c+0x38)` → obj; `*(obj+0x18)` → dict; valida dict con `_count` plausibile (1..200) e una entry con `*(value+0x38)` = int sensato → è WorldModel. Testare anche il blob a `*(refsBlob+0x8)` (ComputedReferences). Se entrambi i blob falliti: stampare i primi 64 puntatori di entrambi per analisi offline
+   - **(c) Trace diagnostica per hop**: dopo ogni ReadPtr/ReadVal fallito stampare `GetLastError()` + probe `VirtualQueryEx` sull'indirizzo (distinguere bad-address [MEM_FREE] vs protetto [MEM_COMMIT ma RPM negato] vs partial copy). Un hop che fallisce silenziosamente brucia una sessione smurf
+   - **(d) FindGameAssemblyBase**: se `EnumProcessModulesEx` fallisce e si usa il fallback preferred-base → stampare WARNING esplicito (con ASLR il fallback è quasi certamente sbagliato → catena morta senza spiegazione)
+   - **(e)** Rebuild + criterio: 0 errori/0 warning, exe aggiornato in `x64\Release\`
+4. **Test live smurf** (utente, non Qwen): `external_reader.exe [pid]` → verificare: base modulo ≠ preferred, slot 0x74B1DE8 valido, entity count > 0, HP primi 5 in 0..maxAmount e coerenti in combate. EAC-EOS può negare VM_READ → interpretare la trace T7c (partial copy = pagina alta, non necessarily ban-risk; negato totale = piano driver L2)
+5. RE EAC-EOS (.sys/.exe + start_protected_game.exe) e RE provider cheat (spoofer)
 
 > ⚠ Toolbox: `grep_files` SALTA dump.cs 74MB silenziosamente → usare sandbox JS fs o rg da shell.
 
@@ -106,4 +113,9 @@ reverse engineering IL2CPP, hooking nativi, bypass EAC-EOS. Priorità assoluta: 
 - Scan HWID: `C:\Users\Public\robrun_hwcheck.ps1`, `hw_out_utf8.txt`
 - PR v39: https://github.com/Perfare/Il2CppDumper/pull/934 (diff: `.../934.diff`)
 - Issue GOM v39: https://github.com/Perfare/Il2CppDumper/issues/924
-- Game: `D:\SteamLibrary\steamapps\common\Rob Run\`
+- Game: `D:\SteamLibrary\steamapps\common\Rob Run\`## 🌙 NOTTE 21→22/12/2026 (sessione in corso)
+
+- **NIGHT_TASKS.md = missione della notte** (T11 probe SystemModuleInformation → T12 driver L2 scaffold+build → T13 report). Regole ferree dentro, vale il file.
+- T10 chiuso: **EAC filtra NtReadVirtualMemory per-pid** (L1 handle vince, PBI OK, PEB committata, RPM → err=5). Verdetto in `NIGHT_LOG.md` entry ~23:20 + `live_test4.txt`.
+- Stato repo: exe T10 `x64\Release\external_reader.exe` (5d379280…, 35.328 B), diario aggiornato, T10_BUILD.bat/T10_RUN.bat in repo.
+- Tool attention: `backgroundCommandManager` e notifier della toolbox in avaria stasera → la toolbox orchestra via .bat + polling file; Qwen è il braccio shell.
