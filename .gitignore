@@ -1,0 +1,28 @@
+# ============ Build artifacts ============
+x64/
+.vs/
+[Bb]in/
+[Oo]bj/
+*.vcxproj.user
+*.obj
+*.sys
+*.exe
+*.pdb
+*.ilk
+*.iobj
+*.ipdb
+diag.log
+
+# ============ RE tooling (installables / bulky local artifacts) ============
+tools/ghidra/
+tools/ghidra_12.2.zip
+tools/ghidra_release.json
+ghidra_proj/
+Il2CppDumper-v39/
+
+# ============ Agent / session noise ============
+.qwen/tmp/
+.ai_toolbox_context.msgpack
+qwen_launch.log
+tools/out_*.txt
+tools/*.output
