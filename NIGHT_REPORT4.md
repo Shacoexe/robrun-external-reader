@@ -74,6 +74,6 @@ Validazione Damage chokepoint: cella `_health` (doppia indirezione IPrimitiveDat
 ## CATENA COMMIT
 
 ```
-(T11) build notte 00:24 → exe b4f8648b
-(T12) <vedi git log — commit T12 sotto>
+21a30e9  Report NIGHT_REPORT3 (pre-T12)
+f27c811  T12: driver L2 read + client selector ROBRUN_DRIVER + WDK + sign + report4
 ```

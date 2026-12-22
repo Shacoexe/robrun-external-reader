@@ -206,4 +206,4 @@
 - Dettaglio T12(c) client: `Memory.h` — struct specolari DrvReadReq/Out + DrvBaseReq/Out (allineamento default, niente pack, stessi CTL_CODE 0x821/0x822); `DrvInit()` (env ROBRUN_DRIVER → CreateFile \\.\ROBRUN, KO non-fatale → fallback RPM con WARNING); `DrvRead` (trace [drv] NTSTATUS/got/winerr); `DrvBase` (g_drvBase esposto); **ReadMem → selettore driver/RPM in cima** (stessa firma, trace identica); **FindGameAssemblyBase step −1** (driver base prima di smi/toolhelp/enum/env/preferred). `main.cpp` — `mem::DrvInit()` dopo env block; suffisso `" (driver)"` nel ternario [mod] con priorità su smi.
 - Firma: `T12_SIGN.bat` — New-SelfSignedCertificate CurrentUser\My con TextExtension `'2.5.29.37={text}1.3.6.1.5.5.7.3.3'` (la virgola tra i due token = ERROR_INVALID_PARAMETER 0x80070057, unicum obbligatorio) + signtool /fd SHA256 /sha1 → EXIT 0.
 - File toccati: `robrun_driver\{robrun_driver.cpp, T12_DRIVER_BUILD.bat, T12_SIGN.bat}`, `external_reader\{Memory.h, main.cpp}`, `T12_READER_BUILD.bat`, `tools\out_t12_{wdk,driver_build,sign,reader_msbuild}.txt`, `tools\t12_cert_thumb.txt`, `NIGHT_LOG.md`
-- Commit: (sotto)
+- Commit: f27c811
