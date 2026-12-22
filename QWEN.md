@@ -31,7 +31,7 @@ reverse engineering IL2CPP, hooking nativi, bypass EAC-EOS. Priorità assoluta: 
 4. Build con .NET 11 SDK (csproj multi-target net6/net8 → serve `-f net8.0` al publish; Qwen Code l'ha auto-risolto)
 5. Config dumper: `RequireAnyKey: false` per modalità non-interattiva
 6. 🎉 **DUMP GENERATO**: `dump.cs` = **74.377.281 byte, 34.717 classi** (+ il2cpp.h, script.json, stringliteral.json, DummyDll\) in `Il2CppDumper-v39\build\`, copia in `C:\Users\norum\robrun\dump\dump.cs`
-7. Analisi classi da Qwen Code → `dump\ANALISI_CLASSI.md` (+ verifica incrociata toolbox)
+7. Analisi classi da Qwen Code → `docs\ANALISI_CLASSI.md` (+ verifica incrociata toolbox)
 8. Setup Qwen Code: provider custom OpenAI-compat `http://localhost:1234/v1`, model `qwen4-35b-a3b-uncensored`, context 65536, wireApi chat-completions
 
 ## 🔑 FINDINGS CHIAVE (verificati su dump.cs)
@@ -100,7 +100,7 @@ reverse engineering IL2CPP, hooking nativi, bypass EAC-EOS. Priorità assoluta: 
 
 | Componente | Dettaglio |
 |------------|-----------|
-| Launcher | `C:\Users\norum\robrun\ROBRUN.bat` (avvia server LMS se spento + Qwen Code) |
+| Launcher | `C:\Users\norum\robrun\scripts\ROBRUN.bat` (avvia server LMS se spento + Qwen Code) |
 | LM Studio server | `http://localhost:1234/v1`, JIT load, ctx 241152, slot unico (toolbox+CLI si accodano) |
 | Modello | `qwen4-35b-a3b-uncensored` (Qwen4-35B-A3B MoE, IQ4_XS, AtomicChat GGUF) ~470 t/s prompt, ~39 t/s gen |
 | Qwen Code | v0.30.8, settings in `C:\Users\norum\.qwen\settings.json`, default approval mode |
@@ -115,7 +115,15 @@ reverse engineering IL2CPP, hooking nativi, bypass EAC-EOS. Priorità assoluta: 
 - Issue GOM v39: https://github.com/Perfare/Il2CppDumper/issues/924
 - Game: `D:\SteamLibrary\steamapps\common\Rob Run\`## 🌙 NOTTE 21→22/12/2026 (sessione in corso)
 
-- **NIGHT_TASKS.md = missione della notte** (T11 probe SystemModuleInformation → T12 driver L2 scaffold+build → T13 report). Regole ferree dentro, vale il file.
-- T10 chiuso: **EAC filtra NtReadVirtualMemory per-pid** (L1 handle vince, PBI OK, PEB committata, RPM → err=5). Verdetto in `NIGHT_LOG.md` entry ~23:20 + `live_test4.txt`.
-- Stato repo: exe T10 `x64\Release\external_reader.exe` (5d379280…, 35.328 B), diario aggiornato, T10_BUILD.bat/T10_RUN.bat in repo.
+- **NIGHT_TASKS.md = missione della notte** (T11 probe SystemModuleInformation → T12 driver L2 scaffold+build → T13 report). Regole ferree dentro, vale il file (ora in `docs\reports\NIGHT_TASKS.md`).
+- T10 chiuso: **EAC filtra NtReadVirtualMemory per-pid** (L1 handle vince, PBI OK, PEB committata, RPM → err=5). Verdetto in `docs\reports\NIGHT_LOG.md` entry ~23:20 + `docs\reports\live_test4.txt`.
+- Stato repo: exe T10 `x64\Release\external_reader.exe` (5d379280…, 35.328 B), diario aggiornato, T10_BUILD.bat/T10_RUN.bat in `scripts\`.
 - Tool attention: `backgroundCommandManager` e notifier della toolbox in avaria stasera → la toolbox orchestra via .bat + polling file; Qwen è il braccio shell.
+
+## 📦 RIORGANIZZAZIONE REPO + GITHUB (22/12/2026)
+
+- Repo pubblicata su **https://github.com/Shacoexe/robrun-external-reader** (private, remote `origin` configurato, branch di lavoro = `main`).
+- **Layout nuovo**: `external_reader/` (codice + `STRUCTS.h`), `driver/` (ex `robrun_driver/`, bat con path fixati), `dump/dump.cs`, `docs/` (`ANALISI_CLASSI.md` + `reports/` = night report/log/prompt/live test), `scripts/` (tutti i bat), `tools/` (solo script RE; ghidra/out_* ignorati).
+- **Branch remote**: `main` = storia pulita 3 commit; `archive/devlog` = storia T1→T12 filtrata via git-filter-repo (Ghidra rimossa, 1.03 GiB → 11 MiB; push originale rifiutato da GitHub per `ghidra_12.2.zip` 543 MB > limite 100 MB); `archive/old-workspace` = vecchio snapshot RE workspace (spuf/audit/vendor).
+- **Branch locale**: `master` = devlog originale **intatto con hash originari** (quelli citati nei report restano validi lì); `main` tracked su origin.
+- README in inglese + LICENSE MIT + description/topics su GitHub. `.gitignore` esteso (x64/, ghidra, Il2CppDumper-v39/, out_*.txt, agent noise).
