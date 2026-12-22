@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dotnet *)",
+      "Bash(dir *)",
+      "Bash(git clone *)",
+      "Bash(mkdir *)",
+      "Bash(copy *)",
+      "Bash(python *)",
+      "Bash(findstr *)"
+    ]
+  },
+  "$version": 4
+}
