@@ -1,0 +1,255 @@
+=== T2 SUMMARY ===
+file size      : 20480
+image base     : 0x140000000
+entry RVA      : 0x2040
+machine        : 0x8664 (8664=x64)
+timestamp      : 1797769235
+sections       : .text(0x3626/0x3800), .rdata(0x668/0x800), .data(0xFF8/0x200), .pdata(0x240/0x400), .edata(0x102/0x200), INIT(0x358/0x400)
+exports (dll=StorFilter.sys):
+   ord 0  DiskDeviceControlHook        -> 0x1520 (.text)
+   ord 1  g_DiskIdFpLenOffset          -> 0x6008 (.data)
+   ord 2  g_DiskIdFpOffset             -> 0x6004 (.data)
+   ord 3  g_DiskOrigSerialOffset       -> 0x600C (.data)
+   ord 4  g_PendingRefresh             -> 0x6FD8 (.data)
+   ord 5  g_SpoofProfileOffset         -> 0x6000 (.data)
+   ord 6  g_SpoofState                 -> 0x6080 (.data)
+.pdata         : 48 RUNTIME_FUNCTIONs
+IAT slots      : 27
+   0x0000000140005000 ntoskrnl.exe!RtlInitUnicodeString
+   0x0000000140005008 ntoskrnl.exe!MmGetSystemRoutineAddress
+   0x0000000140005010 ntoskrnl.exe!KeGetCurrentIrql
+   0x0000000140005018 ntoskrnl.exe!KeInitializeEvent
+   0x0000000140005020 ntoskrnl.exe!KeSetEvent
+   0x0000000140005028 ntoskrnl.exe!KeWaitForSingleObject
+   0x0000000140005030 ntoskrnl.exe!KeInitializeSpinLock
+   0x0000000140005038 ntoskrnl.exe!KeAcquireSpinLockRaiseToDpc
+   0x0000000140005040 ntoskrnl.exe!KeReleaseSpinLock
+   0x0000000140005048 ntoskrnl.exe!ExAllocatePoolWithTag
+   0x0000000140005050 ntoskrnl.exe!ExFreePoolWithTag
+   0x0000000140005058 ntoskrnl.exe!ExQueueWorkItem
+   0x0000000140005060 ntoskrnl.exe!IoAllocateIrp
+   0x0000000140005068 ntoskrnl.exe!IofCompleteRequest
+   0x0000000140005070 ntoskrnl.exe!IoFreeIrp
+   0x0000000140005078 ntoskrnl.exe!IoGetCurrentProcess
+   0x0000000140005080 ntoskrnl.exe!IoGetDeviceObjectPointer
+   0x0000000140005088 ntoskrnl.exe!ObReferenceObjectByHandle
+   0x0000000140005090 ntoskrnl.exe!ObfReferenceObject
+   0x0000000140005098 ntoskrnl.exe!ObfDereferenceObject
+   0x00000001400050A0 ntoskrnl.exe!ZwOpenFile
+   0x00000001400050A8 ntoskrnl.exe!ZwClose
+   0x00000001400050B0 ntoskrnl.exe!MmIsAddressValid
+   0x00000001400050B8 ntoskrnl.exe!IoGetLowerDeviceObject
+   0x00000001400050C0 ntoskrnl.exe!__C_specific_handler
+   0x00000001400050C8 ntoskrnl.exe!IoFileObjectType
+   0x00000001400050D0 ntoskrnl.exe!MmHighestUserAddress
+strings        :
+   0x00000001400050E0 [.rdata] '0123456789ABCDEFGHJKLMNPQRSTUVWXYZ'
+   0x0000000140005108 [.rdata] '\\??\\PhysicalDrive'
+   0x0000000140005130 [.rdata] '\\disk'
+   0x0000000140005140 [.rdata] 'MmCopyVirtualMemory'
+   0x00000001400051A8 [.rdata] '.text$mn'
+   0x00000001400051BC [.rdata] '.text$mn$21'
+   0x00000001400051D0 [.rdata] '.idata$5'
+   0x00000001400051E4 [.rdata] '.rdata'
+   0x00000001400051F4 [.rdata] '.rdata$voltmd'
+   0x000000014000520C [.rdata] '.rdata$zzzdbg'
+   0x0000000140005224 [.rdata] '.xdata'
+   0x0000000140005254 [.rdata] '.pdata'
+   0x0000000140005264 [.rdata] '.edata'
+   0x0000000140005274 [.rdata] '.idata$2'
+   0x0000000140005288 [.rdata] '.idata$3'
+   0x000000014000529C [.rdata] '.idata$4'
+   0x00000001400052B0 [.rdata] '.idata$6'
+.text           : vaddr=0x1000 vsize=0x3626  insns decoded=3732  coverage=100.0%
+function starts : 94
+
+IMPORT CALLS (80 total):
+   ntoskrnl.exe!MmIsAddressValid                 x29  sites=1194,11FB,1251,1E23,2537,25A6,2603,2621,262F,2641,2654,2667
+   ntoskrnl.exe!ObfDereferenceObject             x10  sites=12B7,2479,249A,24B2,268A,3B5B,3B7C,3B94,3BBF,3BE2
+   ntoskrnl.exe!KeGetCurrentIrql                 x6   sites=1026,1554,157C,1B15,2F52,3E60
+   ntoskrnl.exe!RtlInitUnicodeString             x4   sites=10A9,20A4,2410,3AD5
+   ntoskrnl.exe!ExFreePoolWithTag                x4   sites=1F8F,1F9D,1FD4,1FE7
+   ntoskrnl.exe!ObfReferenceObject               x4   sites=2457,2482,3B32,3B64
+   ntoskrnl.exe!ExAllocatePoolWithTag            x3   sites=1B5D,1B75,3894
+   ntoskrnl.exe!IofCompleteRequest               x2   sites=15AF,1FBD
+   ntoskrnl.exe!IoFreeIrp                        x2   sites=1BC7,1F6D
+   ntoskrnl.exe!IoGetDeviceObjectPointer         x2   sites=242A,3AF5
+   ntoskrnl.exe!IoGetLowerDeviceObject           x2   sites=248E,3B70
+   ntoskrnl.exe!ZwOpenFile                       x1   sites=1110
+   ntoskrnl.exe!ObReferenceObjectByHandle        x1   sites=114D
+   ntoskrnl.exe!ZwClose                          x1   sites=12C2
+   ntoskrnl.exe!KeAcquireSpinLockRaiseToDpc      x1   sites=1431
+   ntoskrnl.exe!KeReleaseSpinLock                x1   sites=1504
+   ntoskrnl.exe!IoAllocateIrp                    x1   sites=1B9A
+   ntoskrnl.exe!KeInitializeEvent                x1   sites=1C47
+   ntoskrnl.exe!KeWaitForSingleObject            x1   sites=1D3D
+   ntoskrnl.exe!IoGetCurrentProcess              x1   sites=1EE7
+   ntoskrnl.exe!KeInitializeSpinLock             x1   sites=208B
+   ntoskrnl.exe!MmGetSystemRoutineAddress        x1   sites=20AF
+   ntoskrnl.exe!KeSetEvent                       x1   sites=40A4
+
+INDIRECT CALLS (2):
+   0x001D1C  call qword ptr [rsp + 0x58]
+   0x002000  call qword ptr [rsp + 0x58]
+
+RIP-INDIRECT CALLS via data ptr (1):
+   0x001F1E  call [0x140006FE0] (.data)
+
+XCHG insns (5):
+   0x0026D9  xchg qword ptr [rcx], rax
+   0x0038A2  xchg dword ptr [rip + 0x3748], eax
+   0x0039BB  xchg dword ptr [rip + 0x3633], eax
+   0x0039CB  xchg dword ptr [rip + 0x361f], esi
+   0x003BD4  xchg qword ptr [rdx + r14*8], rcx
+
+LOCK-PREFIXED INSNS (4):
+   0x001563  lock cmpxchg dword ptr [rip + 0x4b55], esi
+   0x00158B  lock cmpxchg dword ptr [rip + 0x5a45], esi
+   0x00387D  lock cmpxchg dword ptr [rip + 0x376b], ebx
+   0x0038FC  lock cmpxchg dword ptr [rip + 0x36f0], ebx
+
+MAGIC 0x5354444B32303236 references:
+   0x002068  movabs  0x5354444B32303236
+
+BIG IMMEDIATES (>=0x10000, 822):
+   jb         0x140001AE5          x29
+   jne        0x140001AE5          x18
+   movabs     0xFFFF800000000000   x15
+   je         0x140002674          x9
+   jmp        0x140001AE5          x8
+   mov        0x4E744630           x8
+   imul       0x1000193            x8
+   jb         0x140003DF5          x8
+   je         0x140003DF5          x8
+   jb         0x140002674          x7
+   call       0x140004440          x6
+   call       0x140004180          x6
+   call       0x140002C50          x6
+   je         0x14000270B          x6
+   jmp        0x14000310D          x6
+   jmp        0x140001AEE          x5
+   ja         0x14000270B          x5
+   je         0x140002875          x5
+   je         0x140002B21          x5
+   je         0x140002A39          x5
+   jmp        0x140002E60          x5
+   ja         0x140003861          x5
+   je         0x140004067          x5
+   je         0x140001AE5          x4
+   je         0x140001F58          x4
+   je         0x140002B1F          x4
+   je         0x140002EC7          x4
+   je         0x1400032BD          x4
+   jb         0x140003866          x4
+   jb         0x140003861          x4
+   jmp        0x14000134A          x3
+   je         0x1400013EF          x3
+   je         0x140001FF5          x3
+   ja         0x140001AE5          x3
+   cmp        0x4D030              x3
+   jb         0x1400018A3          x3
+   jne        0x140001ADD          x3
+   cmp        0x4D014              x3
+   ja         0x140001FF5          x3
+   jb         0x140001F58          x3
+
+STRING XREFS:
+   0x00000001400050E0 '0123456789ABCDEFGHJKLMNPQRSTUVWXYZ'  <- lea@0x350D
+   0x0000000140005130 '\\disk'  <- lea@0x2A1E
+   0x0000000140005140 'MmCopyVirtualMemory'  <- lea@0x2098
+
+DATA XREFS (rip-rel, non-string, non-IAT):
+   0x0000000140001520 (.text) <- lea@0x26C6
+   0x00000001400038E0 (.text) <- lea@0x38AE
+   0x0000000140004090 (.text) <- lea@0x1C83
+   0x0000000140005128 (.rdata) <- mov@0x2347, mov@0x3A2C
+   0x0000000140006040 (.data) <- mov@0x4165, test@0x4462, test@0x4581
+   0x0000000140006080 (.data) <- lea@0x1470, mov@0x2134
+   0x0000000140006088 (.data) <- mov@0x1536, mov@0x26DC
+   0x0000000140006090 (.data) <- mov@0x26D2
+   0x0000000140006098 (.data) <- mov@0x213E, mov@0x2314, mov@0x289A
+   0x000000014000609C (.data) <- mov@0x2147, mov@0x28A4, mov@0x3C31
+   0x00000001400060A0 (.data) <- mov@0x2150, mov@0x2307, mov@0x28AB
+   0x00000001400060A4 (.data) <- mov@0x2159, mov@0x2F3A
+   0x00000001400060A8 (.data) <- mov@0x2162, mov@0x2325, mov@0x28B2
+   0x00000001400060B0 (.data) <- mov@0x216C, cmp@0x3E44, mov@0x3E6E, mov@0x3E83
+   0x00000001400060B8 (.data) <- mov@0x2177, mov@0x3EA7, mov@0x3EBD
+   0x00000001400060C0 (.data) <- mov@0x153F, mov@0x2211
+   0x00000001400060C4 (.data) <- cmp@0x3E52, lea@0x3FE1
+   0x0000000140006148 (.data) <- lea@0x230D, lea@0x3BCA, lea@0x3C4E
+   0x00000001400061C8 (.data) <- cmp@0x14C5, lea@0x220A
+   0x0000000140006368 (.data) <- lea@0x391B
+   0x000000014000638F (.data) <- cmp@0x145A, mov@0x232F
+   0x00000001400067A4 (.data) <- lea@0x397A
+   0x0000000140006AC8 (.data) <- lea@0x2235
+   0x0000000140006BD8 (.data) <- lea@0x22A6
+   0x0000000140006FD8 (.data) <- mov@0x1572
+   0x0000000140006FDC (.data) <- cmp@0x207B, mov@0x2091
+   0x0000000140006FE0 (.data) <- cmp@0x1EC4, mov@0x20B8
+   0x0000000140006FE8 (.data) <- lea@0x142A, lea@0x14FD, lea@0x2084
+
+TOP FUNCTIONS by size:
+   sub_109F                 rva 0x00109F size=0x146   insns=64    callees=-
+   sub_11E5                 rva 0x0011E5 size=0x56    insns=22    callees=-
+   sub_123B                 rva 0x00123B size=0x5E    insns=22    callees=-
+   sub_12F0                 rva 0x0012F0 size=0x5A    insns=28    callees=-
+   sub_1380                 rva 0x001380 size=0x90    insns=51    callees=-
+   sub_1448                 rva 0x001448 size=0xAD    insns=33    callees=-
+   DiskDeviceControlHook    rva 0x001520 size=0x5B7   insns=333   callees=sub_3870,sub_3C10,sub_3E20
+   sub_1AEE                 rva 0x001AEE size=0x94    insns=37    callees=sub_1410
+   sub_1BB1                 rva 0x001BB1 size=0x8C    insns=40    callees=sub_4180,sub_4440
+   sub_1C3D                 rva 0x001C3D size=0x175   insns=82    callees=sub_2C50,sub_2E60
+   sub_1DB2                 rva 0x001DB2 size=0x1A6   insns=88    callees=sub_2B40,sub_35D0,sub_4180
+   sub_1F58                 rva 0x001F58 size=0x82    insns=34    callees=sub_4180,sub_4440
+   sub_2004                 rva 0x002004 size=0x3C    insns=25    callees=-
+   EntryPoint               rva 0x002040 size=0x3B8   insns=201   callees=sub_4180
+   sub_23F8                 rva 0x0023F8 size=0x328   insns=206   callees=sub_2880,sub_3870
+   sub_2720                 rva 0x002720 size=0x5A    insns=27    callees=-
+   sub_277A                 rva 0x00277A size=0x96    insns=55    callees=-
+   sub_2810                 rva 0x002810 size=0x70    insns=41    callees=-
+   sub_2880                 rva 0x002880 size=0x105   insns=55    callees=-
+   sub_2985                 rva 0x002985 size=0x69    insns=27    callees=-
+   sub_29EE                 rva 0x0029EE size=0x82    insns=31    callees=sub_2720
+   sub_2A70                 rva 0x002A70 size=0x6F    insns=28    callees=-
+   sub_2B40                 rva 0x002B40 size=0x66    insns=33    callees=-
+   sub_2BA6                 rva 0x002BA6 size=0x5B    insns=30    callees=sub_4180
+   sub_2C50                 rva 0x002C50 size=0x56    insns=27    callees=-
+   sub_2CA6                 rva 0x002CA6 size=0x187   insns=100   callees=-
+   sub_2E2D                 rva 0x002E2D size=0x33    insns=22    callees=-
+   sub_2E60                 rva 0x002E60 size=0xC0    insns=66    callees=-
+   sub_2F6D                 rva 0x002F6D size=0x78    insns=26    callees=sub_1410,sub_3A00
+   sub_2FE5                 rva 0x002FE5 size=0x6B    insns=25    callees=-
+   sub_3050                 rva 0x003050 size=0x5E    insns=28    callees=-
+   sub_30AE                 rva 0x0030AE size=0x5F    insns=24    callees=sub_3140
+   sub_310D                 rva 0x00310D size=0x33    insns=26    callees=-
+   sub_3140                 rva 0x003140 size=0xEF    insns=71    callees=-
+   sub_322F                 rva 0x00322F size=0x62    insns=30    callees=sub_4180
+   sub_3291                 rva 0x003291 size=0x3F    insns=28    callees=sub_4440
+   sub_32D0                 rva 0x0032D0 size=0x20B   insns=152   callees=sub_2810
+   sub_34E2                 rva 0x0034E2 size=0x7B    insns=33    callees=-
+   sub_3575                 rva 0x003575 size=0x5B    insns=34    callees=-
+   sub_35D0                 rva 0x0035D0 size=0x190   insns=91    callees=sub_2C50
+   sub_3760                 rva 0x003760 size=0xED    insns=58    callees=sub_2C50
+   sub_3870                 rva 0x003870 size=0xF2    insns=75    callees=sub_2F20
+   sub_3962                 rva 0x003962 size=0x9E    insns=55    callees=sub_1000
+   sub_3A00                 rva 0x003A00 size=0xC5    insns=52    callees=-
+   sub_3AC5                 rva 0x003AC5 size=0x14B   insns=89    callees=sub_2880
+   sub_3C10                 rva 0x003C10 size=0x91    insns=33    callees=-
+   sub_3CA1                 rva 0x003CA1 size=0x64    insns=23    callees=-
+   sub_3D05                 rva 0x003D05 size=0x68    insns=24    callees=-
+   sub_3E20                 rva 0x003E20 size=0xBB    insns=42    callees=-
+   sub_3F22                 rva 0x003F22 size=0x8A    insns=32    callees=-
+   sub_3FAC                 rva 0x003FAC size=0x80    insns=35    callees=sub_12F0,sub_4440
+   sub_402C                 rva 0x00402C size=0x94    insns=46    callees=-
+   sub_40C0                 rva 0x0040C0 size=0xC0    insns=71    callees=-
+   sub_4180                 rva 0x004180 size=0x100   insns=63    callees=-
+   sub_42AF                 rva 0x0042AF size=0x91    insns=27    callees=-
+   sub_4340                 rva 0x004340 size=0x80    insns=35    callees=-
+   sub_43C0                 rva 0x0043C0 size=0x80    insns=51    callees=-
+   sub_4440                 rva 0x004440 size=0x14A   insns=128   callees=-
+   sub_458A                 rva 0x00458A size=0x76    insns=79    callees=sub_4600
+
+PDATA CROSS-CHECK:
+  RUNTIME_FUNCTIONs covering .text: 48 (of 48 total)
+  my call-target starts w/o pdata : 1044,109F,11E5,123B,1299,12B7,134A,1380,1448,14F5,1AD7,1AE5,1AEE,1B82,1BB1,1C3D,1DB2,1F58,1FDA,2004,23F8,277A,2810,2985,29EE,2A70,2ADF,2B0E,2B21,2B23,2BA6,2C01,2C32,2CA6,2E2D,2E60,2F6D,2FE5,3050,30AE,310D,322F,3291,34DB,34E2,355D,3575,3760,384D,3962,3AC5,3CA1,3D05,3D6D,3DB4,3DDD,3DF7,3DFC,3EDB,3F22,3FAC,402C,4280,42AF,4340,43C0,458A,6000,6004,6008,600C,6080,6FD8
+  pdata starts w/o call ref       : 2182,26BD,31C6,32BD,3308,3323,334F,35A9,35B8,35BD,36FA,3748,37B2,3818,3861,3866,38E0,38E6,390A,39C6,39DB,3B03,3B2A,3BAA,3BBF,4090,4580

@@ -1,0 +1,95 @@
+========================================================================
+A: T4_scratch\spuf\build\StorFilter.sys
+  size=18944  sha256=17c19dc7e3f9a58d5c4cedfea340801fddd67ca0c65cdb4599a043db49c7807c
+  machine=0x8664 magic=0x20b nsec=6 timestamp=0x6b2a8196 (2026-12-22 13:56:38Z)
+  entry_rva=0x2050 imagebase=0x140000000 subsystem=1
+  sections:
+    .text    va=0x001000 vs= 12566 rs= 12800 ent=6.28 chars=0x68000020
+    .rdata   va=0x005000 vs=  1576 rs=  2048 ent=3.70 chars=0x48000040
+    .data    va=0x006000 vs=  3976 rs=   512 ent=0.15 chars=0xC8000040
+    .pdata   va=0x007000 vs=   540 rs=  1024 ent=2.44 chars=0x48000040
+    .edata   va=0x008000 vs=   258 rs=   512 ent=2.83 chars=0x40000040
+    INIT     va=0x009000 vs=   832 rs=  1024 ent=3.97 chars=0xCA000040
+  exports (7): DiskDeviceControlHook, g_DiskIdFpLenOffset, g_DiskIdFpOffset, g_DiskOrigSerialOffset, g_PendingRefresh, g_SpoofProfileOffset, g_SpoofState
+  import ntoskrnl.exe (27): ExAllocatePoolWithTag, ExFreePoolWithTag, ExQueueWorkItem, IoAllocateIrp, IoFileObjectType, IoFreeIrp, IoGetCurrentProcess, IoGetDeviceObjectPointer, IoGetLowerDeviceObject, IofCompleteRequest, KeAcquireSpinLockRaiseToDpc, KeInitializeEvent, KeReleaseSpinLock, KeSetEvent, KeWaitForSingleObject, MmGetSystemRoutineAddress, MmHighestUserAddress, MmIsAddressValid, ObReferenceObjectByHandle, ObfDereferenceObject, ObfReferenceObject, RtlInitUnicodeString, ZwClose, ZwOpenFile, __C_specific_handler, memcpy, memset
+  strings: ascii=91 utf16=3
+========================================================================
+B: extract\vesper\spuf\build\StorFilter.sys
+  size=20480  sha256=4b58710c44f2e50f2a78aa9550738e9b3882b7bdee09e7899ed7089d64a3ee09
+  machine=0x8664 magic=0x20b nsec=6 timestamp=0x6b27c813 (2026-12-20 12:20:35Z)
+  entry_rva=0x2040 imagebase=0x140000000 subsystem=1
+  sections:
+    .text    va=0x001000 vs= 13862 rs= 14336 ent=6.22 chars=0x68000020
+    .rdata   va=0x005000 vs=  1640 rs=  2048 ent=3.77 chars=0x48000040
+    .data    va=0x006000 vs=  4088 rs=   512 ent=0.17 chars=0xC8000040
+    .pdata   va=0x007000 vs=   576 rs=  1024 ent=2.54 chars=0x48000040
+    .edata   va=0x008000 vs=   258 rs=   512 ent=2.83 chars=0x40000040
+    INIT     va=0x009000 vs=   856 rs=  1024 ent=4.25 chars=0xCA000040
+  exports (7): DiskDeviceControlHook, g_DiskIdFpLenOffset, g_DiskIdFpOffset, g_DiskOrigSerialOffset, g_PendingRefresh, g_SpoofProfileOffset, g_SpoofState
+  import ntoskrnl.exe (27): ExAllocatePoolWithTag, ExFreePoolWithTag, ExQueueWorkItem, IoAllocateIrp, IoFileObjectType, IoFreeIrp, IoGetCurrentProcess, IoGetDeviceObjectPointer, IoGetLowerDeviceObject, IofCompleteRequest, KeAcquireSpinLockRaiseToDpc, KeGetCurrentIrql, KeInitializeEvent, KeInitializeSpinLock, KeReleaseSpinLock, KeSetEvent, KeWaitForSingleObject, MmGetSystemRoutineAddress, MmHighestUserAddress, MmIsAddressValid, ObReferenceObjectByHandle, ObfDereferenceObject, ObfReferenceObject, RtlInitUnicodeString, ZwClose, ZwOpenFile, __C_specific_handler
+  strings: ascii=100 utf16=3
+========================================================================
+DIFF A -> B
+  sections only in A: []
+  sections only in B: []
+    .data    vs   3976 ->   4088   rs    512 ->    512   ent 0.15 -> 0.17
+    .edata   vs    258 ->    258   rs    512 ->    512   ent 2.83 -> 2.83
+    .pdata   vs    540 ->    576   rs   1024 ->   1024   ent 2.44 -> 2.54
+    .rdata   vs   1576 ->   1640   rs   2048 ->   2048   ent 3.70 -> 3.77
+    .text    vs  12566 ->  13862   rs  12800 ->  14336   ent 6.28 -> 6.22
+    INIT     vs    832 ->    856   rs   1024 ->   1024   ent 3.97 -> 4.25
+  exports: 7 -> 7  onlyA=[] onlyB=[]
+  import dlls: onlyA=[] onlyB=[]
+    ntoskrnl.exe: onlyA=['memcpy', 'memset'] onlyB=['KeGetCurrentIrql', 'KeInitializeSpinLock']
+  ascii strings: 91 -> 100  common=66  onlyA=25 onlyB=34
+      + [B] (D$ H
+      + [B] -fffffff
+      + [B] .fffffff
+      + [B] .text$mn$21
+      + [B] 0XYZAXAY
+      + [B] 6202KDTSH99
+      + [B] <9I9L
+      + [B] @85ZO
+      + [B] @A_A^A]
+      + [B] @SUVWAUH
+      + [B] AQAPRQPH
+      + [B] A]_^]
+      + [B] A]_^][
+      + [B] A_A^A]
+      + [B] D$ H;
+      + [B] H9s t
+      + [B] KeGetCurrentIrql
+      + [B] KeInitializeSpinLock
+      + [B] L; sq
+      + [B] Richs
+      + [B] T$`fB
+      + [B] UVWAUH
+      + [B] \$0E3
+      + [B] d$ AUAVAWH
+      + [B] f9s0u
+      - [A] (_^][
+      - [A] 6202KDTSH91
+      - [A] @A_A^A]A\_^[
+      - [A] @SUVWH
+      - [A] @SVWATAUAVAWH
+      - [A] @SVWATAVAWH
+      - [A] @t3fA9\@
+      - [A] A^A]_]
+      - [A] D$P=0
+      - [A] DL`f9lT u
+      - [A] H9{ t
+      - [A] L;8sq
+      - [A] T$HfD
+      - [A] UVAVH
+      - [A] UWAUAVH
+      - [A] XA_A^A\_^[
+      - [A] \$ A^
+      - [A] f9{0t
+      - [A] fA9\@
+      - [A] memcpy
+      - [A] memset
+      - [A] t&F8D
+      - [A] t(fA9\@
+      - [A] t0F8D
+      - [A] t:fA9
+  utf16 strings: 3 -> 3  common=3  onlyA=0 onlyB=0

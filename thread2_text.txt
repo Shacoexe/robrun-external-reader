@@ -1,0 +1,781 @@
+[Release] ROB RUN Spoofer (Vesper - REWORK of nyxoria) � HWID rotation + deep trace cleaner
+Go to Page...
+UnKnoWnCheaTs - Multiplayer Game Hacking and Cheats
+First-Person Shooters
+ROB RUN
+[Release] ROB RUN Spoofer (Vesper - REWORK of nyxoria) � HWID rotation + deep trace cleaner
+advertisements
+User Name:
+Password:
+Remember Me?
+Reddit
+Twitter
+Facebook
+Page 1 of 8
+2 3 4 5
+Last »
+Thread Tools
+ROB RUN Spoofer (Vesper - REWORK of nyxoria) � HWID rotation + deep trace cleaner
+18th December 2026, 02:28 PM
+# 1
+condicia221
+n00bie
+Join Date: Nov 2024
+Posts: 11
+Reputation: 48
+Rep Power: 51
+View Picture Albums
+-->
+Points: 2,090, Level: 3
+Level up: 99%, 10 Points needed
+Activity: 13.8%
+Last Achievements
+ROB RUN Spoofer (Vesper - REWORK of nyxoria) � HWID rotation + deep trace cleaner
+VESPER SPOOFER � identity rotation + trace wipe for ROB RUN
+EAC (EOS) | Windows 10 / 11 x64 | per-PC CSPRNG identity | temporary mode � no persistence
+⚠ READ THIS FIRST: make a Windows System Restore Point before the first run � so you can roll back if anything goes sideways ⚠
+What it rotates Disks & volumes: fixed-drive serials and live volume serials; every query path (StorageQuery, ATA pass-through, SCSI miniport, SMART, WWN, device-id, VPB) returns one consistent new serial.
+Firmware / SMBIOS: Type 0/1/2/3/4/17 rebuilt inside the physical table, then synced to the mssmbios mirror, WMI and the BIOS registry � no split between read paths.
+Network cards: NDIS miniport permanent + current MAC patched directly, real vendor OUIs, Ethernet + Wi-Fi, override value removed so both views match.
+Graphics / display: VBIOS strings, GPU IDs and monitor EDID serial, checksum kept valid.
+OS / registry identity: MachineGuid, ProductId, HwProfileGuid, HardwareConfig, ComputerHardwareId(s), SQM, SusClientId, DiagTrack, WAT MachineId, NVIDIA ClientUUID and the rest of the set.
+EAC TPM material: quote key evicted from NVRAM (0x810EAC00), Attestation / EacQuoteKey cleaned � the TPM EK itself stays untouched.
+Cleaner: Kefir/DevToDev, Unity, Sentry, EAC/EOS, Steam (loginusers, ssfn, config, avatar/library caches, game userdata), Prefetch, %TEMP%, WER, BAM/DAM, MUICache, ShimCache, Amcache, USN journal, event logs. Locked files are queued for delete-on-reboot.
+Mapper: manual-mapped driver on W^X independent pages, zero \\Driver\\ object, PiDDB / CI hash bucket / MmUnloadedDrivers scrubbed after map, realistic pool tags.
+Temporary by design: no scheduled task, no boot persistence � just run it again next session.
+Self-audit: Leak Scanner tab + VerifyIdentity.exe check that all read paths agree before you launch.
+Prep (Admin CMD + one reboot)
+Kernel memory loaders are blocked while Core Isolation (Memory Integrity) or the Microsoft Vulnerable Driver Blocklist is on. Run in Command Prompt (Admin), then reboot:
+Code:
+reg add "HKLM\SYSTEM\CurrentControlSet\Control\DeviceGuard\Scenarios\HypervisorEnforcedCodeIntegrity" /v "Enabled" /t REG_DWORD /d 0 /f
+reg add "HKLM\SYSTEM\CurrentControlSet\Control\CI\Config" /v "VulnerableDriverBlocklistEnable" /t REG_DWORD /d 0 /f
+shutdown /r /t 0
+HOW TO USE � MUST READ
+Order matters. Skipping steps = split-brain HWID or a broken launch. Create a Windows Restore Point. Win+R → rstrui → Create.
+Run the CMD block above as Administrator, let the PC reboot. This turns off Memory Integrity + Vulnerable Driver Blocklist � the kernel loader refuses to run without it.
+Fully close ROB RUN, Steam, the launcher and any anti-cheat clients (Vanguard / FACEIT). Leftover game processes are killed on start anyway.
+Whitelist the Vesper folder in Defender � the loader/driver is unsigned and will be flagged.
+Start VesperSpoofer.exe as Administrator.
+Cleaner tab → Run Deep Cleaner. If it asks to reboot for queued locked files (temp/prefetch) � reboot first.
+Spoofer tab → Select All Safe (Touch TPM stays off) → Run Full Spoof.
+Wait for "Verification: all applicable paths agree". Leak Scanner → Scan Ban Vectors → everything OK, Leftover Traces clean.
+Close Vesper. Start Steam → log into a fresh account → ROB RUN.
+Next session after a reboot: real IDs are back � run Vesper again before launching.
+Clean first, then spoof, then launch. Never run the cleaner while the game is up.
+Known limits TPM 2.0 EK, measured boot and Secure Boot are firmware � not touched. Restricted servers (TPM 2.0 + Secure Boot gate) still read the real EK; use standard servers.
+After a reboot the real IDs come back � re-run before every session.
+Server-side / behavioural bans are outside the scope.
+waiting for approve
+⬇⬇ DOWNLOAD HERE ⬇⬇
+VesperSpoofer v1.1 minor fixes new upd
+click the line above
+Credit: rework based on the public Nyxoria Spoofer release � Fully working spoofer
+Last edited by condicia221; Yesterday at 12:27 PM .
+condicia221 is online now
+condicia221
+View Public Profile
+Find More Posts by condicia221
+18th December 2026, 02:37 PM
+# 2
+GoatesqueOMG
+n00bie
+Join Date: Nov 2026
+Posts: 5
+Reputation: 10
+Rep Power: 2
+View Picture Albums
+-->
+Does it work even with the EAC update?
+GoatesqueOMG is offline
+GoatesqueOMG
+View Public Profile
+Find More Posts by GoatesqueOMG
+18th December 2026, 02:39 PM
+# 3
+NamasAntRatu
+Posting Well
+Join Date: Nov 2019
+Posts: 29
+Reputation: 11
+Rep Power: 173
+View Picture Albums
+-->
+Points: 5,234, Level: 7
+Level up: 82%, 166 Points needed
+Activity: 1.5%
+Last Achievements
+does it work after new updates?
+NamasAntRatu is offline
+NamasAntRatu
+View Public Profile
+Find More Posts by NamasAntRatu
+18th December 2026, 02:54 PM
+# 4
+chronos
+n00bie
+Join Date: Oct 2005
+Posts: 8
+Reputation: 460
+Rep Power: 516
+View Picture Albums
+-->
+Recognitions
+Donator
+(1)
+Points: 15,973, Level: 16
+Level up: 70%, 427 Points needed
+Activity: 3.1%
+Last Achievements
+can you list the tracefiles you remove? that's all I need
+__________________
+[myg0t]chrono
+chronos is offline
+chronos
+View Public Profile
+Find More Posts by chronos
+18th December 2026, 02:57 PM
+# 5
+condicia221
+n00bie
+Threadstarter
+Join Date: Nov 2024
+Posts: 11
+Reputation: 48
+Rep Power: 51
+View Picture Albums
+-->
+Points: 2,090, Level: 3
+Level up: 99%, 10 Points needed
+Activity: 13.8%
+Last Achievements
+Quote:
+Originally Posted by NamasAntRatu
+does it work after new updates?
+HWID rotation is independent of game patches: kernel offsets are resolved at runtime from the live ntoskrnl PDB (not hardcoded to a game build), and the cleaner targets the same trace paths. If a patch changed what the client reads, the Leak Scanner will show a mismatch — run Cleaner -> Run Full Spoof -> Leak Scanner before launch
+Last edited by condicia221; 18th December 2026 at 03:02 PM .
+condicia221 is online now
+condicia221
+View Public Profile
+Find More Posts by condicia221
+18th December 2026, 03:02 PM
+# 6
+GoatesqueOMG
+n00bie
+Join Date: Nov 2026
+Posts: 5
+Reputation: 10
+Rep Power: 2
+View Picture Albums
+-->
+Quote:
+Originally Posted by condicia221
+HWID rotation is independent of game patches: kernel offsets are resolved at runtime from the live ntoskrnl PDB (not hardcoded to a game build), and the cleaner targets the same trace paths. If a patch changed what the client reads, the Leak Scanner will show a mismatch � run Cleaner -> Run Full Spoof -> Leak Scanner before launch
+Specifically, what did you change compared to Nyxoria�the source you used?
+GoatesqueOMG is offline
+GoatesqueOMG
+View Public Profile
+Find More Posts by GoatesqueOMG
+18th December 2026, 03:05 PM
+# 7
+condicia221
+n00bie
+Threadstarter
+Join Date: Nov 2024
+Posts: 11
+Reputation: 48
+Rep Power: 51
+View Picture Albums
+-->
+Points: 2,090, Level: 3
+Level up: 99%, 10 Points needed
+Activity: 13.8%
+Last Achievements
+Quote:
+Originally Posted by GoatesqueOMG
+Specifically, what did you change compared to Nyxoria�the source you used?
+when its get approved js look in this source
+condicia221 is online now
+condicia221
+View Public Profile
+Find More Posts by condicia221
+18th December 2026, 03:11 PM
+# 8
+kashivrll
+n00bie
+Join Date: Feb 2024
+Posts: 3
+Reputation: 10
+Rep Power: 70
+View Picture Albums
+-->
+Points: 2,104, Level: 4
+Level up: 1%, 696 Points needed
+Activity: 0%
+Last Achievements
+in most of the spoofers i used, disk device id remain unspoofed any reason ? and will this one work?
+kashivrll is offline
+kashivrll
+View Public Profile
+Find More Posts by kashivrll
+18th December 2026, 03:47 PM
+# 9
+dajome3199
+Posting Well
+Join Date: Aug 2026
+Location: Pitulice
+Posts: 28
+Reputation: 10
+Rep Power: 9
+View Picture Albums
+-->
+Points: 101, Level: 1
+Level up: 26%, 299 Points needed
+Activity: 1.5%
+100% not working
+dajome3199 is offline
+dajome3199
+View Public Profile
+Find More Posts by dajome3199
+18th December 2026, 03:50 PM
+# 10
+condicia221
+n00bie
+Threadstarter
+Join Date: Nov 2024
+Posts: 11
+Reputation: 48
+Rep Power: 51
+View Picture Albums
+-->
+Points: 2,090, Level: 3
+Level up: 99%, 10 Points needed
+Activity: 13.8%
+Last Achievements
+Quote:
+Originally Posted by dajome3199
+100% not working
+You�re wrong
+condicia221 is online now
+condicia221
+View Public Profile
+Find More Posts by condicia221
+18th December 2026, 03:57 PM
+# 11
+ystresser
+Posting Well
+Join Date: Sep 2021
+Posts: 28
+Reputation: -21
+Rep Power: 0
+View Picture Albums
+-->
+Points: 4,102, Level: 6
+Level up: 56%, 398 Points needed
+Activity: 1.5%
+Last Achievements
+Quote:
+Originally Posted by chronos
+can you list the tracefiles you remove? that's all I need
+That�s all I need as well; he could also provide the *cleaner* and the *spoofer* as separate components.
+ystresser is online now
+ystresser
+View Public Profile
+Find More Posts by ystresser
+18th December 2026, 04:37 PM
+# 12
+lisaasa
+n00bie
+Join Date: May 2023
+Posts: 10
+Reputation: 266
+Rep Power: 87
+View Picture Albums
+-->
+Points: 2,890, Level: 5
+Level up: 12%, 710 Points needed
+Activity: 1.5%
+Last Achievements
+sounds nice, waiting for approval
+lisaasa is offline
+lisaasa
+View Public Profile
+Find More Posts by lisaasa
+18th December 2026, 04:40 PM
+# 13
+fawadwa
+Banned
+Join Date: Aug 2024
+Location: Silicon Valley, CA
+Posts: 352
+Reputation: 485
+Rep Power: 60
+View Picture Albums
+-->
+Points: 2,191, Level: 4
+Level up: 13%, 609 Points needed
+Activity: 33.8%
+Last Achievements
+n i c e
+__________________
+fawadwa is offline
+fawadwa
+View Public Profile
+Find More Posts by fawadwa
+18th December 2026, 04:52 PM
+# 14
+DewaID
+n00bie
+Join Date: Jul 2023
+Posts: 18
+Reputation: -164
+Rep Power: 0
+View Picture Albums
+-->
+Points: 2,520, Level: 4
+Level up: 60%, 280 Points needed
+Activity: 10.8%
+Last Achievements
+just wait this spoofer bcs my rob run got ban device without cheating that game like zzzzzz
+DewaID is offline
+DewaID
+View Public Profile
+Find More Posts by DewaID
+18th December 2026, 05:03 PM
+# 15
+Txera
+Super H4x0r
+Join Date: Jul 2023
+Location: Portugal
+Posts: 333
+Reputation: 255
+Rep Power: 87
+View Picture Albums
+-->
+Points: 3,774, Level: 6
+Level up: 20%, 726 Points needed
+Activity: 49.2%
+Last Achievements
+getting patched in a min unfortunately
+__________________
+Txera is offline
+Txera
+View Public Profile
+Find More Posts by Txera
+18th December 2026, 05:20 PM
+# 16
+condicia221
+n00bie
+Threadstarter
+Join Date: Nov 2024
+Posts: 11
+Reputation: 48
+Rep Power: 51
+View Picture Albums
+-->
+Points: 2,090, Level: 3
+Level up: 99%, 10 Points needed
+Activity: 13.8%
+Last Achievements
+Quote:
+Originally Posted by Txera
+getting patched in a min unfortunately
+why? say me reason u didnt see a source
+condicia221 is online now
+condicia221
+View Public Profile
+Find More Posts by condicia221
+18th December 2026, 05:21 PM
+# 17
+summerxyz
+n00bie
+Join Date: Mar 2026
+Location: sysmain
+Posts: 17
+Reputation: 10
+Rep Power: 19
+View Picture Albums
+-->
+Points: 661, Level: 1
+Level up: 53%, 239 Points needed
+Activity: 3.1%
+Quote:
+Originally Posted by condicia221
+why? say me reason u didnt see a source
+cuz youre posting it in UC. are not hard to understand lol
+summerxyz is offline
+summerxyz
+View Public Profile
+Find More Posts by summerxyz
+18th December 2026, 06:07 PM
+# 18
+condicia221
+n00bie
+Threadstarter
+Join Date: Nov 2024
+Posts: 11
+Reputation: 48
+Rep Power: 51
+View Picture Albums
+-->
+Points: 2,090, Level: 3
+Level up: 99%, 10 Points needed
+Activity: 13.8%
+Last Achievements
+Quote:
+Originally Posted by summerxyz
+cuz youre posting it in UC. are not hard to understand lol
+it didnt even approved buddy
+condicia221 is online now
+condicia221
+View Public Profile
+Find More Posts by condicia221
+18th December 2026, 07:04 PM
+# 19
+summerxyz
+n00bie
+Join Date: Mar 2026
+Location: sysmain
+Posts: 17
+Reputation: 10
+Rep Power: 19
+View Picture Albums
+-->
+Points: 661, Level: 1
+Level up: 53%, 239 Points needed
+Activity: 3.1%
+Quote:
+Originally Posted by condicia221
+it didnt even approved buddy
+gang u asked for the reason. im just saying the reason to the probably fast patch. im not saying "yo guys dont download cuz it is already patched" haha
+summerxyz is offline
+summerxyz
+View Public Profile
+Find More Posts by summerxyz
+18th December 2026, 07:05 PM
+# 20
+filipeq07
+n00bie
+Join Date: Dec 2026
+Posts: 2
+Reputation: 10
+Rep Power: 1
+View Picture Albums
+-->
+Points: 1, Level: 1
+Level up: 0%, 1 Points needed
+Activity: 0%
+Is it working fine or died like Nyxoria? (I mean 24h ban after spoofing)
+filipeq07 is offline
+filipeq07
+View Public Profile
+Find More Posts by filipeq07
+Reddit
+Twitter
+Facebook
+Page 1 of 8
+2 3 4 5
+Last »
+Similar Threads
+Thread
+Thread Starter
+Forum
+Replies
+Last Post
+[Source] (ROB RUN) Spoofer And Cleaner
+adom2243
+ROB RUN
+542
+Yesterday 08:33 PM
+[Release] Fearly Client Spoofer - ROB RUN HWID Spoofer & Cleaner
+makifaknc42
+ROB RUN
+17th December 2026 11:14 AM
+Tags
+run , reboot , cleaner , spoofer , vesper , tpm , read , boot , real , rob
+Previous Thread
+Next Thread
+Thread Tools
+Show Printable Version
+Forum Jump
+User Control Panel
+Private Messages
+Subscriptions
+Who's Online
+Search Forums
+Forums Home
+General UC
+Information and Announcements
+Member of the Month
+Forum General
+Introductions
+Off Topic
+Music and Videos
+Spam
+Forum Feedback
+First-Person Shooters
+ARC Raiders
+ARMA Series
+ARMA 2
+ARMA 2 Scripting
+Source Code
+Tutorials
+ARMA 3
+Source Code
+Tutorials
+DayZ SA
+Source Code
+Tutorials
+All Points Bulletin
+APB:RU (Innova)
+Source Code
+Tutorials
+Alliance of Valiant Arms
+America's Army Operations
+America's Army Operations 2.x
+2.x Coding and Tutorials
+America's Army Operations 3.x
+3.x Coding and Tutorials
+Tutorials
+America's Army: Proving Grounds
+Apex Legends
+Battlefield Series
+Battlefield 1942
+Battlefield Vietnam
+Battlefield 2
+Battlefield 2142
+Battlefield Bad Company 2
+Battlefield Heroes
+Battlefield Play4Free
+Battlefield 3
+Battlefield 4
+Battlefield Hardline
+Battlefield 1
+Battlefield V
+Battlefield 2042
+Battlefield 6
+Call of Duty Series
+Call Of Duty 1
+Call of Duty 2
+Call of Duty 4: Modern Warfare
+Call of Duty 5: World at War
+Call of Duty 6: Modern Warfare 2
+Call of Duty 6: Code Section
+Call of Duty 6: alterIWnet
+Source Code
+Tutorials
+Call of Duty: Black Ops
+Call of Duty: Modern Warfare 3
+Source Code
+Tutorials
+Call of Duty: Black Ops 2
+Call of Duty: Black Ops 3
+Call of Duty: Ghosts
+Source Code
+Tutorials
+Call of Duty: Advanced Warfare
+Call of Duty: Black Ops 4
+Call of Duty: Modern Warfare
+Call of Duty: Black Ops Cold War
+Call of Duty: Vanguard
+Call of Duty: Modern Warfare II
+Call of Duty: Modern Warfare III
+Call of Duty: Black Ops 6
+Call of Duty: Black Ops 7
+Combat Arms
+Source Code
+Tutorials
+Counter Strike
+CounterStrike Source
+CounterStrike 1.5, 1.6 and Mods
+Counterstrike Global Offensive
+CS:GO Releases
+Counter-Strike 2
+Counter-Strike 2 Releases
+Crysis Series
+Crysis
+Crysis 2
+Crysis 3
+Day of Defeat
+Deadlock
+Escape from Tarkov
+FEAR
+Far Cry
+Far Cry 2
+Grand Theft Auto V
+Alternative Online Mods
+Grand Theft Auto VI
+H1Z1
+Halo
+HELLDIVERS 2
+Joint Operations & DFX
+Marvel Rivals
+Medal Of Honor Series
+Allied Assault
+Educational\Informational
+Breakthrough
+SpearHead
+Medal of Honor 2010
+Medal of Honor: Warfighter
+Operation 7
+Overwatch
+Paladins
+Palworld
+Payday 2
+Payday: The Heist
+Payday 3
+PlanetSide 2
+Quake Series
+Coding Section
+Quake 1 - 4
+Quake 3 - 4 Mods
+Quake Live
+Quake Champions
+Rainbow Six Siege
+Radical Heights
+Red Dead Redemption 2
+ROB RUN
+Rust
+Rules of Survival
+RoS Releases
+Sea of Thieves
+Splitgate
+Star Wars Battlefront
+Star Wars Battlefront 2
+Sudden Attack
+Swat 4
+Titanfall
+Team Fortress 2
+Source Code
+Tutorials
+THE FINALS
+Tom Clancy's The Division
+Unreal Tournament
+UT 99
+UT 2K4
+UT 3
+War Inc
+War Rock
+Wardogs
+Warface
+xDefiant
+Other FPS Games
+Alien vs Predator
+BattleBit Remastered
+Black Hawk Down
+Source Code
+Tutorials
+Combat Master
+ET: Quake Wars
+Farlight 84
+Frontlines: FOW
+Garry's Mod
+Ghost Recon
+Half Life
+Insurgency
+Raven Shield
+Ring of Elysium
+RTCW Series
+Return To Castle Wolfenstein
+Return To Castle Wolfenstein 2
+Scum
+Soldier Of Fortune 2
+Star Wars Jedi Knight
+MMO and Strategy Games
+Among Us
+Command & Conquer Series
+Generals and Zero Hour
+Renegade
+Red Alert 3
+Tiberium Wars
+Command and Conquer 4
+Other
+Diablo Series
+Elite: Dangerous
+Genshin Impact
+Guild Wars
+Guild Wars 2
+Gunbound
+GunZ
+Infestation Survivor Stories Series
+Infestation Survivor Stories: Classic
+ISS Emulators
+Infestation Survivor Stories: Aftermath
+Infestation Survivor Stories: NewZ
+Infestation Survivor Stories: World
+ISS Coding
+Lethal Company
+Maple Story
+Minecraft
+Palia
+Phasmophobia
+New World
+Ragnarok
+Roblox
+RuneScape
+Tower of Fantasy
+Transformice
+World of Warcraft
+Wow Exploits Guides
+Wow Hacks and Bots
+Other MMORPG and Strategy
+Age of Empires
+Neverwinter
+Rakion
+SilkRoad
+WarCraft 3
+Warhammer
+Anti-Cheat Software & Programming
+General Programming and Reversing
+Programming for Beginners
+Anti-Cheat Research
+Assembly
+C and C++
+Game Development
+Rust (Language)
+Direct3D
+D3D Tutorials and Source
+Game Engine Programming
+Quake 3 and 4
+FrostBite
+Source Engine
+Unreal Engine 2
+Unreal Engine 3
+Unreal Engine 4
+Unity
+OpenGL
+OGL Tutorials and Source
+VB.NET
+Web and Scripting
+mIRC
+HTML
+PHP
+Java
+Javascript
+Other Gaming
+Other Games
+Console Gaming
+XBOX
+PlayStation
+Nintendo
+Smart Devices
+Android
+iOS
+Hardware and Software
+PC Hardware
+PC Software
+Other Hardware
+Other Software
+Graphic Design
+General Graphics
+Signatures and Avatars
+Wallpapers
+Single Player Cheats
+Cheat Engine Tables
+Cheat Engine Support
+Other Single Player Games
+All times are GMT. The time now is 11:40 PM .
+Copyright ©2000-2026, Unknowncheats�
+DMCA
+Terms of Use - Privacy Policy - Forum Rules
+Copyright ©2000-2025, Unknowncheats� -->
+no new posts

@@ -1,0 +1,32 @@
+LIBRARY ntoskrnl.exe
+DESCRIPTION "T4 rebuild stub: import set extracted from shipping StorFilter.sys IAT (27 symbols, DISASM_STORFILTER.md)"
+EXPORTS
+ExAllocatePoolWithTag
+ExFreePoolWithTag
+ExQueueWorkItem
+IoAllocateIrp
+IoFileObjectType
+IoFreeIrp
+IoGetCurrentProcess
+IoGetDeviceObjectPointer
+IoGetLowerDeviceObject
+IofCompleteRequest
+KeAcquireSpinLockRaiseToDpc
+KeGetCurrentIrql
+KeInitializeEvent
+KeInitializeSpinLock
+KeReleaseSpinLock
+KeSetEvent
+KeWaitForSingleObject
+MmGetSystemRoutineAddress
+MmHighestUserAddress
+MmIsAddressValid
+memcpy
+memset
+ObReferenceObjectByHandle
+ObfDereferenceObject
+ObfReferenceObject
+RtlInitUnicodeString
+ZwClose
+ZwOpenFile
+__C_specific_handler
