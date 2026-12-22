@@ -1,0 +1,915 @@
+[Source] ROB RUN EXTARNL
+Go to Page...
+UnKnoWnCheaTs - Multiplayer Game Hacking and Cheats
+First-Person Shooters
+ROB RUN
+[Source] ROB RUN EXTARNL
+advertisements
+User Name:
+Password:
+Remember Me?
+Reddit
+Twitter
+Facebook
+Page 1 of 6
+2 3 4 5
+Last »
+Thread Tools
+ROB RUN EXTARNL
+18th December 2026, 05:57 PM
+# 1
+bettel78o2
+B7T Dev
+Join Date: Nov 2026
+Posts: 2
+Reputation: 110
+Rep Power: 3
+View Picture Albums
+-->
+Recognitions
+Donator
+(1)
+Points: 187, Level: 1
+Level up: 47%, 213 Points needed
+Activity: 3.1%
+ROB RUN EXTARNL
+# ROB RUN CHEAT EXTARNL
+## Modern ImGui and DX11 Interface
+A sleek and highly customizable interface designed to provide a complete visual and configuration experience for players, vehicles, items, and locations.
+Download link :
+File Approved
+https://www.unknowncheats.me/forum/d...=file&id=60627
+## Main Features
+### Advanced and Customizable ESP
+- Square boxes for players and vehicles.
+- Customizable skeleton ESP.
+- Player and weapon names.
+- Distance information.
+- Health and armor indicators.
+- Character status display.
+- Separate colors for visible and invisible targets.
+- Faction, police, and party filtering.
+- Include or exclude specific individuals.
+- Full customization for colors, keybinds, distances, and display settings.
+### Advanced Aim System
+- Fully configurable Aimbot.
+- Silent Aim with flexible movement and aim control.
+- Adjustable FOV and targeting range.
+- Custom activation and toggle keybinds.
+- Adjustable hit zones:
+- Head
+- Torso
+- Limbs
+- Feet
+- Separate selection percentages for each target area.
+### Radar and World Mapping
+- Built-in customizable radar.
+- Display of player and world markers.
+- Camera and area indicators.
+- Adjustable radar size, position, and colors.
+- Free camera mode with configurable movement speed and sensitivity.
+### Camera and Area Detection
+- ESP for cameras and world areas.
+- Alerts when cameras or restricted areas are detected.
+- Camera and area-specific customization.
+### Advanced Auto Loot System
+- Automatic item and loot collection.
+- Selectable loot categories.
+- Adjustable pickup distance.
+- Custom collection speed and status.
+- Configurable items, ammunition, and loot appearances.
+- Direct item collection status displayed in the interface.
+### Cosmetics and Character Preview
+- Character cosmetic gallery.
+- Weapon cosmetic gallery.
+- Direct preview of characters, weapons, and items.
+- Real-time DX11 interface preview.
+- Easy display of details, colors, and visual effects.
+## Interface Customization
+- Complete customization of colors and menus.
+- Configurable tabs and visible elements.
+- Adjustable toggle keybinds.
+- Separate settings for individual features.
+- Multiple configuration profiles.
+- Save, load, delete, and export configuration files.
+- Adjustable interface effects.
+- Multiple movement styles.
+- Reduced-motion mode.
+- Streamproof mode to protect the interface from capture and streaming software.
+## Fast and User-Friendly Experience
+- Organized interface with clearly divided tabs.
+- Quick and easy navigation.
+- Structured settings with flexible options.
+- Rapid configuration loading and switching.
+- Direct character and item previews.
+- Responsive design built with modern technologies.
+## Authentication and Setup
+- Interface authentication through a custom loader.
+- Ready-to-use Mapper support.
+- Build-ready package.
+- Complete required project resources included.
+- A structure suitable for continuous development and customization.
+## Package Includes
+- Complete client interface.
+- Loader.
+- Mapper.
+- All resources required for building.
+- Interface configuration files.
+- Authentication and launch tools.
+- Full source code for development and customization.
+## Website Marketing Points
+- Modern interface built with ImGui and DX11.
+- Advanced visual tools for players, items, vehicles, and areas.
+- Complete customization for colors, keys, percentages, and distances.
+- Multiple profiles with save and load support.
+- Direct previews for characters, weapons, and cosmetics.
+- Free camera, radar, and internal world map support.
+- Clear tab navigation and reduced-effects options.
+- Professional interface designed for performance, stability, and full customization.
+- Complete source package containing the client, loader, Mapper, and all required resources.
+Wraning :
+ur needed updates for offest and drive
+__________________
+---
+Crafted with </> by B7T
+Last edited by bettel78o2; 19th December 2026 at 05:45 PM .
+bettel78o2 is online now
+bettel78o2
+View Public Profile
+Find More Posts by bettel78o2
+19th December 2026, 07:25 AM
+# 2
+bettel78o2
+B7T Dev
+Threadstarter
+Join Date: Nov 2026
+Posts: 2
+Reputation: 110
+Rep Power: 3
+View Picture Albums
+-->
+Recognitions
+Donator
+(1)
+Points: 187, Level: 1
+Level up: 47%, 213 Points needed
+Activity: 3.1%
+is need updata driver and offest
+__________________
+---
+Crafted with </> by B7T
+bettel78o2 is online now
+bettel78o2
+View Public Profile
+Find More Posts by bettel78o2
+19th December 2026, 07:29 AM
+# 3
+packheem
+n00bie
+Join Date: Aug 2026
+Posts: 2
+Reputation: 10
+Rep Power: 10
+View Picture Albums
+-->
+Points: 1, Level: 1
+Level up: 0%, 1 Points needed
+Activity: 0%
+BUILT IN SOOFER?
+packheem is offline
+packheem
+View Public Profile
+Find More Posts by packheem
+19th December 2026, 08:29 AM
+# 4
+Nitroshark
+n00bie
+Join Date: Aug 2023
+Posts: 1
+Reputation: 98
+Rep Power: 81
+View Picture Albums
+-->
+Points: 1, Level: 1
+Level up: 0%, 1 Points needed
+Activity: 0%
+where do you get offsets and drive
+Nitroshark is offline
+Nitroshark
+View Public Profile
+Find More Posts by Nitroshark
+19th December 2026, 09:14 AM
+# 5
+t3miua
+n00bie
+Join Date: Aug 2024
+Posts: 4
+Reputation: 10
+Rep Power: 57
+View Picture Albums
+-->
+Points: 1,720, Level: 3
+Level up: 46%, 380 Points needed
+Activity: 1.5%
+Last Achievements
+nice cheat
+t3miua is offline
+t3miua
+View Public Profile
+Find More Posts by t3miua
+19th December 2026, 09:51 AM
+# 6
+VinZFlim01
+n00bie
+Join Date: Dec 2026
+Posts: 1
+Reputation: 10
+Rep Power: 1
+View Picture Albums
+-->
+Points: 1, Level: 1
+Level up: 0%, 1 Points needed
+Activity: 0%
+can't download
+VinZFlim01 is offline
+VinZFlim01
+View Public Profile
+Find More Posts by VinZFlim01
+19th December 2026, 11:03 AM
+# 7
+ferofera0
+n00bie
+Join Date: Jan 2026
+Location: Poland
+Posts: 9
+Reputation: 10
+Rep Power: 23
+View Picture Albums
+-->
+Points: 760, Level: 1
+Level up: 72%, 140 Points needed
+Activity: 12.3%
+waiting to get approved
+ferofera0 is online now
+ferofera0
+View Public Profile
+Find More Posts by ferofera0
+19th December 2026, 02:07 PM
+# 8
+pedaoCria
+n00bie
+Join Date: Dec 2026
+Posts: 1
+Reputation: 10
+Rep Power: 2
+View Picture Albums
+-->
+Points: 1, Level: 1
+Level up: 0%, 1 Points needed
+Activity: 0%
+I’m Brazilian and I’d like to test your cheat; could you send it to me so I can try it out, please?
+pedaoCria is online now
+pedaoCria
+View Public Profile
+Find More Posts by pedaoCria
+19th December 2026, 02:08 PM
+# 9
+Mrw4nX
+n00bie
+Join Date: Jul 2026
+Location: Algeria
+Posts: 4
+Reputation: 10
+Rep Power: 11
+View Picture Albums
+-->
+Points: 403, Level: 1
+Level up: 1%, 497 Points needed
+Activity: 1.5%
+its work in new update of the game ?? w work waiting for wating approv
+Mrw4nX is online now
+Mrw4nX
+View Public Profile
+Find More Posts by Mrw4nX
+19th December 2026, 02:24 PM
+# 10
+marek123321
+n00bie
+Join Date: Dec 2026
+Posts: 1
+Reputation: 10
+Rep Power: 1
+View Picture Albums
+-->
+Points: 1, Level: 1
+Level up: 0%, 1 Points needed
+Activity: 0%
+NICEEEEEEE
+marek123321 is offline
+marek123321
+View Public Profile
+Find More Posts by marek123321
+19th December 2026, 03:43 PM
+# 11
+noir0x0
+n00bie
+Join Date: Dec 2025
+Posts: 23
+Reputation: 10
+Rep Power: 25
+View Picture Albums
+-->
+Points: 766, Level: 1
+Level up: 74%, 134 Points needed
+Activity: 12.3%
+waiting for approv
+noir0x0 is offline
+noir0x0
+View Public Profile
+Find More Posts by noir0x0
+19th December 2026, 03:45 PM
+# 12
+hduifhsduif
+n00bie
+Join Date: Nov 2022
+Location: africa
+Posts: 15
+Reputation: 26
+Rep Power: 101
+View Picture Albums
+-->
+Points: 3,148, Level: 5
+Level up: 44%, 452 Points needed
+Activity: 6.2%
+Last Achievements
+waitig for the approval
+__________________
+________________________
+hduifhsduif is online now
+hduifhsduif
+View Public Profile
+Find More Posts by hduifhsduif
+19th December 2026, 03:48 PM
+# 13
+jfelp67
+n00bie
+Join Date: Dec 2026
+Posts: 21
+Reputation: 10
+Rep Power: 2
+View Picture Albums
+-->
+Points: 172, Level: 1
+Level up: 44%, 228 Points needed
+Activity: 24.6%
+nice, waiting for the approval
+jfelp67 is online now
+jfelp67
+View Public Profile
+Find More Posts by jfelp67
+19th December 2026, 04:13 PM
+# 14
+Demo000
+n00bie
+Join Date: Dec 2026
+Posts: 11
+Reputation: 10
+Rep Power: 2
+View Picture Albums
+-->
+Points: 94, Level: 1
+Level up: 24%, 306 Points needed
+Activity: 6.2%
+i need source bro
+Demo000 is online now
+Demo000
+View Public Profile
+Find More Posts by Demo000
+19th December 2026, 04:13 PM
+# 15
+noir0x0
+n00bie
+Join Date: Dec 2025
+Posts: 23
+Reputation: 10
+Rep Power: 25
+View Picture Albums
+-->
+Points: 766, Level: 1
+Level up: 74%, 134 Points needed
+Activity: 12.3%
+[>.<]
+noir0x0 is offline
+noir0x0
+View Public Profile
+Find More Posts by noir0x0
+19th December 2026, 05:09 PM
+# 16
+deblicious
+n00bie
+Join Date: Dec 2026
+Posts: 5
+Reputation: 10
+Rep Power: 1
+View Picture Albums
+-->
+Points: 26, Level: 1
+Level up: 7%, 374 Points needed
+Activity: 7.7%
+waiting for approval
+deblicious is offline
+deblicious
+View Public Profile
+Find More Posts by deblicious
+19th December 2026, 05:14 PM
+# 17
+M3351AN
+Tranquil Nimbus
+Join Date: Apr 2020
+Location: Tawi-Tawi Anchorage
+Posts: 569
+Reputation: 7595
+Rep Power: 176
+View Picture Albums
+-->
+Recognitions
+File Analyzer
+Donator
+(1)
+Points: 14,985, Level: 15
+Level up: 99%, 15 Points needed
+Activity: 99.1%
+Last Achievements
+File Approved SHA256: 43ffe75d4e883714e62647eec7a16913e76df0cdb0fe5131a8c2f2ac2f0a99d7 - robrun for sell.zip Interested in how we analyze files? Click here to find out.
+Download: https://www.unknowncheats.me/forum/d...=file&id=60627
+Thanks for sharing!
+__________________
+U u U u U u U u U U u u k k k k K i i I i i i i I i i A a A A A a a A A A a a
+M3351AN is offline
+M3351AN
+View Public Profile
+Find More Posts by M3351AN
+19th December 2026, 05:19 PM
+# 18
+fawadwa
+Banned
+Join Date: Aug 2024
+Location: Silicon Valley, CA
+Posts: 352
+Reputation: 485
+Rep Power: 60
+View Picture Albums
+-->
+Points: 2,191, Level: 4
+Level up: 13%, 609 Points needed
+Activity: 33.8%
+Last Achievements
+how to updates for offest and drive
+__________________
+fawadwa is offline
+fawadwa
+View Public Profile
+Find More Posts by fawadwa
+19th December 2026, 05:27 PM
+# 19
+ZenniXd
+n00bie
+Join Date: Nov 2024
+Posts: 1
+Reputation: 10
+Rep Power: 53
+View Picture Albums
+-->
+Points: 1, Level: 1
+Level up: 0%, 1 Points needed
+Activity: 0%
+bro i [removed]ing love you u saved me. source so crazy i have to comment normally i never do
+ZenniXd is online now
+ZenniXd
+View Public Profile
+Find More Posts by ZenniXd
+19th December 2026, 05:27 PM
+# 20
+mrmadaraplays
+Posting Well
+Join Date: Jan 2016
+Location: Brasil
+Posts: 27
+Reputation: 10
+Rep Power: 266
+View Picture Albums
+-->
+Points: 8,244, Level: 10
+Level up: 59%, 456 Points needed
+Activity: 15.4%
+Last Achievements
+Quote:
+Originally Posted by bettel78o2
+# ROB RUN CHEAT EXTARNL
+https://i.imgur.com/IeVikw2.png
+## Modern ImGui and DX11 Interface
+A sleek and highly customizable interface designed to provide a complete visual and configuration experience for players, vehicles, items, and locations.
+Download link :
+wating approveing
+https://www.unknowncheats.me/forum/d...=file&id=60627
+## Main Features
+### Advanced and Customizable ESP
+- Square boxes for players and vehicles.
+- Customizable skeleton ESP.
+- Player and weapon names.
+- Distance information.
+- Health and armor indicators.
+- Character status display.
+- Separate colors for visible and invisible targets.
+- Faction, police, and party filtering.
+- Include or exclude specific individuals.
+- Full customization for colors, keybinds, distances, and display settings.
+### Advanced Aim System
+- Fully configurable Aimbot.
+- Silent Aim with flexible movement and aim control.
+- Adjustable FOV and targeting range.
+- Custom activation and toggle keybinds.
+- Adjustable hit zones:
+- Head
+- Torso
+- Limbs
+- Feet
+- Separate selection percentages for each target area.
+### Radar and World Mapping
+- Built-in customizable radar.
+- Display of player and world markers.
+- Camera and area indicators.
+- Adjustable radar size, position, and colors.
+- Free camera mode with configurable movement speed and sensitivity.
+### Camera and Area Detection
+- ESP for cameras and world areas.
+- Alerts when cameras or restricted areas are detected.
+- Camera and area-specific customization.
+### Advanced Auto Loot System
+- Automatic item and loot collection.
+- Selectable loot categories.
+- Adjustable pickup distance.
+- Custom collection speed and status.
+- Configurable items, ammunition, and loot appearances.
+- Direct item collection status displayed in the interface.
+### Cosmetics and Character Preview
+- Character cosmetic gallery.
+- Weapon cosmetic gallery.
+- Direct preview of characters, weapons, and items.
+- Real-time DX11 interface preview.
+- Easy display of details, colors, and visual effects.
+## Interface Customization
+- Complete customization of colors and menus.
+- Configurable tabs and visible elements.
+- Adjustable toggle keybinds.
+- Separate settings for individual features.
+- Multiple configuration profiles.
+- Save, load, delete, and export configuration files.
+- Adjustable interface effects.
+- Multiple movement styles.
+- Reduced-motion mode.
+- Streamproof mode to protect the interface from capture and streaming software.
+## Fast and User-Friendly Experience
+- Organized interface with clearly divided tabs.
+- Quick and easy navigation.
+- Structured settings with flexible options.
+- Rapid configuration loading and switching.
+- Direct character and item previews.
+- Responsive design built with modern technologies.
+## Authentication and Setup
+- Interface authentication through a custom loader.
+- Ready-to-use Mapper support.
+- Build-ready package.
+- Complete required project resources included.
+- A structure suitable for continuous development and customization.
+## Package Includes
+- Complete client interface.
+- Loader.
+- Mapper.
+- All resources required for building.
+- Interface configuration files.
+- Authentication and launch tools.
+- Full source code for development and customization.
+## Website Marketing Points
+- Modern interface built with ImGui and DX11.
+- Advanced visual tools for players, items, vehicles, and areas.
+- Complete customization for colors, keys, percentages, and distances.
+- Multiple profiles with save and load support.
+- Direct previews for characters, weapons, and cosmetics.
+- Free camera, radar, and internal world map support.
+- Clear tab navigation and reduced-effects options.
+- Professional interface designed for performance, stability, and full customization.
+- Complete source package containing the client, loader, Mapper, and all required resources.
+Wraning :
+ur needed updates for offest and drive
+No Recoil, silent and skin changer, is detected right?
+mrmadaraplays is online now
+mrmadaraplays
+View Public Profile
+Find More Posts by mrmadaraplays
+Reddit
+Twitter
+Facebook
+Page 1 of 6
+2 3 4 5
+Last »
+Similar Threads
+Thread
+Thread Starter
+Forum
+Replies
+Last Post
+[Release] Dark RUN (ROB RUN) � Full ESP, Aim + Skeleton | External
+darksidexc
+ROB RUN
+1147
+Today 08:22 PM
+Tags
+interface , complete , adjustable , colors , ### , camera , radar , advanced , items , character
+Previous Thread
+Next Thread
+Thread Tools
+Show Printable Version
+Forum Jump
+User Control Panel
+Private Messages
+Subscriptions
+Who's Online
+Search Forums
+Forums Home
+General UC
+Information and Announcements
+Member of the Month
+Forum General
+Introductions
+Off Topic
+Music and Videos
+Spam
+Forum Feedback
+First-Person Shooters
+ARC Raiders
+ARMA Series
+ARMA 2
+ARMA 2 Scripting
+Source Code
+Tutorials
+ARMA 3
+Source Code
+Tutorials
+DayZ SA
+Source Code
+Tutorials
+All Points Bulletin
+APB:RU (Innova)
+Source Code
+Tutorials
+Alliance of Valiant Arms
+America's Army Operations
+America's Army Operations 2.x
+2.x Coding and Tutorials
+America's Army Operations 3.x
+3.x Coding and Tutorials
+Tutorials
+America's Army: Proving Grounds
+Apex Legends
+Battlefield Series
+Battlefield 1942
+Battlefield Vietnam
+Battlefield 2
+Battlefield 2142
+Battlefield Bad Company 2
+Battlefield Heroes
+Battlefield Play4Free
+Battlefield 3
+Battlefield 4
+Battlefield Hardline
+Battlefield 1
+Battlefield V
+Battlefield 2042
+Battlefield 6
+Call of Duty Series
+Call Of Duty 1
+Call of Duty 2
+Call of Duty 4: Modern Warfare
+Call of Duty 5: World at War
+Call of Duty 6: Modern Warfare 2
+Call of Duty 6: Code Section
+Call of Duty 6: alterIWnet
+Source Code
+Tutorials
+Call of Duty: Black Ops
+Call of Duty: Modern Warfare 3
+Source Code
+Tutorials
+Call of Duty: Black Ops 2
+Call of Duty: Black Ops 3
+Call of Duty: Ghosts
+Source Code
+Tutorials
+Call of Duty: Advanced Warfare
+Call of Duty: Black Ops 4
+Call of Duty: Modern Warfare
+Call of Duty: Black Ops Cold War
+Call of Duty: Vanguard
+Call of Duty: Modern Warfare II
+Call of Duty: Modern Warfare III
+Call of Duty: Black Ops 6
+Call of Duty: Black Ops 7
+Combat Arms
+Source Code
+Tutorials
+Counter Strike
+CounterStrike Source
+CounterStrike 1.5, 1.6 and Mods
+Counterstrike Global Offensive
+CS:GO Releases
+Counter-Strike 2
+Counter-Strike 2 Releases
+Crysis Series
+Crysis
+Crysis 2
+Crysis 3
+Day of Defeat
+Deadlock
+Escape from Tarkov
+FEAR
+Far Cry
+Far Cry 2
+Grand Theft Auto V
+Alternative Online Mods
+Grand Theft Auto VI
+H1Z1
+Halo
+HELLDIVERS 2
+Joint Operations & DFX
+Marvel Rivals
+Medal Of Honor Series
+Allied Assault
+Educational\Informational
+Breakthrough
+SpearHead
+Medal of Honor 2010
+Medal of Honor: Warfighter
+Operation 7
+Overwatch
+Paladins
+Palworld
+Payday 2
+Payday: The Heist
+Payday 3
+PlanetSide 2
+Quake Series
+Coding Section
+Quake 1 - 4
+Quake 3 - 4 Mods
+Quake Live
+Quake Champions
+Rainbow Six Siege
+Radical Heights
+Red Dead Redemption 2
+ROB RUN
+Rust
+Rules of Survival
+RoS Releases
+Sea of Thieves
+Splitgate
+Star Wars Battlefront
+Star Wars Battlefront 2
+Sudden Attack
+Swat 4
+Titanfall
+Team Fortress 2
+Source Code
+Tutorials
+THE FINALS
+Tom Clancy's The Division
+Unreal Tournament
+UT 99
+UT 2K4
+UT 3
+War Inc
+War Rock
+Wardogs
+Warface
+xDefiant
+Other FPS Games
+Alien vs Predator
+BattleBit Remastered
+Black Hawk Down
+Source Code
+Tutorials
+Combat Master
+ET: Quake Wars
+Farlight 84
+Frontlines: FOW
+Garry's Mod
+Ghost Recon
+Half Life
+Insurgency
+Raven Shield
+Ring of Elysium
+RTCW Series
+Return To Castle Wolfenstein
+Return To Castle Wolfenstein 2
+Scum
+Soldier Of Fortune 2
+Star Wars Jedi Knight
+MMO and Strategy Games
+Among Us
+Command & Conquer Series
+Generals and Zero Hour
+Renegade
+Red Alert 3
+Tiberium Wars
+Command and Conquer 4
+Other
+Diablo Series
+Elite: Dangerous
+Genshin Impact
+Guild Wars
+Guild Wars 2
+Gunbound
+GunZ
+Infestation Survivor Stories Series
+Infestation Survivor Stories: Classic
+ISS Emulators
+Infestation Survivor Stories: Aftermath
+Infestation Survivor Stories: NewZ
+Infestation Survivor Stories: World
+ISS Coding
+Lethal Company
+Maple Story
+Minecraft
+Palia
+Phasmophobia
+New World
+Ragnarok
+Roblox
+RuneScape
+Tower of Fantasy
+Transformice
+World of Warcraft
+Wow Exploits Guides
+Wow Hacks and Bots
+Other MMORPG and Strategy
+Age of Empires
+Neverwinter
+Rakion
+SilkRoad
+WarCraft 3
+Warhammer
+Anti-Cheat Software & Programming
+General Programming and Reversing
+Programming for Beginners
+Anti-Cheat Research
+Assembly
+C and C++
+Game Development
+Rust (Language)
+Direct3D
+D3D Tutorials and Source
+Game Engine Programming
+Quake 3 and 4
+FrostBite
+Source Engine
+Unreal Engine 2
+Unreal Engine 3
+Unreal Engine 4
+Unity
+OpenGL
+OGL Tutorials and Source
+VB.NET
+Web and Scripting
+mIRC
+HTML
+PHP
+Java
+Javascript
+Other Gaming
+Other Games
+Console Gaming
+XBOX
+PlayStation
+Nintendo
+Smart Devices
+Android
+iOS
+Hardware and Software
+PC Hardware
+PC Software
+Other Hardware
+Other Software
+Graphic Design
+General Graphics
+Signatures and Avatars
+Wallpapers
+Single Player Cheats
+Cheat Engine Tables
+Cheat Engine Support
+Other Single Player Games
+All times are GMT. The time now is 11:40 PM .
+Copyright ©2000-2026, Unknowncheats�
+DMCA
+Terms of Use - Privacy Policy - Forum Rules
+Copyright ©2000-2025, Unknowncheats� -->
+no new posts

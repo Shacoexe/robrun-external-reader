@@ -1,0 +1,2 @@
+C:\msys64\mingw64\include\ddk\ntddk.h
+C:\msys64\ucrt64\include\ddk\ntddk.h

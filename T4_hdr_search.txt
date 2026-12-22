@@ -1,0 +1,11 @@
+C:\msys64\mingw64\include\ntddstor.h
+C:\msys64\ucrt64\include\ntddstor.h
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\shared\ntddstor.h
+C:\msys64\mingw64\include\ntdddisk.h
+C:\msys64\ucrt64\include\ntdddisk.h
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\shared\ntdddisk.h
+C:\msys64\mingw64\include\ntddscsi.h
+C:\msys64\ucrt64\include\ntddscsi.h
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\shared\ntddscsi.h
+INFO: Could not find files for the given pattern(s).
+ALLDONE 

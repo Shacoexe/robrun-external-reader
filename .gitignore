@@ -1,0 +1,83 @@
+# ============================================
+# .gitignore — re_rob (RE workspace)
+# Ignora tutto il "locale": memoria AI, dump
+# grezzi, binari, evidence, cache, build.
+# ============================================
+
+# --- Memoria/contesto AI toolbox (solo locale) ---
+.ai_toolbox_*
+*.msgpack
+*.msgpack.backup.json
+
+# --- Python ---
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# --- Dump/estrazioni grezze (non share) ---
+extract/
+T_cheat_audit/
+T1B_QUARANTINE/
+C:\ProgramData/Microsoft/Windows Defender/
+
+# --- Binari & evidence (driver, DB browser, exe) ---
+*.sys
+*.bin
+*.exe
+*.dll
+*.dat
+*.img
+*.raw
+*.7z
+*.zip
+*.tar
+*.gz
+
+# --- Database / evidence history ---
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# --- Build artifacts (driver/WDK) ---
+build/
+obj/
+bin/
+Debug/
+Release/
+*.obj
+*.pdb
+*.lib
+*.exp
+*.idb
+*.iobj
+*.ipdb
+*.ilk
+*.lastbuildstate
+Makefile
+*.sdf
+*.opendb
+
+# --- Log & output temporanei ---
+*.log
+defcheck_out.txt
+T2_stdout.txt
+t5_crosscheck_raw.txt
+T1C_EVENTS.txt
+T1B_QUARANTINE.txt
+
+# --- Scraping web locale (restano i _text.txt) ---
+*.html
+
+# --- OS / editor junk ---
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
+*.bak

@@ -1,0 +1,1200 @@
+[Discuss] EAC Breakdown -> 12/18/2026 <- LATEST UPDATE!
+Go to Page...
+UnKnoWnCheaTs - Multiplayer Game Hacking and Cheats
+First-Person Shooters
+ROB RUN
+[Discuss] EAC Breakdown -> 12/18/2026 <- LATEST UPDATE!
+advertisements
+User Name:
+Password:
+Remember Me?
+Reddit
+Twitter
+Facebook
+Page 1 of 2
+View First Unread
+Thread Tools
+EAC Breakdown -> 12/18/2026 <- LATEST UPDATE!
+18th December 2026, 10:06 PM
+# 1
+NotKyFu
+1337 H4x0!2
+Join Date: Oct 2024
+Posts: 126
+Reputation: 4486
+Rep Power: 59
+View Picture Albums
+-->
+Recognitions
+Donator
+(2)
+Points: 8,318, Level: 10
+Level up: 66%, 382 Points needed
+Activity: 38.5%
+Last Achievements
+EAC Breakdown -> 12/18/2026 <- LATEST UPDATE!
+Inside easyanticheat_x64.eac (EOS Dec 18 / 2026-12-09 Build) - Full Teardown, DriverEntry Trace, HWID Vectors, and Cheats
+This one is for all my favorite engineers, reverse engineers, vibecoders, and pasters who have been arguing about why half the spoofers and loaders (both public and private) on the market suddenly feel cooked.
+Let's get into what EAC is actually doing under the hood.
+I cleaned everything off a test rig, pulled the Dec 18 drop ( easyanticheat_x64.eac , 35.37 MiB / 37,092,280 bytes, SHA-256 0f819b41d981cfcff064110163c27c3d5f3ed9f4116d54c87819ea72beafc086), its 86-byte .metadata sidecar, the standalone EasyAntiCheat_EOS.sys (45.89 MiB / 48,115,352 bytes), and anticheatlauncher.log, then spent a ridiculous amount of time today pulling all four extracted binaries apart and tracing DriverEntry end to end.
+Between the Nov 30 build and this Dec 9 build (just 9 days apart), EAC pushed a lot more than a routine rebuild. I've discovered that they added a brand new 12-function Intel PMU hypervisor detection suite, a brand new Ring0 Shadow CR3 exception engine, a 5th export in b.dll, they bumped the version to v1.6.0, and dual profile obfuscation across all three protected binaries. On top of the diff, walking DriverEntry all the way through uncovered over 12,071 kernel API calls across 84+ distinct ntoskrnl.exe and FLTMGR.SYS routines, the exact DRIVER_OBJECT dispatch table, active Code Integrity registry modification, 7 worker threads launched through EAC's own in-kernel x86-64 instruction interpreter, full on-disk reads of ntdll/win32u/ntoskrnl, and multi-hive X.509 certificate audits.
+I am also going to address the elephant in the room directly: why spoofers are failing, and why cheats are failing. Just to be clear up front, this is strictly a technical breakdown of how the system works and what the binaries actually do. Just the actual evidence.
+1. Unwrapping the Container & What Changed Between Nov 30 and Dec 9
+The outer .eac container cipher did not change from Nov 30. It is still the same backward cumulative rolling -3 * k transform matching a.dll at 0x1800a253e (Nov 30: 0x18008c9f2). It is not there to stop anyone serious; it just keeps a raw PE off disk so cheap signature scans and strings dumps do not immediately light up.
+Code:
+// Encrypt:
+enc[k] = (plain[k] + plain[k + 1] + 3 * k) & 0xFF // 0 <= k < N - 1
+enc[N - 1] = (plain[N - 1] + 3 * (N - 1)) & 0xFF
+// Decrypt backwards across exact length N:
+buf[N - 1] = (buf[N - 1] - 3 * (N - 1)) & 0xFF
+for k in range(N - 2, 0, -1):
+buf[k] = (buf[k] - buf[k + 1] - 3 * k) & 0xFF
+buf[0] = (buf[0] - buf[1]) & 0xFF
+One small caveat if you unpack the inner blobs yourself: because every byte depends on buf[k + 1], leaving even a single trailing byte on the end (like the 4-byte length dword sitting immediately after Blobs 1 and 2 in .data) scrambles the whole output from back to front. The 86-byte LF-delimited easyanticheat_x64.eac.metadata sidecar turned out to be boring, it's just the CloudFront/S3 HTTP cache descriptor holding the exact SHA-1 and MD5 (ETag) of the raw encrypted .eac container:
+Code:
+sha1=4a71f4403b18dbd72242089e353f4152c1878508
+etag="f05ad9f6d8e606eb0837f4948dcb9497"
+Running the backward loop on easyanticheat_x64.eac recovers a checksum clean (0x02360512), Epic EV-signed x64 DLL ( a.dll , compiled 2026-12-09 16:21:11 UTC, exports a/b/c/d/e). Almost all of it (35.0 MB, entropy 7.9974) is its .data section carrying four 16-byte-aligned payloads, each followed by a 4-byte little-endian compressed length field referenced via RIP-relative loads from .text:
+Code:
+easyanticheat_x64.eac (37,092,280 B, rolling -3*k)
+-> a.dll (37,092,280 B, Epic EV signed, 2026-12-09 16:21:11 UTC)
+-> Blob 1 (.data+0x0000000, len @ +0x160c740, -3*k + Oodle Kraken) -> blob1.sys (48,115,352 B)
+-> Blob 2 (.data+0x160c750, len @ +0x1675970, -3*k + Oodle Kraken) -> blob2.exe ( 1,043,896 B)
+-> Blob 3 (.data+0x1675980, len @ +0x215ebd0, raw Oodle Kraken) -> blob3.dll (23,795,712 B)
+-> Blob 4 (.data+0x215ebe0, len @ +0x215ec30, raw 64 bytes) -> blob4_sig.bin (ECDSA-P256 / SHA-1)
+Verified that unpacking Blob 1 via OodleLZ Kraken gives 48,115,352 bytes (SHA-256 5f74245c66de71f63c62048b0d9eb619a83ab2de1bad59b37886deb4845f5d9f), which is 100% bit-for-bit identical to the standalone EasyAntiCheat_EOS.sys sitting on disk.
+Here is the 9-day diff between the Nov 30 and Dec 9 drops:
+Code:
+Component Nov 30 Size Dec 09 Size Delta What Actually Changed
+a.dll 32,333,824 37,092,280 +4,758,456 Key mult -> 0xe56c1a3f52d83a47; <unnamed> 710->984 KB; setup floor 1.6.0
+blob1.sys 40,732,320 48,115,352 +7,383,032 Dual Profile A/B; NEW 12-func Intel PMU suite; NEW Shadow CR3 engine
+blob2.exe 1,041,336 1,043,896 +2,560 v1.5.9 -> v1.6.0; 2 NEW Linux/Proton DataRouter events (24->26); new PNG icon
+blob3.dll 20,895,232 23,795,712 +2,900,480 Dual Profile A/B; NEW ord=5 v4 scanner; SEH gadgets 663->914; Mirillis gone
+All four Dec 18 binaries together contain 13,778 functions (689 in a.dll, 6,335 in blob1.sys, 3,568 in blob2.exe, 3,186 in blob3.dll), 1,841 protected .text -> <unnamed> entry stubs across 66.1 MB of unnamed code, 19,752 call-bridges, 4,982 SEH micro-gadgets, 6 verified NIST P-256 public keys in Ring 0, and 446 decrypted inline strings (plus 138 XOR strings in b.dll).
+2. How the Four Components Actually Fit Together
+A lot of confusion in the community comes from treating EAC like one monolithic driver. It is not. It is four separate binaries with clean handoffs, separate responsibilities, and three completely independent HTTPS/telemetry pipelines.
+Correlating anticheatlauncher.log (ROB RUN, bootstrapper v1.9.4, total run 63.382s) against the unpacked binaries maps the real startup timeline down to the millisecond:
+Code:
++0 ms (15:45:17.419Z) -> Settings.json loaded (ProductId 7bac88ee..., DeploymentId ad3b9ef1...)
++43 ms (15:45:17.462Z) -> HTTPS GET modules-cdn.eac-prod.on.epicgames.com/modules/7bac88ee.../ad3b9ef1.../win64
++285 ms (15:45:17.704Z) -> 200 OK from CloudFront 108.157.173.39 (37,092,280 B in 251 ms = 144.3 MB/s)
++1,859 ms (15:45:19.278Z) -> Silent 1,574 ms service/driver/IOCTL-0x22E007/CNG-verify/manual-map -> status 301
++4,134 ms (15:45:21.553Z) -> Game window visible (+2,274 ms); splash hides
++63,382ms (15:46:20.801Z) -> Exited -805306369 == 0xCFFFFFFF (STATUS_APPLICATION_HANG after 59.245s)
+Here is how execution and data actually flow across the four components during that 1.57-second silent window and after launch:
+Step 1 - a.dll (Bootstrapper / Host Gatekeeper, 37.09 MB): Only 31 static imports (24 KERNEL32, 7 ADVAPI32); everything else resolves across 52 LoadLibraryW sites. It does NOT hook the game. Its job is environment gating (Win10 22H2+, blocks ARM64, Safe Mode, UNC paths, case-sensitive paths, DotLocal, VMs, Kernel Debugging, DTrace, Driver Verifier, disabled DSE, patched bootloaders/KPP, missing Secure Boot/IOMMU), WMI AntiVirusProduct checks (0x18000f968), Xbox Game Pass / MSIX checks (\WpSystem\ + GetCurrentPackageInfo2 at 0x18006e32a), WER Event Log queries (0x18002ae62), and managing the EasyAntiCheat_EOS service. If the installed service is older than 1.6.0.0, it drops blob2.exe to %TEMP%\EasyAntiCheat_EOS_Setup.exe, runs it elevated, and deletes it.
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Step 2 - blob2.exe (EasyAntiCheat_EOS_Setup.exe v1.6.0, 1.04 MB): Completely unprotected 32-bit x86 binary (compiled 2026-11-23, 245 static imports across 9 DLLs). Does zero hooking or game memory scanning. It owns service lifecycle (C:\Program Files (x86)\EasyAntiCheat_EOS), TPM 2.0 platform quote registration and Endorsement Key Certificate retrieval , Windows System Event Log queries for BSODs (Microsoft-Windows-WER-SystemErrorReporting Event ID 1001 at 0x00417fe0), and libcurl + Schannel JSON batch reporting to Epic DataRouter (User-Agent: Service/1.6.0).
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Step 3 - Driver Handoff & Pointer-Bound XXTEA IOCTL 0x0022E007: a.dll decompresses blob1.sys via linked OodleLZ and streams it to the service over Global\EasyAntiCheat_EOSBin synchronized with three named events (Driver, Game, Module). Once EasyAntiCheat_EOS.sys is up, a.dll (0x1800a6de0) opens \\.\EasyAntiCheat_EOS, checks readiness magic 0x454, packs a 0x238-byte (142-dword) header, encrypts ONLY that 0x238-byte header in-place with 6-round XXTEA (Delta 0x9E3779B9, decrypt initial sum 0xB54CDA56), appends raw compressed blob3.dll (11,440,713 B) + 64-byte blob4_sig.bin right after it, and fires IOCTL 0x0022E007 (DeviceType 0x22, RW, Func 0x801, METHOD_NEITHER).
+Why METHOD_NEITHER? That part stood out to me immediately: the first two XXTEA key words are literally derived from the raw user-mode heap buffer virtual address passed in IRP->Type3InputBuffer, and blob1.sys (0x14230ccd9) runs the exact same formula on the kernel side:
+Code:
+key[0] = (uint32_t)(buf_va) ^ 0x35017A9C;
+key[1] = (uint32_t)(buf_va >> 32) ^ 0xD36585B8;
+key[2] = runtime_seed ^ 0xAECCF928;
+key[3] = 0x0451CC70;
+// 0x238-byte Header:
++0x000 CommandOrStatus (req=0xFFFFFFFF; resp=0 OK or 0x0A msg) | +0x004 SubStatus | +0x008 RespMessage[0x104]
++0x10C UserCallbackPtr | +0x120 ProtocolVersion (3) | +0x124/+0x164/+0x1A4/+0x1E8 Four 64B EOS IDs
++0x22C BuildMagic (0x37E4) | +0x230 Blob3CompLen (0xAE9249) | +0x234 Blob4SigLen (0x40)
++0x238 [Plaintext Oodle blob3.dll] + [64B blob4_sig.bin]
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Step 4 - Ring-0 Cryptographic Verification & Manual Mapping of blob3.dll (b.dll): blob1.sys verifies the 64-byte raw BE(r||s) ECDSA-P256 / SHA-1 signature (blob4_sig.bin) over compressed blob3.dll + 4-byte length prefix using plaintext 72-byte CNG ECS1 public keys at 0x140333b60 / 0x140335130. (blob1.sys actually holds 6 on-curve NIST P-256 public keys total: those two identical verifier keys, a third xorshift32+ROL32 encrypted ECS1 key at 0x14032909a used inside Ring-0 CNG verifier 0x14014317d, and 3 distinct BearSSL SEC1 keys with key_id 6/3/7 at 0x140325616 used by 0x14000fa26 / 0x1400f224f.) After verification passes, blob1.sys unpacks blob3.dll in kernel space via Ring-0 OodleLZ (0x140292940) and manually maps it straight into the game process. Because b.dll never touches disk and has zero static imports, standard LoadLibrary hooks never see it arrive.
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Step 5 - Three Separate DataRouter Telemetry Stacks + Pinned 80-Year Epic CA: Even if you only look at network telemetry, all three user-mode binaries phone home independently with different AppIDs:
+- a.dll (mbedTLS 1.2): AppID=EOSSDK.AntiCheatExt.Trampoline (0x18003c5d6), pinned to an embedded 1,511-byte DER X.509 cert at 0x1800fe7c0 (CN=Anti-Cheat Integrity Intermediate CA1, O=Epic Games, valid 2020-07-02 to 2100-07-02, raw serial missing leading 0x00 sign byte -> -0xa8e9f5ae6f1a6f8). Also attaches a full "Process list:" snapshot on crash submission (0x18000a858).
+- blob2.exe (libcurl + Schannel): AppID=EOSSDK.AntiCheatExt.Service (api.epicgames.dev) and legacy AppID=easyanticheat (datarouter.ol.epicgames.com), mapping 26 AntiCheat.* events (0x004132d0; v1.5.9 had 24 including AntiCheat.Generic.TestValue, v1.6.0 added AntiCheat.Info.LinuxLaunchCompatInfo and AntiCheat.Info.LinuxPlatformRequirement).
+- blob3.dll (mbedTLS 1.2 + proxy CONNECT): AppID=EOSSDK.AntiCheatExt.InGame (0x1801cebf4, JSON prefix {"Events":[), carrying an exact byte-for-byte copy of that same 1,511-byte pinned Epic CA at 0x1802d3be0.
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Quick note on obfuscation before we walk DriverEntry: none of these binaries are packed or VMProtect. Unprotected .text functions take a 64-bit caller key k and run a per-build bijective mix h = k * MULT; d = ((h ^ (h >> (32 + (h >> 60)))) * MULT) ^ k (Dec 9 multipliers: 0xe56c1a3f52d83a47 in a.dll/b.dll, 0xd6e8feb86659fd93 in blob1.sys) to synthesize constants, loop increments, encrypted string pointers, and callee slots. The unnamed sections (984 KB in a.dll, 44.5 MB in blob1.sys, 20.6 MB in b.dll) run MBA-obfuscated native x64 against a 0x1c0-byte stack frame pointed to by r12. Dec 9 upgraded all three binaries to Dual Profiles (Profile A vs Profile B) : Profile A keeps an 8-byte per-block MBA seed at [r12 + 0x000], while Profile B drops the seed (shifting every register slot by -0x08) and bounces through 6-instruction spliced trampolines tucked into dead .text gaps. Across all 19,752 call-bridges, a.dll (666) and b.dll (5,762) emit direct .text calls, while blob1.sys (13,324 bridges) emits zero direct calls and routes 100% of its 12,017 calls through call [rsp+8]. And 100% of the unnamed .pdata entries (4,068 in blob1.sys + 914 in b.dll = 4,982) are 52-to-83-byte UNW_FLAG_EHANDLER SEH micro-gadgets backed by 0x1400572f8 (__C_specific_handler trampoline, 4,142 refs) so aggressive memory probes and MSR/CR/XSETBV ops set a fault flag instead of bugchecking the box.
+3. What EasyAntiCheat_EOS.sys Actually Does Inside DriverEntry (Full Runtime Trace)
+This is where things get interesting. On disk, blob1.sys only has a single static import: FLTMGR.SYS!FltRegisterFilter (0x1402ac5c0), with zero direct E8/E9 call sites anywhere in the driver. People used to wonder why that import was even there, and a lot of assumptions about early driver boot were just educated guesses from strings. Tracing DriverEntry live from GsDriverEntry (0x1402ac5f8) all the way through teardown cleared almost all of that up. Across a single initialization pass, EasyAntiCheat_EOS.sys executes 12,071+ dynamic kernel API calls across 84+ distinct ntoskrnl.exe and FLTMGR.SYS routines . Here is what actually happens, in order:
+DriverEntry � Full Initialization Trace
+The following follows EAC's initialization sequence from the initial DriverEntry handoff through device creation, platform inspection, worker-thread initialization, and teardown.
+Code:
+PHASE ADDRESS / HANDLER RUNTIME BEHAVIOR
+----- ----------------------------- --------------------------------------------
+01 0x1402AC5F8 -> 0x14045A76C Standard MSVC security-cookie initialization
+at 0x1402AC5C8, followed by a tail jump into
+the protected DriverEntry implementation.
+02 0x1400341D4�0x1400342C3 Walks the loaded-module list through
+0x140176215 / 0x14002C431 DRIVER_OBJECT+0x28 (DriverSection) to locate
+0x1400868F5 ntoskrnl.exe. Obfuscates the kernel image
+base, validates PE32+ headers, checks
+SHA-NI support through CPUID, and resolves
+kernel exports using SHA-1 identifiers.
+03 0x1403BE522�0x14040300B Writes four initialization values under
+HKLM\Software\Wow6432Node
+EasyAntiCheat_EOS:
+ErrRpt_ServiceState, ErrRpt_LastInitTime,
+ErrRpt_LastInitInfo1 (driver image base),
+and ErrRpt_LastInitInfo2 (SizeOfImage).
+Flushes the registry key using ZwFlushKey.
+04 0x1412E7C2E�0x14040300B Scans its own .text section using a four-lane,
+0x1400E5EE8 32-byte-stride routine. More than 200,000
+reads feed a 256-bit integrity hash.
+A mismatch triggers __fastfail through
+INT 29h at 0x1403EE17D.
+05 0x14239D107 / 0x14239D4DF Reads KUSER_SHARED_DATA for NtMajorVersion
+0x1404BB992 (+0x26C) and NtBuildNumber (+0x260), then
+executes CPUID(1,0) for processor
+identification.
+06 0x140491933�0x14049197A Deliberately accesses non-canonical address
+0x1400E609D 0x8000000000000000 and validates the
+resulting exception context across two
+nested exception scopes. Checks three
+hash values and writes two .data sentinels.
+Unexpected exception behavior triggers
+the initialization failure path.
+07 0x1404A1CB8 / 0x1403ED5BC Reads/writes IA32_DEBUGCTL (MSR 0x1D9),
+0x1404654C5 / 0x140415EA8 executes INT 1 and INT 3, performs RDTSC
+timing checks, walks exports across eight
+kernel modules, and enumerates loaded
+drivers through NtQuerySystemInformation.
+08 Cross-process memory routines Enumerates processes, checks WoW64 state,
+0x140491772 / 0x1404342E3 and performs virtual-memory, MDL, and
+physical-address consistency checks.
+Includes process attachment, page locking,
+physical-address translation, and memory
+inspection operations.
+09 0x14044B632 Creates \Device\EasyAntiCheat_EOS and
+0x1401EFB26 / 0x1401EF BBD \DosDevices\EasyAntiCheat_EOS. Allocates
+0x1401F1D26 0xF52C bytes through
+MmAllocateContiguousNodeMemory and
+configures CREATE, CLOSE, DEVICE_CONTROL,
+and DriverUnload dispatch handlers.
+10 0x1404839BE Queries Intel PT and hypervisor-related
+0x14041D03E / 0x140451BAD CPUID leaves. Inspects Secure Boot, Code
+0x140432803 Integrity, boot environment, pool tags,
+process information, DMAR ACPI data,
+PCI driver state, BCD TestSigning, and
+KUSER_SHARED_DATA.
+11 0x14012D4A1 Scans the PAGE section of CI.dll
+(RVA 0x054000�0x05F3C8) using a
+SIMD/QWORD-oriented routine. Also writes
+DebugFlags = 0x10 under
+HKLM\SYSTEM\CurrentControlSet
+Control\CI and restores the value later.
+12 0x14012856C / 0x14014881D Traces an internal x86-64 instruction
+0x140148AAF interpreter through the system-thread
+0x1401FE882 -> 0x1403C2D37 creation path. Identifies seven worker
+threads: two semaphore-driven, four
+event-driven, and one standalone.
+All share the reported entry trampoline.
+13 0x1403440F0 Reads on-disk copies of ntdll.dll,
+0x1400CBB13 / 0x14047D563 win32u.dll, and ntoskrnl.exe to establish
+0x140098AAD / 0x1404C69E1 integrity baselines. Calls
+KeCapturePersistentThreadState, registers
+USB host-controller notifications, and
+installs a debug-print callback.
+14 Certificate / filesystem Opens the Windows CatRoot directory,
+inspection routines enumerates X.509 certificates across
+HKLM and HKU stores, and checks validity
+dates. Also compares SystemRoot paths
+through DOS-device resolution and
+Filter Manager.
+15 0x1401C2934 / 0x1401C2CB1 Signals worker semaphores, closes thread
+handles, restores the Code Integrity
+registry value, disables the debug-print
+callback, removes the DOS device link,
+releases allocated memory, and deletes
+ErrRpt_ServiceState.
+Two quick corrections from the first teardown that only showed up once I actually dug this deep:
+Those 45 Hardcoded Pool Tags (0x140327220) Are NOT Just a BigPool Filter: I initially assumed that 180-byte table (ClfC..Clfs, CM11..CMSc, Ntf0..Nhfs, SmBf..SmMs, WfpC/S, EtwB, Wdog, Cont, Devi, Obtb, etc.) was for auditing other drivers' BigPool entries. Nope. Routine 0x1400e2ddc (called 148 times from protected code) picks a random 4-byte tag out of that exact table and passes it to ExAllocatePoolWithTag for EAC's OWN kernel allocations, tucking the chosen tag and size into a prepended header. On free, 0x1400e3447 (105 calls) decrements global counters, zeroes the buffer with memset (0x1402ac3c0), reads back the stored tag, and passes it to ExFreePoolWithTag.
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Why FLTMGR.SYS Is the Lone Static Import: Even though FltRegisterFilter has zero direct callers, linking FLTMGR.SYS statically guarantees the Filter Manager is resident in memory so DriverEntry can resolve FltGetFileNameInformationUnsafe(0x101) dynamically during Phase 14 to cross-check \SystemRoot against IoQueryFileDosDeviceName.
+4. Every HWID & System Identity Vector EAC Actually Touches
+One thing that has become pretty obvious while digging through all four binaries is that EAC is not relying on magical entries to capture HWID vectors. It touches hardware silicon, firmware tables, PCIe bus config space, storage controllers, UEFI boot state, Windows OS internals, certificate stores, and persistent registry keys across all four components. Changing one layer does not make the other layers suddenly agree with it.
+Below is every identity-related vector backed by concrete code, addresses, IOCTLs, structs, or runtime calls in the Dec 18 drop, clearly split between runtime-observed during DriverEntry , verified on disk in the binaries , or both , and tagged by whether it is a Hardware ID , Software-Derived ID , or Platform Integrity Signal :
+1. TPM 2.0 Silicon Identity (EK Certificate + Persistent NVRAM Quote Key) [Hardware ID + Integrity Signal]:
+This is the heaviest anchor in the entire package. blob1.sys creates/persists a TPM 2.0 key inside TPM NVRAM and writes a binary handle blob (magic 0x1eac92f3 at +0, version at +4, persistent TPM handle at +8, evict flag at +0xC) to HKLM\SYSTEM\CurrentControlSet\Services\EasyAntiCheat_EOS\Attestation\AttestationKey. blob2.exe (0x00432a90 / 0x00424fd0) reads that handle, opens CNG "Microsoft Platform Crypto Provider", wraps it in a 12-byte PcpTpmPersistentKeyBlob ("KPTM" + cbSize=12 + handle), runs NCryptImportKey -> NCryptExportKey("OpaqueKeyBlob"), and writes it to HKLM\SYSTEM\CurrentControlSet\Services\Tpm\PlatformQuoteKeys\EacQuoteKey (logging QuoteKeyStatus 1..8). Then 0x00423f00 checks Tbsi_GetDeviceInfo (tpmVersion == 2) and calls TpmCoreProvisioning.dll!TpmRetrieveEkCertificate() to force Windows to pull the OEM-signed Endorsement Key Certificate burned into TPM silicon. On uninstall, 0x0041f300 deletes EacQuoteKey and sends TPM2_EvictControl (TPM_RH_OWNER = 0x40000001) via TBS. In-game, b.dll (0x1800a829a) directly reads EacQuoteKey as well. Evidence: verified on disk across blob2.exe & b.dll.
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+2. Raw SMBIOS / Firmware Tables ('RSMB') & Motherboard/BIOS Registry Keys [Hardware ID]:
+blob1.sys embeds a pre-built SYSTEM_FIRMWARE_TABLE_INFORMATION struct in .rdata (ProviderSignature = 'RSMB', Action = SystemFirmwareTable_Get) used with ZwQuerySystemInformation(SystemFirmwareTableInformation, class 0x4C) to pull raw SMBIOS tables (Motherboard UUID, BIOS/Baseboard/Chassis/RAM serials). Alongside raw SMBIOS, Ring-0 routine 0x140101168 reads the Windows registry mirrors: \Registry\Machine\System\CurrentControlSet\Control\SystemInformation and \Registry\Machine\Hardware\Description\System\BIOS (BIOSVendor, BIOSReleaseDate, SystemManufacturer). Comparing raw SMBIOS against the registry mirror immediately exposes lazy registry-only edits. Evidence: verified on disk in blob1.sys.
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+3. Storage, Disk, NVMe & Volume Identifiers [Hardware ID + Software-Derived ID]:
+At the device/bus level, blob1.sys loads IOCTL_STORAGE_QUERY_PROPERTY (0x002D1400) directly into the protected r12 context to query disk and NVMe controller/device descriptors and serial numbers from Ring 0, references \Driver\disk, and reads \Registry\Machine\Hardware\DeviceMap\Scsi\Scsi Port 0\Scsi Bus 0\Target Id 0\Logical Unit Id 0 (Identifier) inside 0x140101168. At the partition/volume level, blob1.sys's UEFI Device Path parser (0x1401c6c11 on Nov 30; retained in Dec 9) decodes SATA (0x12), iSCSI (0x13), NVMe (0x17), LUN (0x10), and Type 4 Media GPT/MBR Hard Drive GUIDs, while DriverEntry Phase 14 cross-checks \SystemRoot through BOTH IoQueryFileDosDeviceName (C:\Windows) and FLTMGR.SYS!FltGetFileNameInformationUnsafe(0x101 -> \Device\HarddiskVolume3\Windows). Evidence: disk IOCTL/SCSI/UEFI on disk; \SystemRoot dual volume check runtime-observed during DriverEntry.
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+4. Raw PCIe ECAM ('MCFG'), ACPI IOMMU ('DMAR'), PCI/USB Bus & GPU/NIC Hardware [Hardware ID + Integrity Signal]:
+blob1.sys loads ACPI table tag 'MCFG' (0x4746434D) into its protected context to map and walk raw PCIe Enhanced Configuration Access Mechanism (ECAM) space directly (reading GPU/NIC/NVMe/DMA Vendor IDs, Device IDs, and bus topology straight off hardware config space). During DriverEntry Phase 10, it actively calls HalAcpiGetTableEx(..., 'DMAR' [0x52414D44], ...) to verify the Intel VT-d DMA Remapping table and calls ObOpenObjectByName(\Driver\pci at 0x1404d0c61). Phase 13 registers IoRegisterPlugPlayNotification (Category 2) on GUID_DEVINTERFACE_USB_HOST_CONTROLLER ({3ABF6F2D-71C4-462A-8A92-1E6861E6AF27} at 0x1403440f0 -> callback 0x1400cbb13) alongside \??\USB strings. For NIC and GPU/peripheral identity, 0x140101168 reads \Registry\Machine\System\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc1-08002be10318}\0001 (network adapter class), while b.dll resolves NVAPI64 (nvapi_QueryInterface at 0x18013c677) and an 8-API SetupAPI device-enumeration suite (SetupDiGetClassDevsW / SetupDiEnumDeviceInterfaces / SetupDiGetDeviceRegistryPropertyW at 0x1801a1f32) plus GetRawInputDeviceInfoA (0x1801fe00c). Evidence: DMAR, \Driver\pci, and USB PnP runtime-observed; MCFG, NIC registry, NVAPI64, SetupAPI verified on disk.
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+5. Processor, CPUID & Hardware Counter Fingerprint [Hardware ID + Integrity Signal]:
+During DriverEntry alone, blob1.sys executes CPUID leaves 0x0 (VendorID/MaxLeaf), 0x1 (Stepping/Model/Family/Features), 0x7 (Extended Features / SHA-NI), 0x14 (Intel Processor Trace at 0x1404839be), 0x40000001 (HV_InterfaceID at 0x14041d03e & 0x140451bad), and 0x40000003 (HV_Features at 0x140432803). On disk, 0x140101168 also reads \Registry\Machine\Hardware\Description\System\CentralProcessor\0 (ProcessorNameString) and checks GenuineIntel / AuthenticAMD, b.dll executes 4 protected CPUID calls (0x180388fe4/95f6/d125/8360), and blob1.sys's new Dec 9 Intel PMU suite (0x140064465..0x140065ccc) probes hardware performance counters directly. Evidence: CPUID leaves 0x0/0x1/0x7/0x14/0x40000001/0x40000003 runtime-observed; registry CPU + PMU + b.dll CPUID verified on disk.
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+6. UEFI Measured Boot, Boot Environment & BCD State [Hardware/Firmware Integrity + Identity Signal]:
+blob1.sys parses the TCG Measured Boot log (Spec ID Event03) and full UEFI Device Paths (Type 1 PCI, Type 3 Messaging including USB 0x05, Fibre Channel 0x0a, MAC 0x0b, IPv4/IPv6 0x0c/0x0d, USB WWID 0x0f, LUN 0x10, SATA 0x12, iSCSI 0x13, NVMe 0x17, URI 0x18, and Type 4 Media GPT/MBR). During DriverEntry Phase 10, it actively queries NtQuerySystemInformation(0x5A SystemBootEnvironmentInformation) to grab the machine's BootIdentifier GUID and UEFI firmware flag, queries 0x91 (SystemSecureBootInformation), and opens HKLM\BCD00000000\Objects\{BootId}\Elements\16000049\Element (TestSigning). Evidence: 0x5A/0x91/BCD runtime-observed; TCG Measured Boot (Event03) & UEFI parser verified on disk (and referenced in b.dll).
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+7. Windows Installation, OS Build, Registry & Account Traces [Software-Derived ID]:
+Across the four binaries, EAC collects a surprising amount of OS-level identity and continuity data: Windows NT CurrentVersion\ProductId (blob1.sys 0x140101168), UBR (blob2.exe), NtQuerySystemInformationEx(0xDE SystemBuildVersionInformation, 0x244 B at 0x14045d9c1), direct KUSER_SHARED_DATA reads (+0x260 NtBuildNumber, +0x26C NtMajorVersion, +0x2C4 BootId), HKLM\Software\Wow6432Node\EasyAntiCheat_EOS (ProductsInstalled, ErrRpt_LastProductId, ErrRpt_LastInit*, ErrRpt_GameCrash*), SteamPath (b.dll), and every local user SID hive under \Registry\User\ during Phase 14 certificate enumeration. Evidence: 0xDE, KUSD, ErrRpt_*, and HKU SIDs runtime-observed; ProductId, UBR, ProductsInstalled, SteamPath verified on disk.
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+8. Kernel Modules, Code Integrity & Multi-Hive Certificate Stores [Integrity Signal + Environment Fingerprint]:
+During DriverEntry, blob1.sys queries SystemModuleInformation (0x0B), SystemPoolTagInformation (0x16), SystemCodeIntegrityInformation (0x67), and SystemProcessInformation (0x05), walks 8 kernel modules in memory, opens CatRoot\{F750E6C3-38EE-11D1-85E5-00C04FC295EE}, and walks every X.509 certificate in ROOT, AuthRoot, CA, FlightRoot, and AuthRoot\AutoUpdate (EncodedCtl) across HKLM and all HKU hives. Installing custom root certificates or self-signed test roots shows up immediately in that sweep. Evidence: runtime-observed during DriverEntry + verified on disk.
+Here is the consolidated matrix so you can see every layer at a glance:
+EAC Hardware Identity & System Information Inventory
+The following maps the hardware, firmware, operating-system, and session-level information referenced across the four EAC components. Each entry includes the identified access method, where it was observed, and the type of information involved.
+Code:
+LAYER / VECTOR COMPONENTS ACCESS METHOD / LOCATION OBSERVED CLASS
+-------------------------- --------------- --------------------------------------- --------------- --------------------
+TPM 2.0 EK / Quote blob1/blob2/b.dll AttestationKey (0x1eac92f3), CNG KPTM, On disk Hardware /
+EacQuoteKey, TpmRetrieveEkCertificate() Integrity
+b.dll: 0x1800a829a
+Raw SMBIOS (RSMB) blob1.sys ZwQuerySystemInformation(0x4C, 'RSMB') On disk Hardware /
+Firmware
+BIOS / System Information blob1.sys 0x140101168: BIOSVendor, ReleaseDate, On disk Software
+Manufacturer Mirror
+Disk / NVMe Serials blob1.sys IOCTL_STORAGE_QUERY_PROPERTY On disk Hardware ID
+(0x2D1400), \Driver\disk, SCSI port
+and device identifiers
+Volume / GPT / MBR Paths blob1.sys UEFI Type 4 media GUIDs; DriverEntry Both Hardware /
+Phase 14; IoQueryFileDosDeviceName; OS ID
+FltGetFileNameInformation(0x101)
+Raw PCIe ECAM (MCFG) blob1.sys ACPI MCFG (0x4746434D); configuration- On disk Hardware
+space walk Bus ID
+ACPI IOMMU (DMAR) / PCI blob1.sys HalAcpiGetTableEx('DMAR'); Runtime- Hardware /
+ObOpenObjectByName(\Driver\pci) observed Integrity
+at 0x1404D0C61
+USB Host Controller PnP blob1.sys IoRegisterPlugPlayNotification Runtime- Hardware
+(Category 2, 0x1403440F0); observed Event
+GUID_DEVINTERFACE_USB_HOST_CONTROLLER;
+\??\USB
+GPU / Peripherals b.dll NVAPI64 (0x18013C677); SetupAPI On disk Hardware ID
+8-API sequence (0x1801A1F32);
+GetRawInputDeviceInfoA (0x1801FE00C)
+NIC / MAC blob1.sys Class\{4d36e972...}\0001 On disk Hardware /
+(0x140101168); UEFI Type 0x0B observed OS ID
+CPU / CPUID / PMU blob1.sys / b.dll CPUID leaves 0, 1, 7, 14, Both Hardware /
+0x40000001, 0x40000003; Integrity
+CentralProcessor\0; PMU routine
+0x140064465�0x140065CCC
+Measured Boot / UEFI Path blob1.sys / b.dll TCG Spec ID Event03; UEFI device On disk Firmware
+path types 1, 3, and 4; Integrity
+routine 0x1401C6C11
+Boot Environment / blob1.sys SystemInformation classes 0x5A Runtime- Firmware /
+Secure Boot / BCD (BootId / UEFI) and 0x91 (SecureBoot); observed OS State
+BCD00000000\Objects\{BootId}
+Elements\16000049
+OS Build / ProductId / UBR blob1/blob2/b.dll SysInfoEx 0xDE (0x14045D9C1); Both Software-
+KUSER_SHARED_DATA +0x260/+0x2C4; Derived
+CurrentVersion\ProductId and UBR;
+b.dll: 0x1800871F8
+EAC / User Traces / SIDs All four Wow6432Node\EasyAntiCheat_EOS Both Software /
+binaries (ProductsInstalled, ErrRpt_*); Session
+SteamPath; HKU SID hives
+Kernel Modules / blob1.sys SystemInformation classes 0x0B, Runtime- Integrity /
+Certificates 0x16, and 0x67; eight-module walk; observed Environment
+CatRoot; HKLM / HKU certificate stores:
+ROOT, AuthRoot, CA, FlightRoot,
+and AuthRoot\AutoUpdate (EncodedCtl)
+5. Why Spoofers Are Failing - And an Honest Look at Windows 11 26H2
+Here is where I think a lot of people in the community are getting it wrong.
+Right now, whenever a spoofer stops working or a wave of delayed bans hits, everyone reaches some level of uncertainty while waiting for a response from the developer, poster, whatever. Let's look at the two halves separately regarding how EAC's multi-layer identity actually breaks spoofers, and what has changed Windows Update wise.
+Why a Spoofer Can "Pass" Every Checker Tool and Still Fail Against EAC
+Look back at the vector matrix above and compare the four tiers of spoofers people actually run: Registry-only spoofers: Changing BIOSVendor, ProductId, or SCSI Identifier in the registry does literally nothing to raw 'RSMB' SMBIOS tables, IOCTL_STORAGE_QUERY_PROPERTY (0x2D1400), raw PCIe ECAM ('MCFG'), UEFI Device Paths, or TPM 2.0. Worse, making the registry disagree with raw SMBIOS or disk descriptors creates an obvious anomaly by itself.
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+User-mode hook spoofers: Hooking WMI or user-mode APIs only touches what user-mode queries see (and b.dll even executes 11 direct Ring-3 SYSCALLs straight from protected code, bypassing ntdll.dll hooks). Meanwhile blob1.sys pulls SMBIOS, storage IOCTLs, PCIe ECAM, DMAR, BCD, and certificates directly from Ring 0, and blob2.exe talks directly to CNG/TBS for TPM 2.0.
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Kernel-level serial spoofers (driver hooks / table patches): This is where most commercial spoofers live. They intercept disk serial IOCTLs or patch cached SMBIOS/NIC structures in memory, so when you run a serial checker, every line looks freshly randomized. What people forget is everything a typical kernel serial spoofer does NOT touch:
+1. TPM 2.0 silicon identity: TpmRetrieveEkCertificate() pulls the OEM-signed Endorsement Key Certificate burned into the TPM chip, and EacQuoteKey / AttestationKey ties quotes to a persistent NVRAM handle. You cannot casually fake an OEM-signed EK certificate chain in software.
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+2. Raw PCIe ECAM ('MCFG') & GPU/Peripheral topology: Walking raw PCIe configuration space plus NVAPI64 + SetupAPI + USB host controllers exposes the underlying hardware graph even when disk and motherboard strings change.
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+3. TCG Measured Boot (Spec ID Event03) & UEFI Device Paths: Firmware measurements happen before Windows even boots. Patching OS structures after boot leaves Measured Boot logs and UEFI GPT/NVMe device paths out of sync with the spoofed values.
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+4. OS continuity & trace leftovers: ProductsInstalled, ErrRpt_* crash/init keys, BCD BootIdentifier GUIDs, KUSER_SHARED_DATA.BootId, SteamPath, and custom certificates in HKLM/HKU all tie sessions together if left dirty.
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Full system-identity consistency: Because EAC collects hardware IDs, firmware measurements, TPM quotes, and OS state across four different binaries at different points in the boot and launch lifecycle, an identity only looks coherent when every layer tells the same story. Partial spoofing often leaves you with a weird frankenstein signature (brand-new motherboard serials paired with the exact same TPM EK cert, the same PCIe/GPU layout, and an older Measured Boot log) that stands out harder than an unspoofed PC and it's 100% a detection vector.
+What changed in Windows 11 with the security updates?
+1. What Windows 11 26H2 (Build 26300) actually changed (verified from Microsoft):
+- Default trust for legacy cross-signed kernel drivers was stripped: After an evaluation/audit window, the 26H2 kernel only trusts WHCP-signed drivers (plus a narrow Microsoft allow-list) by default. Legacy commercial cross-signed drivers that BYOVD loaders and older spoofer stubs lived on for years simply refuse to load.
+- Tighter Vulnerable Driver Blocklist + HVCI (Memory Integrity) enforcement: Active by default under HVCI/VBS, blocking known vulnerable signed drivers (Code Integrity Event IDs 3023/3033) and strictly enforcing W^X inside VBS-isolated KMCI.
+- Strict hardware security baselines: Build 26300 keeps rigid TPM 2.0, Secure Boot, VBS, and Kernel-Mode Hardware-Enforced Stack Protection (Intel CET) requirements, alongside Administrator Protection and built-in Sysmon. Modifying firmware/SMBIOS tables on modern Windows builds is also documented by Microsoft to break hardware attestation, TPM AIK enrollment, and digital licensing checks.
+2. What our Dec 9 EAC build actually demonstrates (verified in the binaries):
+- EasyAntiCheat_EOS.sys explicitly declares Intel CET Kernel Shadow Stack compatibility (Debug Directory Type 20 = 0x00000001).
+- EAC itself actively queries SystemBuildVersionInformation (0xDE) at 0x14045d9c1, SystemCodeIntegrityInformation (0x67) , SystemSecureBootInformation (0x91) , SystemBootEnvironmentInformation (0x5A) , BCD TestSigning (16000049) , and ACPI DMAR during DriverEntry.
+- EAC itself actively writes Control\CI\DebugFlags = 0x10 and scans CI.dll's PAGE section (0x14012d4a1).
+- b.dll's gatekeeper (0x1800871f8) explicitly checks for non-Insider Windows builds, enabled DMA remapping (Kernel DMA Protection), secure firmware, and Memory Integrity (HVCI) integrity (even rejecting PCs whose HVCI cannot be verified after resuming from hibernation).
+- And on Dec 9 specifically, EAC added the 12-function Intel PMU hypervisor suite and the Shadow-CR3 exception engine completely independent of Windows updates.
+4. What can actually be verified right now:
+What is demonstrably true is a two-sided squeeze: Windows 26H2 broke the driver-loading and hooking surface (killing legacy cross-signed loaders, expanding BYOVD blocks, enforcing HVCI/W^X/CET, and shifting Build 26300 internal kernel offsets), while EAC's own stack already cross-checks TPM 2.0 silicon, raw PCIe/SMBIOS/storage, UEFI Measured Boot, CI.dll, and PMU/Shadow-CR3 . When users update to 26H2, half the broken spoofers fail to load or silently fail a hook on Build 26300, and the ones that still load still collide with EAC's TPM 2.0 + firmware + multi-layer identity checks.
+6. Why Cheats Are Failing (Detection vs. Integrity vs. Environment vs. Telemetry)
+One pet peeve I have with a lot of reverse-engineering posts is labeling every single imported Windows API a "cheat detection." That is sloppy and makes it impossible to tell what actually flags you versus what is just plumbing or crash reporting. Based on everything verified across all four binaries and the live DriverEntry trace, EAC's mechanisms break cleanly into four distinct buckets:
+A. Actual Detection Mechanisms Loaded-Driver & Tool Scans: During DriverEntry Phase 7, blob1.sys queries SystemModuleInformation (0x0B) and runs RtlCompareString (0x1401938ae) explicitly checking for Dbgv.sys , PROCMON23.sys , and dbk64.sys (Cheat Engine's kernel driver). Separately, a.dll maps 27 driver/tool violation IDs returned from blob1.sys (0x01 VirtualBox Exploit through 0x1e WinIO, including Cheat Engine, Xenos, WIN64AST, PCHunter64, PowerTool, WinDbg, HideToolz, Process Hacker, SMEP Bypass B/C, LiveKD, WinPmem, CPU-Z, WinDivert, RWDrv, WinIO, etc.).
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Kernel Patch, Detour, Stack & Memory-Context Audits: blob1.sys scans CI.dll's PAGE section (0x14012d4a1, 9,920 reads), carries an x86-64 instruction-length decoder (0x140107d93 on Nov 30; retained in Dec 9) to walk ntoskrnl/driver prologues for inline detours, runs IRQL-safe deferred kernel thread stack walks with dynamic KTHREAD offset discovery (checking return addresses and execution context against known loaded modules vs unbacked executable memory), queries SystemPoolTagInformation (0x16) and SystemProcessInformation (0x05), checks \Device\PhysicalMemory handles via SystemHandleInformation (0x14021c4c6), and b.dll actively tries NtOpenSection(\Device\PhysicalMemory) from Ring 3 (0x1802063b4) to catch exposed physical-memory mappings.
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Hypervisor, PMU & Privileged Hardware Probes: Dec 9's new 12-function Intel PMU suite (0x140064465..0x140065ccc) saves IA32_PERFEVTSEL/PMC/PERF_GLOBAL_CTRL, arms IA32_PERFEVTSEL[n] = 0x004200C0 (INST_RETIRED.ANY | OS Ring-0 only | EN), raises IRQL via CR8, and measures retired Ring-0 instructions across RDMSR (0x140065abe), MOV RAX CR2 (0x140065b3e), and CPUID (0x140065c3e). Counting retired instructions catches hypervisors that adjust RDTSC offsets while leaking extra instructions or mishandling PMU freeze on VM-exit. Alongside that sit 39 protected Ring-0 probes : an 11-function CR0/CR4 cluster (0x14004eb61..0x14004ef55, including interrupt-disabled round-trips cli -> mov rax, cr0/cr4 -> mov cr0/cr4, rax -> sti), 4 debug-register probes (DR0/DR1/DR7 + CR3 + SGDT), cli -> wrmsr -> wrmsr -> sti (0x1400a70ea), cli -> invlpg -> sti (0x14018bb88), sidt (0x14018dde9), cli -> rdtsc -> rdtsc -> sti (0x140269849), and CPUID 0x14 / 0x40000001 / 0x40000003.
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Shadow-CR3 & Guarded-Page-Table Engine (0x140092189, NEW Dec 9): Handles three paths: (1) Ring-3 0xC0000005 binary-searches a locked process table against gs:[0x188] to swap guarded Shadow-CR3 page ranges; (2) Ring-0 0xC0000096 decodes faulting mov cr3, reg bytes, executes masked mov cr3, r8 (0x140092db2), and flushes non-global TLBs; (3) Ring-0 0xC0000005 handles faulting 0x8B reads inside tracked kernel bounds with Trap-Flag redirection to 0x1402786d0. This directly targets external/kernel memory readers that assume a single flat CR3 mapping.
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+In-Game Memory, Shader, Overlay, Input & Proxy Checks (b.dll):
+- Exports ord=2 (0x180226790) & ord=3 (0x1802f3090): Full-context hook wrappers (volatile GPRs + XMM0..5) and a 5-entry callback table including a cld dispatcher-hook prologue (matching KiUserExceptionDispatcher / KiUserCallbackDispatcher for VEH/exception abuse).
+- NEW ord=5 (0x1802d3548): Version-4 build-5146 21-slot thread-safe streaming memory/pattern scanner with atomic LOCK cancellation (0x1801d29c8) and std::shared_ptr refcount management (0x180061204).
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+- 138 Decrypted XOR Signatures (0x1802d5888..0x1802d6870, unchanged Nov 30 -> Dec 9): 79 cheat brands/loaders, 11 UI/ESP terms (player, settings, radar, projectile, camera, box, esp, cross, distance, bone, recoil), 3 unbacked-binary artifacts (.pdb, assembly xmlns, atexit), and 39 DirectX/HLSL shader/chams tokens (cs_4_/5_, ps_2_..5_, vs_1_..5_, PixelShader, VertexShader, SV_Target, SamplerState, etc.) targeting runtime-compiled chams/wallhack shaders. (Plaintext "Mirillis" was removed in Dec 9.)
+- Input & DLL Load Hooks: win32u.dll!NtUserGetAsyncKeyState + LoadLibraryExW hooks (0x18010b357, __fastfail enforcement) and active synthetic mouse-click filtering (0x180045dc2, mask 0x156D) plus NtCallbackReturn hooking (0x1801935e9).
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+- Overlay & Window Audits: EnumWindows, GetWindowThreadProcessId, GetWindowTextW, GetWindowRect, GetWindowLongPtrW, ClientToScreen, GetWindowDisplayAffinity (catches WDA_EXCLUDEFROMCAPTURE hidden overlays) , Windows Magnifier (0x1800c0086), and Steam \GameOverlayRenderer64.dll Authenticode verification requiring signer "Valve" or "Valve Corp." (0x1800c6094).
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+- DLL Proxy & Persistence Sweeps: b.dll checks PE VersionInfo OriginalFilename on 9 commonly proxied DLLs (bassmididrv, bassmidi, physxupdateloader, apphelp, imm32, ws2_32, scrobj, mswsock, dnsapi) plus game.bin hash-catalogue checks; blob1.sys sweeps FirewallRules (Active=TRUE, Action=Block at 0x1400ee94d), Autoruns/IFEO/AeDebug/KnownDLLs/WinSock2 LSPs/CryptSIP (0x1400ad058), AutoHotkey, Python, perl512.dll, audiodg.exe, svchost/dllhost/taskhost*, and USB host controller arrival via PnP (0x1400cbb13).
+B. Self-Integrity & Anti-Tamper Enforcement
+These exist to make sure EAC itself and Windows' own core binaries have not been patched, debugged, or hooked underneath it: 4-lane .text self-integrity hash (0x1400e5ee8 -> INT 29h at 0x1403ee17d), 2-scope non-canonical #GP(0) check (0x140491943), IA32_DEBUGCTL + INT 1 + INT 3 probes, cross-process MEM_RESERVE/MDL/PA/CR3 self-test, and deadline-sorted Ring-0 task scheduler 0x14002d9cf (which re-hashes its entire linked queue on every insert).
+Active Control\CI\DebugFlags = 0x10 write during DriverEntry to keep Windows Code Integrity strict even if a kernel debugger is attached.
+Full Ring-0 disk reads of ntdll.dll (2.57 MB) , win32u.dll (182 KB) , and ntoskrnl.exe (13.15 MB) to compare clean on-disk images against live memory.
+Anti-Hook Architecture in Both Rings: In Ring 0, EAC interprets ntoskrnl!PsCreateSystemThread -> PsCreateSystemThreadEx inside 0x14012856c to jump straight into unexported PspCreateThread for all 7 worker threads (completely ignoring inline hooks on PsCreateSystemThread). In Ring 3, 11 protected functions in b.dll fire raw SYSCALL instructions straight out of <unnamed> using encrypted 2-slot SSNs in .data (0x180313890..0x180314b40: NtQuerySystemInformation(0x67), NtOpenFile/NtCreateFile, NtQueryInformationProcess/VirtualMemory), ignoring user-mode ntdll.dll hooks.
+Heartbeat / Network Packet Integrity: b.dll enforces strict framing checks (Corrupted packet flow, MessageTooLarge, MessageTooSmallA/B/C, MMCorruptedData) so dropping or tampering with traffic triggers an immediate kick (game_error.error_corrupted_network).
+C. Environmental & Compatibility Queries (NOT Cheat Detections by Themselves)
+SystemSecureBootInformation (0x91), SystemCodeIntegrityInformation (0x67), SystemBootEnvironmentInformation (0x5A), SystemBuildVersionInformation (0xDE), SystemPoolTagInformation (0x16), WMI AntiVirusProduct, MSIX/\WpSystem\, and checking for legitimate AV services (MsMpeng.exe, CSFalconService.exe, McSvHost.exe) are environmental context and launch-policy checks, not automatic ban triggers.
+D. Telemetry & Crash Reporting
+ErrRpt_LastInitInfo1/2 (DriverStart/DriverSize), ErrRpt_ServiceState, ErrRpt_GameCrashInfo01..14, wevtapi.dll WER Event ID 1001 queries, a.dll's crash "Process list:" snapshot, and the 26 DataRouter events across Trampoline/Service/InGame exist to track crashes, bugchecks, sandbox/Linux compat, and session errors.
+Put all four buckets together and it becomes obvious why "just hide the driver" or "just map into unbacked memory" falls apart fast. Even if a kernel payload never shows up in PsLoadedModuleList, EAC is still checking memory aliasing and Shadow-CR3 faults, scanning CI.dll and core OS images against disk, watching USB host controller PnP events, probing hypervisors via Intel PMU retired-instruction counts, hooking NtUserGetAsyncKeyState and mouse input in Ring 3, scanning overlays with GetWindowDisplayAffinity, auditing Steam's overlay signature, and scanning memory for HLSL shaders and unbacked UI/CRT artifacts. Every layer covers the blind spots of the layer next to it.
+[b7. Technical Reference Appendices (Keys, Context Layouts, APIs & Events)[/b]
+Code:
+All 6 Dec18_blob1.sys NIST P-256 Public Keys (all 6 verified on y^2 = x^3 - 3x + b mod p):
+1. 0x140333b60 (ECS1 plaintext, 72B) : X=cdf9f157eb9551be... Y=df29f32f3da60d38... [blob4_sig.bin verifier]
+2. 0x140335130 (ECS1 plaintext, 72B) : exact copy of #1
+3. 0x14032909a (ECS1 xorshift+ROL32) : X=5196910285efb08f... Y=507f0a0d8fcdfc0c... [0x14014317d CNG verifier]
+4. 0x140325616 (BearSSL key_id=6) : X=2ed64ca46bbf5a25... Y=076199c9fbfd8d47... [0x14000fa26 / 0x1400f224f]
+5. 0x140325658 (BearSSL key_id=3) : X=1132874f1f4a8b95... Y=28d521c9dc18c719... [0x14000fa26 / 0x1400f224f]
+6. 0x14032569a (BearSSL key_id=7) : X=9071eccd8d4f29e6... Y=d19d1638b98b2d23... [0x14000fa26 / 0x1400f224f]
+Dec18_a.dll Profile A (enter=0x1822b2005, restore=0x1822b2130; Profile B enter=0x1822b2380, all slots -0x08):
++0x008:xmm1 +0x018:xmm8 +0x028:xmm14 +0x038:orig_r12 +0x040:r9 +0x048:xmm0
++0x058:xmm7 +0x068:r15 +0x070:rdx +0x078:xmm10 +0x088:xmm4 +0x098:rbx
++0x0a0:xmm3 +0x0b0:rax +0x0b8:rcx +0x0c0:orig_rsp +0x0c8:xmm11 +0x0d8:xmm13
++0x0e8:r10 +0x0f0:xmm6 +0x100:xmm5 +0x110:rsi +0x118:xmm9 +0x128:pie_base
++0x130:r8 +0x138:xmm15 +0x148:rdi +0x150:xmm2 +0x160:r14 +0x168:r11
++0x170:r13 +0x178:rbp +0x180:rflags +0x188:xmm12
+Dec18_blob1.sys Profile A (enter=0x1403b8000, restore=0x1403b812e; Profile B enter=0x1403b8253, all slots -0x08):
++0x008:r13 +0x010:xmm12 +0x020:xmm11 +0x030:xmm14 +0x040:xmm9 +0x050:xmm2
++0x060:xmm3 +0x070:r9 +0x078:orig_r12 +0x080:xmm0 +0x090:r11 +0x098:xmm10
++0x0a8:rbx +0x0b0:xmm4 +0x0c0:xmm5 +0x0d0:xmm15 +0x0e0:r14 +0x0e8:rax
++0x0f0:r15 +0x0f8:rflags +0x100:r10 +0x108:r8 +0x110:xmm13 +0x120:xmm7
++0x130:rsi +0x138:xmm1 +0x148:rdx +0x150:rbp +0x158:pie_base +0x160:rdi
++0x168:orig_rsp +0x170:xmm8 +0x180:xmm6 +0x190:rcx
+Dec18_blob3.dll Profile A (enter=0x1803630a5, restore=0x1803631d3; Profile B enter=0x1803636c0, all slots -0x08):
++0x008:xmm9 +0x018:rbp +0x020:xmm6 +0x030:xmm1 +0x040:xmm11 +0x050:xmm8
++0x060:xmm3 +0x070:r14 +0x078:r15 +0x080:xmm15 +0x090:rdx +0x098:rdi
++0x0a0:orig_rsp +0x0a8:r10 +0x0b0:rsi +0x0b8:xmm5 +0x0c8:r9 +0x0d0:xmm13
++0x0e0:xmm2 +0x0f0:pie_base +0x0f8:xmm12 +0x108:rflags +0x110:xmm4 +0x120:rax
++0x128:xmm7 +0x138:rcx +0x140:r11 +0x148:r13 +0x150:xmm10 +0x160:r8
++0x168:rbx +0x170:xmm0 +0x180:xmm14 +0x190:orig_r12
+Code:
+84+ Dynamic Kernel APIs Observed During EasyAntiCheat_EOS.sys DriverEntry (ntoskrnl.exe & FLTMGR.SYS):
+Memory/MDL/VM : ExAllocatePool2, ExAllocatePoolWithTag, ExFreePoolWithTag, IoAllocateMdl, IoFreeMdl,
+MmAllocateContiguousNodeMemory, MmCopyMemory, MmFreeContiguousMemory, MmGetPhysicalAddress,
+MmGetVirtualForPhysical, MmIsAddressValid, MmMapIoSpaceEx, MmMapLockedPagesSpecifyCache,
+MmProbeAndLockPages, MmUnlockPages, MmUnmapIoSpace, MmUnmapLockedPages,
+NtAllocateVirtualMemory, NtFreeVirtualMemory
+Proc/Sync/Thr : ExAcquireFastMutex, ExAcquireSpinLockExclusiveAtDpcLevel, ExReleaseFastMutex,
+ExReleaseSpinLockExclusiveFromDpcLevel, IoGetCurrentProcess, KeAreAllApcsDisabled,
+KeCapturePersistentThreadState, KeInitializeEvent, KeInitializeMutex, KeInitializeSemaphore,
+KeQueryTimeIncrement, KeReleaseMutex, KeReleaseSemaphore, KeSetEvent, KeStackAttachProcess,
+KeUnstackDetachProcess, KeWaitForMutexObject, NtGetNextProcess,
+PsAcquireProcessExitSynchronization, PsGetProcessId, PsGetProcessImageFileName,
+PsGetProcessWow64Process, PsLookupProcessByProcessId, PsReleaseProcessExitSynchronization,
+PspCreateThread (x7 via 0x14012856c interpreter)
+IO/Flt/PnP/Ob : DbgSetDebugPrintCallback, FltGetFileNameInformationUnsafe, FltReleaseFileNameInformation,
+HalAcpiGetTableEx, IoCreateDevice, IoCreateSymbolicLink, IoDeleteSymbolicLink,
+IoGetTopLevelIrp, IoQueryFileDosDeviceName, IoRegisterPlugPlayNotification,
+NtClose, NtCreateFile, NtCreateSection, NtOpenDirectoryObject, NtOpenFile,
+NtQueryInformationFile, NtReadFile, ObGetObjectType, ObOpenObjectByName,
+ObOpenObjectByPointer, ObReferenceObjectByHandle, ObfDereferenceObject, ZwClose
+Reg/SysInfo : NtCreateKey, NtEnumerateKey, NtEnumerateValueKey, NtOpenKey, NtQueryKey,
+NtQuerySystemInformation (0x05, 0x0B, 0x16, 0x5A, 0x67, 0x91),
+NtQuerySystemInformationEx (0xDE), NtQueryValueKey, NtSetValueKey, RtlCompareString,
+RtlDeleteRegistryValue, RtlMultiByteToUnicodeN, RtlTimeFieldsToTime, RtlWriteRegistryValue,
+ZwFlushKey, ZwOpenKey, ZwSetValueKey, __C_specific_handler, __memset_spec_ermsb,
+__security_check_cookie, _vsnwprintf
+a.dll Forbidden Tool / Driver ID Map (27 entries, IDs returned by blob1.sys):
+0x01 VirtualBox Exploit | 0x02 Cheat Engine | 0x03 Xenos Injector | 0x04 WIN64AST | 0x05 PCHunter64
+0x06 PowerTool X64 | 0x07 WinDbg | 0x08 HideToolz | 0x09 Process Hacker | 0x0a SMEP Bypass (C)
+0x0b Moonlight Engine | 0x0c LiveKD | 0x0d WinPmem | 0x0e VirtualHardwares | 0x0f SMEP Bypass (B)
+0x10 CPU-Z | 0x11 WinDivert | 0x13 Global Hack | 0x14 WinD64 | 0x15 Windows Kernel Explorer
+0x17 BattlEye | 0x19 MyhProt2 | 0x1a EchoAC | 0x1b TermDD | 0x1c ACE-BASE | 0x1d RWDrv | 0x1e WinIO
+26 DataRouter Telemetry Events (blob2.exe v1.6.0, 0x004132d0):
+AntiCheat.Generic.TestValue, AntiCheat.Error.Bugcheck, AntiCheat.Error.BugcheckDetailed,
+AntiCheat.Error.GameTrust, AntiCheat.Error.GameApplicationError, AntiCheat.Error.IntegrityViolation,
+AntiCheat.Warning.ChunkFailure, AntiCheat.Warning.GameTerminationAbnormal, AntiCheat.Error.GameHardError,
+AntiCheat.Warning.AbnormalShutdown, AntiCheat.Error.Launch, AntiCheat.Warning.BadOSVersion,
+AntiCheat.Error.ValidateError, AntiCheat.Info.DriverInitResult, AntiCheat.Error.ServiceUpdateFailed,
+AntiCheat.Info.DriverInitTime, AntiCheat.Info.DriverUnloadDuration, AntiCheat.Error.GameException,
+AntiCheat.Error.NetworkProtocol, AntiCheat.Error.Theia, AntiCheat.Info.SandboxInfo,
+AntiCheat.Info.SandboxEventInfoFile, AntiCheat.Info.SandboxProcess,
+AntiCheat.Info.LinuxLaunchCompatInfo [NEW v1.6.0],
+AntiCheat.Info.LinuxPlatformRequirement [NEW v1.6.0],
+AntiCheat.Error.Undefined
+Code:
+11 Protected Functions in b.dll Executing Raw Ring-3 SYSCALLs (Bypassing ntdll.dll Stubs):
+0x180007098 -> 0x1803c15bc | .data SSN slot 0x180313890/98 | rdx=0x100001 (NtOpenFile / NtCreateFile)
+0x18002569c -> 0x18037f550 | direct syscall inside <unnamed>
+0x18002637c -> 0x1803c1239 | direct syscall inside <unnamed>
+0x1800a0956 -> 0x18037ad0e | direct syscall inside <unnamed>
+0x180136650 -> 0x1803cb230 | .data SSN slot 0x180314b30/38 | shared NtQuerySystemInformation slot
+0x18013f78a -> 0x18037e3b9 | .data SSN slot 0x180314080/88 | r10=-1 (NtQuery/ProtectVirtualMemory)
+0x18017e54e -> 0x1803d9172 | .data SSN slot 0x180313ac0/c8 | r10=-1, rdx=0x0F (NtQueryInformationProcess)
+0x180189413 -> 0x18036ee96 | direct syscall inside <unnamed>
+0x18019032b -> 0x1803a5420 | .data SSN slot 0x180313b70/78 | direct syscall inside <unnamed>
+0x1801c2a4a -> 0x1803b9ff2 | .data SSN slot 0x180314070/78 | r10=-1, rdx=0x09 (NtQueryInformationProcess)
+0x18021bad8 -> 0x18039cb90 | .data SSN slot 0x180314b30/38 | r10=0x67 (SystemCodeIntegrityInformation)
+Selected Decrypted Dec18_blob1.sys Ring-0 Strings (129 total, LCG+ROL32 & xorshift32+ROL32):
+HWID/HW : Control\SystemInformation, Description\System\BIOS (BIOSVendor, BIOSReleaseDate),
+Description\System\CentralProcessor\0, Scsi Port 0\...\Logical Unit Id 0 (Identifier),
+Windows NT\CurrentVersion (ProductId), Class\{4d36e972-e325-11ce-bfc1-08002be10318}\0001,
+GenuineIntel, AuthenticAMD, \Driver\disk, \??\USB
+Security : \Device\PhysicalMemory, FirewallPolicy\FirewallRules (Active=TRUE, Action=Block),
+AuthRoot\AutoUpdate (EncodedCtl), Cryptography\Providers\Trust\, CryptSIPDllVerifyIndirectData,
+KnownDLLs, AppCompatFlags, Image File Execution Options, AeDebug, Safer\CodeIdentifiers,
+Browser Helper Objects, ShellIconOverlayIdentifiers, ContextMenuHandlers, CurrentVersion\Run,
+WinSock2\Parameters\Protocol_Catalog9 (Catalog_Entries / Catalog_Entries64), \Registry\User\
+Procs : PROCMON23.sys, msrpc.sys, AutoHotkey, Python, perl512.dll, msvbvm60.dll, audiodg.exe,
+mmdevapi.dll, bcastdvr.exe, svchost.exe, dllhost.exe, taskhost.exe/taskhostex.exe/taskhostw.exe,
+nvngx_, FNPartnerInfo.txt, gameoverlay_renderer.previous.txt
+Persistent Registry & Disk Traces Left Behind:
+HKLM\Software\Wow6432Node\EasyAntiCheat_EOS (ProductsInstalled, ErrRpt_LastProductId, ErrRpt_LastInitTime,
+ErrRpt_LastInitInfo1/2, ErrRpt_ServiceState, ErrRpt_GameCrashPID/ExitStatus, ErrRpt_GameCrashInfo01..14)
+HKLM\SYSTEM\CurrentControlSet\Services\EasyAntiCheat_EOS\Attestation (AttestationKey, QuoteKeyStatus/Code)
+HKLM\SYSTEM\CurrentControlSet\Services\Tpm\PlatformQuoteKeys\EacQuoteKey (CNG OpaqueKeyBlob)
+Disk: C:\Program Files (x86)\EasyAntiCheat_EOS\, %AppData%\EasyAntiCheat\, transient %TEMP%\EasyAntiCheat_EOS_Setup.exe
+Make sure you share this information with your favorite LLM so it can make you udtc
+NotKyFu is online now
+NotKyFu
+View Public Profile
+Find More Posts by NotKyFu
+18th December 2026, 10:07 PM
+# 2
+minidemongr
+n00bie
+Join Date: Nov 2026
+Posts: 2
+Reputation: 10
+Rep Power: 2
+View Picture Albums
+-->
+Points: 1, Level: 1
+Level up: 0%, 1 Points needed
+Activity: 0%
+W MAN WE NEED YOU IN OUR LIFES
+minidemongr is offline
+minidemongr
+View Public Profile
+Find More Posts by minidemongr
+18th December 2026, 10:39 PM
+# 3
+sixpathg0d
+n00bie
+Join Date: Nov 2026
+Posts: 11
+Reputation: 10
+Rep Power: 3
+View Picture Albums
+-->
+Points: 89, Level: 1
+Level up: 23%, 311 Points needed
+Activity: 9.2%
++rep thank you
+sixpathg0d is online now
+sixpathg0d
+View Public Profile
+Find More Posts by sixpathg0d
+18th December 2026, 11:00 PM
+# 4
+xSquad
+Hacked North Korea
+Join Date: Sep 2017
+Location: Indonesia
+Posts: 2,287
+Reputation: 18038
+Rep Power: 265
+View Picture Albums
+-->
+Recognitions
+Donator
+(4)
+Points: 33,618, Level: 27
+Level up: 84%, 282 Points needed
+Activity: 99.2%
+Last Achievements
+that PCIe can cause spoof failing 100%
+__________________
+Quote:
+Originally Posted by zzray
+How do i test then and see if im ud or not?
+Rust (game): � entities.json with better format � Animal Bone Enum Lists � Player/SCI/NewSCI Bone Enum Lists � Fonts for cheat stuff � prefabs.json with better format � CursorManager � Internal visibility check
+Reverse Engineering: � How to Make Ghidra Significantly Faster � il2flow - Prepare large Il2CppDumper outputs for Ghidra
+Anti-Cheat Research: � EAC - TPM
+ROB RUN: � Current EAC tiers � Removing Crash Handler
+xSquad is offline
+xSquad
+View Public Profile
+Find More Posts by xSquad
+18th December 2026, 11:01 PM
+# 5
+Afki121
+Posting Well
+Join Date: Jan 2017
+Posts: 28
+Reputation: 10
+Rep Power: 242
+View Picture Albums
+-->
+Points: 7,342, Level: 9
+Level up: 77%, 258 Points needed
+Activity: 18.5%
+Last Achievements
++rep Claude say thanks
+Afki121 is online now
+Afki121
+View Public Profile
+Find More Posts by Afki121
+18th December 2026, 11:05 PM
+# 6
+NotKyFu
+1337 H4x0!2
+Threadstarter
+Join Date: Oct 2024
+Posts: 126
+Reputation: 4486
+Rep Power: 59
+View Picture Albums
+-->
+Recognitions
+Donator
+(2)
+Points: 8,318, Level: 10
+Level up: 66%, 382 Points needed
+Activity: 38.5%
+Last Achievements
+Quote:
+Originally Posted by xSquad
+that PCIe can cause spoof failing 100%
+100%. Seeing the shadow-cr3 and Intel HV additions irked me
+NotKyFu is online now
+NotKyFu
+View Public Profile
+Find More Posts by NotKyFu
+18th December 2026, 11:18 PM
+# 7
+xSquad
+Hacked North Korea
+Join Date: Sep 2017
+Location: Indonesia
+Posts: 2,287
+Reputation: 18038
+Rep Power: 265
+View Picture Albums
+-->
+Recognitions
+Donator
+(4)
+Points: 33,618, Level: 27
+Level up: 84%, 282 Points needed
+Activity: 99.2%
+Last Achievements
+Quote:
+Originally Posted by NotKyFu
+100%. Seeing the shadow-cr3 and Intel HV additions irked me
+hahahaha, for me, it's their memory/pattern scanner.
+__________________
+Quote:
+Originally Posted by zzray
+How do i test then and see if im ud or not?
+Rust (game): � entities.json with better format � Animal Bone Enum Lists � Player/SCI/NewSCI Bone Enum Lists � Fonts for cheat stuff � prefabs.json with better format � CursorManager � Internal visibility check
+Reverse Engineering: � How to Make Ghidra Significantly Faster � il2flow - Prepare large Il2CppDumper outputs for Ghidra
+Anti-Cheat Research: � EAC - TPM
+ROB RUN: � Current EAC tiers � Removing Crash Handler
+xSquad is offline
+xSquad
+View Public Profile
+Find More Posts by xSquad
+18th December 2026, 11:27 PM
+# 8
+NotKyFu
+1337 H4x0!2
+Threadstarter
+Join Date: Oct 2024
+Posts: 126
+Reputation: 4486
+Rep Power: 59
+View Picture Albums
+-->
+Recognitions
+Donator
+(2)
+Points: 8,318, Level: 10
+Level up: 66%, 382 Points needed
+Activity: 38.5%
+Last Achievements
+Personally, the biggest wake up call for most people here who are creating or have created spoofers should be how hard EAC leans on TPM 2.0 (AttestationKey -> EacQuoteKey -> OEM EK cert) and raw MCFG/RSMB vs registry mirrors. Changing one registry key or hooking WMI in usermode hasn't worked in ages, and with Phase 14 sweeping every HKU SID hive and cert store, leftover traces tie new accounts right back to old ones. You've got to be diligent in what you're doing to get past EAC and their telemetry
+NotKyFu is online now
+NotKyFu
+View Public Profile
+Find More Posts by NotKyFu
+18th December 2026, 11:58 PM
+# 9
+Afki121
+Posting Well
+Join Date: Jan 2017
+Posts: 28
+Reputation: 10
+Rep Power: 242
+View Picture Albums
+-->
+Points: 7,342, Level: 9
+Level up: 77%, 258 Points needed
+Activity: 18.5%
+Last Achievements
+they wanna safe the veteran mode atleast..
+Afki121 is online now
+Afki121
+View Public Profile
+Find More Posts by Afki121
+19th December 2026, 12:08 AM
+# 10
+ssaayed001
+n00bie
+Join Date: Jan 2025
+Posts: 4
+Reputation: 3
+Rep Power: 0
+View Picture Albums
+-->
+Points: 1,394, Level: 2
+Level up: 99%, 6 Points needed
+Activity: 1.5%
+Last Achievements
+Thank You +rep
+ssaayed001 is offline
+ssaayed001
+View Public Profile
+Find More Posts by ssaayed001
+19th December 2026, 12:09 AM
+# 11
+Uidi
+n00bie
+Join Date: Sep 2024
+Posts: 9
+Reputation: 10
+Rep Power: 56
+View Picture Albums
+-->
+Points: 1,789, Level: 3
+Level up: 56%, 311 Points needed
+Activity: 1.5%
+Last Achievements
++ rep crazy work
+Uidi is offline
+Uidi
+View Public Profile
+Find More Posts by Uidi
+19th December 2026, 12:27 AM
+# 12
+Zorkon
+God-Like
+Join Date: Aug 2015
+Location: Moon
+Posts: 148
+Reputation: 817
+Rep Power: 277
+View Picture Albums
+-->
+Points: 9,640, Level: 11
+Level up: 86%, 160 Points needed
+Activity: 12.3%
+Last Achievements
+Great work friend!
+__________________
+Quote:
+Originally Posted by insanegsx
+Which kdmapper do i download or is it all of them?
+Zorkon is online now
+Zorkon
+View Public Profile
+Find More Posts by Zorkon
+19th December 2026, 12:44 AM
+# 13
+DominikB
+n00bie
+Join Date: May 2020
+Posts: 15
+Reputation: 10
+Rep Power: 161
+View Picture Albums
+-->
+Points: 5,054, Level: 7
+Level up: 62%, 346 Points needed
+Activity: 10.8%
+Last Achievements
++rep crazy work my guy, anyone have good abliterated ai preference? Im about to use Huihui-Qwen3.8-27B-abliterated but have no idea if its going to run good on 64gb of ram and RX 6700
+DominikB is offline
+DominikB
+View Public Profile
+Find More Posts by DominikB
+19th December 2026, 03:03 AM
+# 14
+NotKyFu
+1337 H4x0!2
+Threadstarter
+Join Date: Oct 2024
+Posts: 126
+Reputation: 4486
+Rep Power: 59
+View Picture Albums
+-->
+Recognitions
+Donator
+(2)
+Points: 8,318, Level: 10
+Level up: 66%, 382 Points needed
+Activity: 38.5%
+Last Achievements
+Quote:
+Originally Posted by Zorkon
+Great work friend!
+You already know I gotta drop bangers for the boys!
+Quote:
+Originally Posted by DominikB
++rep crazy work my guy, anyone have good abliterated ai preference? Im about to use Huihui-Qwen3.8-27B-abliterated but have no idea if its going to run good on 64gb of ram and RX 6700
+NotKyFu is online now
+NotKyFu
+View Public Profile
+Find More Posts by NotKyFu
+19th December 2026, 04:51 AM
+# 15
+Demirxcxc
+n00bie
+Join Date: Nov 2026
+Posts: 2
+Reputation: 10
+Rep Power: 3
+View Picture Albums
+-->
+Points: 79, Level: 1
+Level up: 20%, 321 Points needed
+Activity: 3.1%
+Does this resolve the new wave of 24-hour bans?
+Demirxcxc is online now
+Demirxcxc
+View Public Profile
+Find More Posts by Demirxcxc
+19th December 2026, 07:28 AM
+# 16
+lalakerv3
+n00bie
+Join Date: Feb 2024
+Posts: 5
+Reputation: 10
+Rep Power: 70
+View Picture Albums
+-->
+Points: 2,092, Level: 3
+Level up: 99%, 8 Points needed
+Activity: 3.1%
+Last Achievements
+Nice Nice
+lalakerv3 is online now
+lalakerv3
+View Public Profile
+Find More Posts by lalakerv3
+19th December 2026, 12:03 PM
+# 17
+NotKyFu
+1337 H4x0!2
+Threadstarter
+Join Date: Oct 2024
+Posts: 126
+Reputation: 4486
+Rep Power: 59
+View Picture Albums
+-->
+Recognitions
+Donator
+(2)
+Points: 8,318, Level: 10
+Level up: 66%, 382 Points needed
+Activity: 38.5%
+Last Achievements
+Quote:
+Originally Posted by lalakerv3
+Nice Nice
+NotKyFu is online now
+NotKyFu
+View Public Profile
+Find More Posts by NotKyFu
+19th December 2026, 12:37 PM
+# 18
+bruholoji
+n00bie
+Join Date: Jan 2022
+Posts: 11
+Reputation: 50
+Rep Power: 120
+View Picture Albums
+-->
+Points: 3,649, Level: 6
+Level up: 6%, 851 Points needed
+Activity: 9.2%
+Last Achievements
+bro even deepseek says i cant help, what to do?
+bruholoji is online now
+bruholoji
+View Public Profile
+Find More Posts by bruholoji
+19th December 2026, 12:38 PM
+# 19
+NotKyFu
+1337 H4x0!2
+Threadstarter
+Join Date: Oct 2024
+Posts: 126
+Reputation: 4486
+Rep Power: 59
+View Picture Albums
+-->
+Recognitions
+Donator
+(2)
+Points: 8,318, Level: 10
+Level up: 66%, 382 Points needed
+Activity: 38.5%
+Last Achievements
+Quote:
+Originally Posted by bruholoji
+bro even deepseek says i cant help, what to do?
+Learn. AI should be used as a tool, not as a replacement.
+NotKyFu is online now
+NotKyFu
+View Public Profile
+Find More Posts by NotKyFu
+19th December 2026, 12:58 PM
+# 20
+DominikB
+n00bie
+Join Date: May 2020
+Posts: 15
+Reputation: 10
+Rep Power: 161
+View Picture Albums
+-->
+Points: 5,054, Level: 7
+Level up: 62%, 346 Points needed
+Activity: 10.8%
+Last Achievements
+Quote:
+Originally Posted by NotKyFu
+Learn. AI should be used as a tool, not as a replacement.
+I tried 2 ablitarated models but im getting out of context on first prompt, that or few errors saying timed out, RX 6700 64gb rams
+Do you know any good setup for ai? Im using LM Studio pared with OpenCode
+DominikB is offline
+DominikB
+View Public Profile
+Find More Posts by DominikB
+Reddit
+Twitter
+Facebook
+Page 1 of 2
+Similar Threads
+Thread
+Thread Starter
+Forum
+Replies
+Last Post
+[Release] Rob Run EAC Breakdown 11/30/26 - 12/4/26 Update
+NotKyFu
+ROB RUN
+18th December 2026 06:00 AM
+[Information] Re: Rob Run EAC Breakdown 11/30/26 - 12/4/26 Update
+4unfire
+ROB RUN
+6th December 2026 01:26 PM
+[Request] PUBG 2026 Latest GWorld Offset - May 2026 Patch
+notv5555
+Other Games
+3rd June 2026 06:18 AM
+Tags
+12/18/2026 , breakdown , eac , [discuss]
+Previous Thread
+Next Thread
+Thread Tools
+Show Printable Version
+Forum Jump
+User Control Panel
+Private Messages
+Subscriptions
+Who's Online
+Search Forums
+Forums Home
+General UC
+Information and Announcements
+Member of the Month
+Forum General
+Introductions
+Off Topic
+Music and Videos
+Spam
+Forum Feedback
+First-Person Shooters
+ARC Raiders
+ARMA Series
+ARMA 2
+ARMA 2 Scripting
+Source Code
+Tutorials
+ARMA 3
+Source Code
+Tutorials
+DayZ SA
+Source Code
+Tutorials
+All Points Bulletin
+APB:RU (Innova)
+Source Code
+Tutorials
+Alliance of Valiant Arms
+America's Army Operations
+America's Army Operations 2.x
+2.x Coding and Tutorials
+America's Army Operations 3.x
+3.x Coding and Tutorials
+Tutorials
+America's Army: Proving Grounds
+Apex Legends
+Battlefield Series
+Battlefield 1942
+Battlefield Vietnam
+Battlefield 2
+Battlefield 2142
+Battlefield Bad Company 2
+Battlefield Heroes
+Battlefield Play4Free
+Battlefield 3
+Battlefield 4
+Battlefield Hardline
+Battlefield 1
+Battlefield V
+Battlefield 2042
+Battlefield 6
+Call of Duty Series
+Call Of Duty 1
+Call of Duty 2
+Call of Duty 4: Modern Warfare
+Call of Duty 5: World at War
+Call of Duty 6: Modern Warfare 2
+Call of Duty 6: Code Section
+Call of Duty 6: alterIWnet
+Source Code
+Tutorials
+Call of Duty: Black Ops
+Call of Duty: Modern Warfare 3
+Source Code
+Tutorials
+Call of Duty: Black Ops 2
+Call of Duty: Black Ops 3
+Call of Duty: Ghosts
+Source Code
+Tutorials
+Call of Duty: Advanced Warfare
+Call of Duty: Black Ops 4
+Call of Duty: Modern Warfare
+Call of Duty: Black Ops Cold War
+Call of Duty: Vanguard
+Call of Duty: Modern Warfare II
+Call of Duty: Modern Warfare III
+Call of Duty: Black Ops 6
+Call of Duty: Black Ops 7
+Combat Arms
+Source Code
+Tutorials
+Counter Strike
+CounterStrike Source
+CounterStrike 1.5, 1.6 and Mods
+Counterstrike Global Offensive
+CS:GO Releases
+Counter-Strike 2
+Counter-Strike 2 Releases
+Crysis Series
+Crysis
+Crysis 2
+Crysis 3
+Day of Defeat
+Deadlock
+Escape from Tarkov
+FEAR
+Far Cry
+Far Cry 2
+Grand Theft Auto V
+Alternative Online Mods
+Grand Theft Auto VI
+H1Z1
+Halo
+HELLDIVERS 2
+Joint Operations & DFX
+Marvel Rivals
+Medal Of Honor Series
+Allied Assault
+Educational\Informational
+Breakthrough
+SpearHead
+Medal of Honor 2010
+Medal of Honor: Warfighter
+Operation 7
+Overwatch
+Paladins
+Palworld
+Payday 2
+Payday: The Heist
+Payday 3
+PlanetSide 2
+Quake Series
+Coding Section
+Quake 1 - 4
+Quake 3 - 4 Mods
+Quake Live
+Quake Champions
+Rainbow Six Siege
+Radical Heights
+Red Dead Redemption 2
+ROB RUN
+Rust
+Rules of Survival
+RoS Releases
+Sea of Thieves
+Splitgate
+Star Wars Battlefront
+Star Wars Battlefront 2
+Sudden Attack
+Swat 4
+Titanfall
+Team Fortress 2
+Source Code
+Tutorials
+THE FINALS
+Tom Clancy's The Division
+Unreal Tournament
+UT 99
+UT 2K4
+UT 3
+War Inc
+War Rock
+Wardogs
+Warface
+xDefiant
+Other FPS Games
+Alien vs Predator
+BattleBit Remastered
+Black Hawk Down
+Source Code
+Tutorials
+Combat Master
+ET: Quake Wars
+Farlight 84
+Frontlines: FOW
+Garry's Mod
+Ghost Recon
+Half Life
+Insurgency
+Raven Shield
+Ring of Elysium
+RTCW Series
+Return To Castle Wolfenstein
+Return To Castle Wolfenstein 2
+Scum
+Soldier Of Fortune 2
+Star Wars Jedi Knight
+MMO and Strategy Games
+Among Us
+Command & Conquer Series
+Generals and Zero Hour
+Renegade
+Red Alert 3
+Tiberium Wars
+Command and Conquer 4
+Other
+Diablo Series
+Elite: Dangerous
+Genshin Impact
+Guild Wars
+Guild Wars 2
+Gunbound
+GunZ
+Infestation Survivor Stories Series
+Infestation Survivor Stories: Classic
+ISS Emulators
+Infestation Survivor Stories: Aftermath
+Infestation Survivor Stories: NewZ
+Infestation Survivor Stories: World
+ISS Coding
+Lethal Company
+Maple Story
+Minecraft
+Palia
+Phasmophobia
+New World
+Ragnarok
+Roblox
+RuneScape
+Tower of Fantasy
+Transformice
+World of Warcraft
+Wow Exploits Guides
+Wow Hacks and Bots
+Other MMORPG and Strategy
+Age of Empires
+Neverwinter
+Rakion
+SilkRoad
+WarCraft 3
+Warhammer
+Anti-Cheat Software & Programming
+General Programming and Reversing
+Programming for Beginners
+Anti-Cheat Research
+Assembly
+C and C++
+Game Development
+Rust (Language)
+Direct3D
+D3D Tutorials and Source
+Game Engine Programming
+Quake 3 and 4
+FrostBite
+Source Engine
+Unreal Engine 2
+Unreal Engine 3
+Unreal Engine 4
+Unity
+OpenGL
+OGL Tutorials and Source
+VB.NET
+Web and Scripting
+mIRC
+HTML
+PHP
+Java
+Javascript
+Other Gaming
+Other Games
+Console Gaming
+XBOX
+PlayStation
+Nintendo
+Smart Devices
+Android
+iOS
+Hardware and Software
+PC Hardware
+PC Software
+Other Hardware
+Other Software
+Graphic Design
+General Graphics
+Signatures and Avatars
+Wallpapers
+Single Player Cheats
+Cheat Engine Tables
+Cheat Engine Support
+Other Single Player Games
+All times are GMT. The time now is 11:39 PM .
+Copyright ©2000-2026, Unknowncheats�
+DMCA
+Terms of Use - Privacy Policy - Forum Rules
+Copyright ©2000-2025, Unknowncheats� -->
+no new posts
