@@ -1,0 +1,3 @@
+[submodule "T4_scratch/spuf/vendor/SinMapper"]
+	path = T4_scratch/spuf/vendor/SinMapper
+	url = https://github.com/armvirus/SinMapper.git
