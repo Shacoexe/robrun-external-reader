@@ -1,0 +1,34 @@
+14487: public class CharacterControllerInputSystem : System<ValueTuple<int, CharacterControllerModel, VectorInputModel, LookDirectionModel, IPrimitiveModel<bool>>> // TypeDefIndex: 381
+14488: {
+14489: 	// Fields
+14490: 	private readonly PhysicsDebugEnabledModel _physicsDebugEnabledModel; // 0x38
+14491: 	private readonly IPhysicsDebugModel _physicsDebugModel; // 0x40
+14492: 
+14493: 	// Methods
+14494: 
+14495: 	// RVA: 0x3707560 Offset: 0x3706760 VA: 0x183707560
+14496: 	public void .ctor(PhysicsDebugEnabledModel physicsDebugEnabledModel, IPhysicsDebugModel physicsDebugModel) { }
+14497: 
+14498: 	// RVA: 0x37070F0 Offset: 0x37062F0 VA: 0x1837070F0 Slot: 7
+14499: 	protected override void Tick(ITick tick) { }
+14500: 
+14501: 	// RVA: 0x3707530 Offset: 0x3706730 VA: 0x183707530
+14502: 	private static void WriteInputToDebug(PhysicsDebugBattleCharacterTickData physicsDebug, in Vector2 moveInput, in Vector3 lookInput) { }
+14503: }
+14504: 
+14505: // Namespace: Models.Systems
+14506: [TupleElementNames(new[] { "id", "character", "moveSpeedModel", "movementInertiaDisabledByCheat", "groundedEvent", "battleCharacterDamageZone" })]
+14507: public class CharacterControllerInputVelocitySystem : System<ValueTuple<int, CharacterControllerModel, MoveSpeedModel, IPrimitiveModel<bool>, IEventModel, BattleCharacterDamageZoneModel>> // TypeDefIndex: 382
+14508: {
+14509: 	// Fields
+14510: 	private readonly float _tickDeltaTime; // 0x38
+14511: 	private readonly PhysicsDebugEnabledModel _physicsDebugEnabledModel; // 0x40
+14512: 	private readonly IPhysicsDebugModel _physicsDebugModel; // 0x48
+14513: 
+14514: 	// Methods
+14515: 
+14516: 	// RVA: 0x3709E30 Offset: 0x3709030 VA: 0x183709E30
+14517: 	public void .ctor(float tickDeltaTime, PhysicsDebugEnabledModel physicsDebugEnabledModel, IPhysicsDebugModel physicsDebugModel) { }
+14518: 
+14519: 	// RVA: 0x37085C0 Offset: 0x37077C0 VA: 0x1837085C0 Slot: 7
+14520: 	protected override void Tick(ITick tick) { }

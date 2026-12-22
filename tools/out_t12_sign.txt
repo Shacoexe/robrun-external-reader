@@ -1,0 +1,15 @@
+=== T12 SIGN Tue 12/22/2026 19:25:06.35 === 
+THUMB=CDBE00E7F7C25A0B8C3030CEEF1B1FD3A33F30CD 
+The following certificate was selected:
+    Issued to: ROBRUN Test Sign
+    Issued by: ROBRUN Test Sign
+    Expires:   Wed Dec 22 19:35:07 2027
+    SHA1 hash: CDBE00E7F7C25A0B8C3030CEEF1B1FD3A33F30CD
+
+Done Adding Additional Store
+Successfully signed: C:\Users\norum\robrun\robrun_driver\x64\Release\robrun_driver.sys
+
+Number of files successfully Signed: 1
+Number of warnings: 0
+Number of errors: 0
+=== SIGN EXIT 0 Tue 12/22/2026 19:25:07.52 

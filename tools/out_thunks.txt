@@ -1,0 +1,50 @@
+=== 0x425D230 === 
+195736: 	// RVA: 0x425D230 Offset: 0x425C430 VA: 0x18425D230
+-- total hits: 1
+=== 0x41132B0 === 
+152376: 	// RVA: 0x41132B0 Offset: 0x41124B0 VA: 0x1841132B0
+-- total hits: 1
+=== 0x4199F00 === 
+170403: 	// RVA: 0x4199F00 Offset: 0x4199100 VA: 0x184199F00
+-- total hits: 1
+=== 0x37C1970 === 
+63815: 	// RVA: 0x37C1970 Offset: 0x37C0B70 VA: 0x1837C1970
+-- total hits: 1
+=== 0x4158B20 === 
+163200: 	// RVA: 0x4158B20 Offset: 0x4157D20 VA: 0x184158B20
+-- total hits: 1
+=== 0x4141F30 === 
+158864: 	// RVA: 0x4141F30 Offset: 0x4141130 VA: 0x184141F30
+-- total hits: 1
+=== 0x856390 === 
+15733: 	// RVA: 0x856390 Offset: 0x855590 VA: 0x180856390
+16111: 	// RVA: 0x856390 Offset: 0x855590 VA: 0x180856390
+16363: 	// RVA: 0x856390 Offset: 0x855590 VA: 0x180856390
+62158: 	// RVA: 0x856390 Offset: 0x855590 VA: 0x180856390
+74455: 	// RVA: 0x856390 Offset: 0x855590 VA: 0x180856390
+-- total hits: 196
+=== 0x4227910 === 
+186274: 	// RVA: 0x4227910 Offset: 0x4226B10 VA: 0x184227910
+-- total hits: 1
+=== 0x411DF50 === 
+150993: 	// RVA: 0x411DF50 Offset: 0x411D150 VA: 0x18411DF50
+-- total hits: 1
+=== 0x41956E0 === 
+170848: 	// RVA: 0x41956E0 Offset: 0x41948E0 VA: 0x1841956E0
+-- total hits: 1
+=== 0x1B56A80 === 
+763402: 	|-RVA: 0x1B56A80 Offset: 0x1B55C80 VA: 0x181B56A80
+810463: 	|-RVA: 0x1B56A80 Offset: 0x1B55C80 VA: 0x181B56A80
+-- total hits: 2
+=== 0x40BC560 === 
+145292: 	// RVA: 0x40BC560 Offset: 0x40BB760 VA: 0x1840BC560
+-- total hits: 1
+=== 0x40B9550 === 
+145160: 	// RVA: 0x40B9550 Offset: 0x40B8750 VA: 0x1840B9550 Slot: 4
+-- total hits: 1
+=== 0x2C620E0 === 
+733524: 	|-RVA: 0x2C620E0 Offset: 0x2C612E0 VA: 0x182C620E0
+-- total hits: 1
+=== 0x2BA84E0 === 
+732891: 	|-RVA: 0x2BA84E0 Offset: 0x2BA76E0 VA: 0x182BA84E0
+-- total hits: 1

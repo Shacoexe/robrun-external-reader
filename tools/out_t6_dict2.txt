@@ -1,0 +1,32 @@
+732761: 	|-Dictionary<ValueTuple<int, int, int>, object>..ctor
+732762: 	|
+732763: 	|-RVA: 0x2A95A30 Offset: 0x2A94C30 VA: 0x182A95A30
+732764: 	|-Dictionary<ValueTuple<object, object, object>, object>..ctor
+732765: 	|
+732766: 	|-RVA: 0x2A96060 Offset: 0x2A95260 VA: 0x182A96060
+732767: 	|-Dictionary<ValueTuple<int, int, int, int>, object>..ctor
+732768: 	|
+732769: 	|-RVA: 0x2AA89E0 Offset: 0x2AA7BE0 VA: 0x182AA89E0
+732770: 	|-Dictionary<BattlePassRewardId, object>..ctor
+732771: 	|
+732772: 	|-RVA: 0x2AA7FC0 Offset: 0x2AA71C0 VA: 0x182AA7FC0
+732773: 	|-Dictionary<BindingId, object>..ctor
+732774: 	|
+732775: 	|-RVA: 0x2AAA650 Offset: 0x2AA9850 VA: 0x182AAA650
+732776: 	|-Dictionary<Bounds, object>..ctor
+732777: 	|
+732778: 	|-RVA: 0x2AA92E0 Offset: 0x2AA84E0 VA: 0x182AA92E0
+732779: 	|-Dictionary<byte, Color>..ctor
+732780: 	|-Dictionary<byte, object>..ctor
+732781: 	|-Dictionary<byte, float>..ctor
+732782: 	|
+732783: 	|-RVA: 0x2ABB880 Offset: 0x2ABAA80 VA: 0x182ABB880
+732784: 	|-Dictionary<ByteEnum, ValueTuple<int, int>>..ctor
+732785: 	|-Dictionary<ByteEnum, bool>..ctor
+732786: 	|-Dictionary<ByteEnum, int>..ctor
+732787: 	|-Dictionary<ByteEnum, object>..ctor
+732788: 	|
+732789: 	|-RVA: 0x2ABB8E0 Offset: 0x2ABAAE0 VA: 0x182ABB8E0
+732790: 	|-Dictionary<char, char>..ctor
+732791: 	|
+732792: 	|-RVA: 0x2ABC2E0 Offset: 0x2ABB4E0 VA: 0x182ABC2E0

@@ -1,0 +1,20 @@
+=== T12 WDK INSTALL Tue 12/22/2026 19:11:12.06 === 
+WINGET=C:\Users\norum\AppData\Local\Microsoft\WindowsApps\winget.exe 
+--- winget search --- 
+Name                                         Id                              Version         Source
+----------------------------------------------------------------------------------------------------
+Windows Driver Kit                           Microsoft.WindowsWDK.10.0.19041 10.1.19041.685  winget
+Windows Driver Kit - Windows 10.1.22000.1    Microsoft.WindowsWDK.10.0.22000 10.1.22000.1    winget
+Windows Driver Kit - Windows 10.0.22621.2428 Microsoft.WindowsWDK.10.0.22621 10.1.22621.2428 winget
+Windows Driver Kit - Windows 10.0.26100.6584 Microsoft.WindowsWDK.10.0.26100 10.1.26100.6584 winget
+Windows Driver Kit - Windows 10.0.28000.2526 Microsoft.WindowsWDK.10.0.28000 10.1.28000.2526 winget
+ 
+--- winget install --- 
+Found Windows Driver Kit - Windows 10.0.26100.6584 [Microsoft.WindowsWDK.10.0.26100] Version 10.1.26100.6584
+This application is licensed to you by its owner.
+Microsoft is not responsible for, nor does it grant any licenses to, third-party packages.
+Downloading https://download.microsoft.com/download/41fb59c2-1723-45f9-a270-96b73ad58233/KIT_BUNDLE_WDK_MEDIACREATION/wdksetup.exe
+Successfully verified installer hash
+Starting package install...
+Successfully installed
+=== EXIT 0 Tue 12/22/2026 19:12:21.94 

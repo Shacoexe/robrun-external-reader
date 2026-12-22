@@ -207,9 +207,3 @@
 - Firma: `T12_SIGN.bat` — New-SelfSignedCertificate CurrentUser\My con TextExtension `'2.5.29.37={text}1.3.6.1.5.5.7.3.3'` (la virgola tra i due token = ERROR_INVALID_PARAMETER 0x80070057, unicum obbligatorio) + signtool /fd SHA256 /sha1 → EXIT 0.
 - File toccati: `robrun_driver\{robrun_driver.cpp, T12_DRIVER_BUILD.bat, T12_SIGN.bat}`, `external_reader\{Memory.h, main.cpp}`, `T12_READER_BUILD.bat`, `tools\out_t12_{wdk,driver_build,sign,reader_msbuild}.txt`, `tools\t12_cert_thumb.txt`, `NIGHT_LOG.md`
 - Commit: f27c811
-## [~20:30] T11B — Verdetto SMI live (sera 22/12) — canale SystemModuleInformation CRAKKATO + chiuso → report `T11B_VERDICT_SMI.md`
-
-- Live test reader (live_test5.txt, PID 15420 in match): `[open] L1 VINCE`, PEB committata, RPM err=5 → T10 confermato live. `[smi] Count=75052 implausibile` → parse classe 12 T11 sbagliato (spec non verificata).
-- Probe PowerShell (tools/smi_probe{,2,3}.ps1): **classe 11** = stride 0x128, base@+0x10, size@+0x18, nome ANSI@+0x28, queryabile user-mode (EAC non la filtra) ma **kernel-only** (226 moduli, ultima entry EasyAntiCheat_EOS.sys base 0xfffff804B43E0000). **Classe 12** = stride 0x30, header u64 count fluttuante (58k↔79k), descriptor 48B con puntatori kernel, **zero nomi, zero PID match** → cieca.
-- **Verdetto: nessun canale user-mode risolve la base GameAssembly → Fase 2 driver (IOCTL 0x822 Ldr walk kernel-side) = strada.**
-- Gotchas: PS 5.1 .ps1 senza BOM = ANSI (ASCII puro!), redirect `*>` = UTF-16LE, backgroundCommandManager in avaria.

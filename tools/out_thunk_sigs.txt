@@ -1,0 +1,60 @@
+15732 | 
+15733 | 	// RVA: 0x856390 Offset: 0x855590 VA: 0x180856390
+15734 | 	public void .ctor(PhysicsSceneModel physicsSceneModel, PhysicsLinkedListData<KinematicVsCharacterSpecialCollisionData> kinematicVsCharacterSpecialCollisions, PhysicsLinkedListData<KinematicVsVehicleSpecialCollisionData> kinematicVsVehicleSpecialCollisions) { }
+15735 | 
+63814 | 
+63815 | 	// RVA: 0x37C1970 Offset: 0x37C0B70 VA: 0x1837C1970
+63816 | 	public bool get_HitBoxesEnabled() { }
+63817 | 
+145159 | 
+145160 | 	// RVA: 0x40B9550 Offset: 0x40B8750 VA: 0x1840B9550 Slot: 4
+145161 | 	public BVHTreeData BuildTree(int capacity) { }
+145162 | 
+145291 | 
+145292 | 	// RVA: 0x40BC560 Offset: 0x40BB760 VA: 0x1840BC560
+145293 | 	public void .ctor() { }
+145294 | 
+150992 | 
+150993 | 	// RVA: 0x411DF50 Offset: 0x411D150 VA: 0x18411DF50
+150994 | 	public void .ctor(PhysicsSceneModel physicsSceneModel, WorldEntitiesModel worldEntitiesModel, PhysicsBodiesModel physicsBodiesModel, SphereCastModel sphereCastModel, RaycastModel raycastModel) { }
+150995 | 
+152375 | 
+152376 | 	// RVA: 0x41132B0 Offset: 0x41124B0 VA: 0x1841132B0
+152377 | 	public void .ctor() { }
+152378 | 
+158863 | 
+158864 | 	// RVA: 0x4141F30 Offset: 0x4141130 VA: 0x184141F30
+158865 | 	public void .ctor(PhysicsBodiesModel physicsBodiesModel, IBroadPhaseCallback broadPhaseCallback) { }
+158866 | 
+163199 | 
+163200 | 	// RVA: 0x4158B20 Offset: 0x4157D20 VA: 0x184158B20
+163201 | 	public void .ctor(PhysicsSceneModel physicsSceneModel, PhysicsBodiesModel physicsBodiesModel, bool hitBoxesEnabled) { }
+163202 | 
+170402 | 
+170403 | 	// RVA: 0x4199F00 Offset: 0x4199100 VA: 0x184199F00
+170404 | 	public void .ctor() { }
+170405 | }
+170847 | 
+170848 | 	// RVA: 0x41956E0 Offset: 0x41948E0 VA: 0x1841956E0
+170849 | 	public void .ctor() { }
+170850 | }
+186273 | 
+186274 | 	// RVA: 0x4227910 Offset: 0x4226B10 VA: 0x184227910
+186275 | 	public void .ctor(WorldEntitiesModel worldEntitiesModel, InteractRaycastModel interactRaycastModel) { }
+186276 | 
+195735 | 
+195736 | 	// RVA: 0x425D230 Offset: 0x425C430 VA: 0x18425D230
+195737 | 	public void .ctor() { }
+195738 | }
+732890 | 	|
+732891 | 	|-RVA: 0x2BA84E0 Offset: 0x2BA76E0 VA: 0x182BA84E0
+732892 | 	|-Dictionary<object, AsyncOperationHandle<object>>..ctor
+732893 | 	|-Dictionary<object, Nullable<Int32Enum>>..ctor
+733523 | 	|
+733524 | 	|-RVA: 0x2C620E0 Offset: 0x2C612E0 VA: 0x182C620E0
+733525 | 	|-Dictionary<PhysicsBodyId, int>..ctor
+733526 | 	|
+763401 | 	|
+763402 | 	|-RVA: 0x1B56A80 Offset: 0x1B55C80 VA: 0x181B56A80
+763403 | 	|-List<AsyncOperationHandle<object>>..ctor
+763404 | 	|-List<DataPoint<int>>..ctor

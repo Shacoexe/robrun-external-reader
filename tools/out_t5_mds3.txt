@@ -1,0 +1,13 @@
+15845: public class MoveDirectionSystem : System<ValueTuple<BattleCharacterConfig, VectorInputModel, IMoveDirectionModel, ITransformModel>> // TypeDefIndex: 453
+15846: {
+15847: 	// Fields
+15848: 	private const float _eps = 0.01;
+15849: 
+15850: 	// Methods
+15851: 
+15852: 	// RVA: 0x3875130 Offset: 0x3874330 VA: 0x183875130 Slot: 7
+15853: 	protected override void Tick(ITick tick) { }
+15854: 
+15855: 	// RVA: 0x3875470 Offset: 0x3874670 VA: 0x183875470
+15856: 	public void .ctor() { }
+15857: }

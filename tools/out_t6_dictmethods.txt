@@ -1,0 +1,33 @@
+732694: 	public int Count { get; }
+732702: 	private bool System.Collections.Generic.ICollection<System.Collections.Generic.KeyValuePair<TKey,TValue>>.IsReadOnly { get; }
+732704: 	private object System.Collections.ICollection.SyncRoot { get; }
+732706: 	private bool System.Collections.IDictionary.IsReadOnly { get; }
+737687: 	public int get_Count() { }
+  ^ 737686: 	// RVA: -1 Offset: -1 Slot: 41
+737898: 	public Dictionary.KeyCollection<TKey, TValue> get_Keys() { }
+  ^ 737897: 	// RVA: -1 Offset: -1
+738111: 	private ICollection<TKey> System.Collections.Generic.IDictionary<TKey,TValue>.get_Keys() { }
+  ^ 738110: 	// RVA: -1 Offset: -1 Slot: 6
+738324: 	private IEnumerable<TKey> System.Collections.Generic.IReadOnlyDictionary<TKey,TValue>.get_Keys() { }
+  ^ 738323: 	// RVA: -1 Offset: -1 Slot: 39
+738537: 	public Dictionary.ValueCollection<TKey, TValue> get_Values() { }
+  ^ 738536: 	// RVA: -1 Offset: -1
+738750: 	private ICollection<TValue> System.Collections.Generic.IDictionary<TKey,TValue>.get_Values() { }
+  ^ 738749: 	// RVA: -1 Offset: -1 Slot: 7
+738963: 	private IEnumerable<TValue> System.Collections.Generic.IReadOnlyDictionary<TKey,TValue>.get_Values() { }
+  ^ 738962: 	// RVA: -1 Offset: -1 Slot: 40
+739176: 	public TValue get_Item(TKey key) { }
+  ^ 739175: 	// RVA: -1 Offset: -1 Slot: 38
+750939: 	private bool System.Collections.Generic.ICollection<System.Collections.Generic.KeyValuePair<TKey,TValue>>.get_IsReadOnly() { }
+  ^ 750938: 	// RVA: -1 Offset: -1 Slot: 13
+753239: 	private object System.Collections.ICollection.get_SyncRoot() { }
+  ^ 753238: 	// RVA: -1 Offset: -1 Slot: 34
+754067: 	private bool System.Collections.IDictionary.get_IsReadOnly() { }
+  ^ 754066: 	// RVA: -1 Offset: -1 Slot: 28
+754278: 	private ICollection System.Collections.IDictionary.get_Keys() { }
+  ^ 754277: 	// RVA: -1 Offset: -1 Slot: 23
+754491: 	private ICollection System.Collections.IDictionary.get_Values() { }
+  ^ 754490: 	// RVA: -1 Offset: -1 Slot: 24
+754704: 	private object System.Collections.IDictionary.get_Item(object key) { }
+  ^ 754703: 	// RVA: -1 Offset: -1 Slot: 21
+-- fine classe: 757756

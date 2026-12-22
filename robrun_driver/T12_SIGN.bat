@@ -2,7 +2,7 @@
 setlocal
 title ROB RUN - T12 SIGN
 set REPO=C:\Users\norum\robrun
-set OUT=%REPO%\driver\x64\Release\robrun_driver.sys
+set OUT=%REPO%\robrun_driver\x64\Release\robrun_driver.sys
 set LOG=%REPO%\tools\out_t12_sign.txt
 echo === T12 SIGN %DATE% %TIME% === > "%LOG%"
 

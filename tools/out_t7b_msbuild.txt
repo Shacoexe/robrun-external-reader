@@ -1,0 +1,8 @@
+MSBuild version 18.10.1-1.26427.6+3cd27c13e for .NET Framework
+
+  main.cpp
+  Generating code
+  Previous IPDB not found, fall back to full compilation.
+  All 164 functions were compiled because no usable IPDB/IOBJ from previous compilation was found.
+  Finished generating code
+  external_reader.vcxproj -> C:\Users\norum\robrun\external_reader\x64\Release\external_reader.exe

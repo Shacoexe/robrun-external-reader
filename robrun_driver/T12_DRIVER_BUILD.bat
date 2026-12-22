@@ -2,7 +2,7 @@
 setlocal
 title ROB RUN - T12 DRIVER BUILD
 set REPO=C:\Users\norum\robrun
-set SRC=%REPO%\driver
+set SRC=%REPO%\robrun_driver
 set OUT=%SRC%\x64\Release
 if not exist "%OUT%" mkdir "%OUT%"
 set LOG=%REPO%\tools\out_t12_driver_build.txt

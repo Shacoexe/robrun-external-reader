@@ -1,0 +1,30 @@
+MSBuild version 18.10.1-1.26427.6+3cd27c13e for .NET Framework
+Build started 12/21/2026 5:18:32 AM.
+
+Project "C:\Users\norum\robrun\external_reader\external_reader.vcxproj" on node 1 (default targets).
+PrepareForBuild:
+  Structured output is enabled. The formatting of compiler diagnostics will reflect the error hierarchy. See https://aka.ms/cpp/structured-output for more details.
+InitializeBuildStatus:
+  Creating "external_reader\x64\Release\external_reader.tlog\unsuccessfulbuild" because "AlwaysCreate" was specified.
+  Touching "external_reader\x64\Release\external_reader.tlog\unsuccessfulbuild".
+ClCompile:
+  C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.51.36231\bin\HostX86\x64\CL.exe /c /IC:\Users\norum\robrun\external_reader\..\dump /Zi /nologo /W4 /WX- /diagnostics:column /sdl /O2 /Oi /GL /D NDEBUG /D _CONSOLE /D _UNICODE /D UNICODE /Gm- /EHsc /MD /GS /Gy /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /std:c++17 /Fo"external_reader\x64\Release\\" /Fd"external_reader\x64\Release\vc145.pdb" /external:W4 /Gd /TP /FC /errorReport:queue main.cpp
+  main.cpp
+Link:
+  C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.51.36231\bin\HostX86\x64\link.exe /ERRORREPORT:QUEUE /OUT:"C:\Users\norum\robrun\external_reader\x64\Release\external_reader.exe" /NOLOGO kernel32.lib user32.lib gdi32.lib winspool.lib comdlg32.lib advapi32.lib shell32.lib ole32.lib oleaut32.lib uuid.lib odbc32.lib odbccp32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"C:\Users\norum\robrun\external_reader\x64\Release\external_reader.pdb" /SUBSYSTEM:CONSOLE /OPT:REF /OPT:ICF /LTCG:incremental /LTCGOUT:"external_reader\x64\Release\external_reader.iobj" /TLBID:1 /DYNAMICBASE /NXCOMPAT /IMPLIB:"C:\Users\norum\robrun\external_reader\x64\Release\external_reader.lib" /MACHINE:X64 external_reader\x64\Release\main.obj
+  Generating code
+  0 of 163 functions ( 0.0%) were compiled, the rest were copied from previous compilation.
+    0 functions were new in current compilation
+    0 functions had inline decision re-evaluated but remain unchanged
+  Finished generating code
+  external_reader.vcxproj -> C:\Users\norum\robrun\external_reader\x64\Release\external_reader.exe
+FinalizeBuildStatus:
+  Deleting file "external_reader\x64\Release\external_reader.tlog\unsuccessfulbuild".
+  Touching "external_reader\x64\Release\external_reader.tlog\external_reader.lastbuildstate".
+Done Building Project "C:\Users\norum\robrun\external_reader\external_reader.vcxproj" (default targets).
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:01.46

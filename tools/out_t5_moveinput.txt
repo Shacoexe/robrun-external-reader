@@ -1,0 +1,61 @@
+9468: 	public static CarMoveInputDescription ConvertDriverInputToCarMoveInput(float zDriverInput, bool burnoutDriverInput, bool isEngineSpeedEnoughForHandling) { }
+9474: 	public static CarMoveInputDescription ConvertParkingInputToCarMoveInput(bool isBrakeForward, bool isBrakeBackward) { }
+9477: 	public static void SetCarInputByDriverInputFromData(CarMoveInputDescription carMoveInputValue, bool handBrakeDriverInput, CarDescription carDescription, float 
+9480: 	public static void ClearCarMoveInput(CarDriveInputModel driveInput, CarHandBrakeInputModel handBrakeInput, CarBurnoutInputModel burnoutInput) { }
+13337: public class AdaptMoveInputToSprintSystem : System<ValueTuple<CharacterControllerModel, SprintModel, ITransformModel, LookDirectionModel>> // TypeDefIndex: 329
+13345: 	private static Vector2 RotateYawVectorTowardsMoveInput(Vector2 current, Vector2 target, PhysicsCharacterConfig config) { }
+13508: [TupleElementNames(new[] { "bodyId", "driveInput", "steeringInput", "handBrakeInput", "carMoveInput", "controlOwner", "handBrake", "carDescription", "linearVelo
+13509: public abstract class CarControllerApplyCarInputByDriverSystem : System<ValueTuple<PhysicsBodyId, CarDriveInputModel, CarSteeringInputModel, CarHandBrakeInputMo
+13527: 	private static void ResolveDriverAtLookRearviewMirror(VelocityModel linearVelocity, VehicleTransformModel transform, CarMoveInputDescription moveInput, CarDriv
+13531: [TupleElementNames(new[] { "controlOwner", "handBrake", "carMoveInput", "driveInput", "steering", "horn" })]
+13532: public class CarControllerApplyCarInputByEmptySystem : System<ValueTuple<CarControlOwnerModel, IPrimitiveModel<bool>, IPrimitiveModel<CarMoveInputDescription>, 
+13544: [TupleElementNames(new[] { "bodyId", "driveInput", "carMoveInput", "controlOwner", "handBrake", "steering", "horn", "transformTickData", null })]
+13545: public class CarControllerApplyCarInputByParkingSystem : System<ValueTuple<PhysicsBodyId, CarDriveInputModel, IPrimitiveModel<CarMoveInputDescription>, CarContr
+13560: [TupleElementNames(new[] { "bodyId", "driveInput", "carMoveInput", "carDescription", "transformTickData", "handBrake", "handBrakeInput", "stateTickData", "burno
+13561: public class CarControllerApplyCarInputByPartialPredictionSystem : System<ValueTuple<PhysicsBodyId, CarDriveInputModel, IPrimitiveModel<CarMoveInputDescription>
+13578: 	private void ApplyDriverLastInput(CarDescription carDescription, CarDriveInputModel driveInput, IPrimitiveModel<CarMoveInputDescription> carMoveInput, CarHandB
+14990: public class ClearMoveInputSystem : System<VectorInputModel> // TypeDefIndex: 406
+16401: 	private float GetDesiredYaw(BattleStanceModel battleStance, CharacterControllerStateDescription characterState, Vector2 characterMoveInput, LookDirectionModel 
+16404: 	private bool IsMoveInputBlocked(KnockoutModel knockout, CharacterValidationModel characterValidation, IBattleCharacterStateModel state, KnockdownModel knockdow
+48429: 	private static readonly CharacterInterruptionDependencyDescription <MoveInput>k__BackingField; // 0xA8
+48527: 	public static CharacterInterruptionDependencyDescription MoveInput { get; }
+48654: 	public static CharacterInterruptionDependencyDescription get_MoveInput() { }
+112634: 	private readonly CharacterInterruptionDependencyDescription <MoveInput>k__BackingField; // 0x190
+112705: 	public CharacterInterruptionDependencyDescription MoveInput { get; }
+112913: 	public CharacterInterruptionDependencyDescription get_MoveInput() { }
+120832: public class CarMoveInputDescription : EnumItem // TypeDefIndex: 2669
+120836: 	private static readonly Enum<CarMoveInputDescription> _enum; // 0x0
+120838: 	private static readonly CarMoveInputDescription <Forward>k__BackingField; // 0x8
+120840: 	private static readonly CarMoveInputDescription <Backward>k__BackingField; // 0x10
+120842: 	private static readonly CarMoveInputDescription <Neutral>k__BackingField; // 0x18
+120844: 	private static readonly CarMoveInputDescription <Burnout>k__BackingField; // 0x20
+120847: 	public static ReadOnlyEnum<CarMoveInputDescription> Enum { get; }
+120848: 	public static CarMoveInputDescription Forward { get; }
+120849: 	public static CarMoveInputDescription Backward { get; }
+120850: 	public static CarMoveInputDescription Neutral { get; }
+120851: 	public static CarMoveInputDescription Burnout { get; }
+120856: 	public static ReadOnlyEnum<CarMoveInputDescription> get_Enum() { }
+120863: 	public static CarMoveInputDescription get_Forward() { }
+120867: 	public static CarMoveInputDescription get_Backward() { }
+120871: 	public static CarMoveInputDescription get_Neutral() { }
+120875: 	public static CarMoveInputDescription get_Burnout() { }
+134050: 	private readonly bool <IsMoveInput>k__BackingField; // 0x8
+134142: 	public bool IsMoveInput { get; }
+134196: 	public bool get_IsMoveInput() { }
+134375: 	public void .ctor(long ts, bool isMoveInput, float x, float y, bool isLookDirectionInput, float lx, float ly, bool isTiltInput, float tiltX, float tiltY, bool 
+170076: 	public Vector2 MoveInput; // 0x1C
+185835: 	private Vector2 <MoveInput>k__BackingField; // 0x68
+185880: 	public Vector2 MoveInput { get; set; }
+186050: 	public Vector2 get_MoveInput() { }
+186054: 	private void set_MoveInput(Vector2 value) { }
+189236: 	private readonly IPrimitiveModel<CarMoveInputDescription> <MoveInput>k__BackingField; // 0x190
+189332: 	public IPrimitiveModel<CarMoveInputDescription> MoveInput { get; }
+189560: 	public IPrimitiveModel<CarMoveInputDescription> get_MoveInput() { }
+197518: 	private readonly VectorInputModel <MoveInput>k__BackingField; // 0xA8
+197711: 	public VectorInputModel MoveInput { get; }
+197884: 	public VectorInputModel get_MoveInput() { }
+214697: 	private readonly IPrimitiveData<bool> _isMoveInput; // 0x28
+230003: 	private readonly IPrimitiveData<CarMoveInputDescription> <MoveInput>k__BackingField; // 0x90
+230068: 	public IPrimitiveData<CarMoveInputDescription> MoveInput { get; }
+230157: 	public IPrimitiveData<CarMoveInputDescription> get_MoveInput() { }
+-- total hits: 71

@@ -1,0 +1,32 @@
+155703: public class VectorInputModel // TypeDefIndex: 3422
+155704: {
+155705: 	// Fields
+155706: 	private float _x; // 0x10
+155707: 	private float _y; // 0x14
+155708: 	private bool _contains; // 0x18
+155709: 
+155710: 	// Properties
+155711: 	public float X { get; }
+155712: 	public float Y { get; }
+155713: 	public bool Contains { get; }
+155714: 
+155715: 	// Methods
+155716: 
+155717: 	// RVA: 0x793110 Offset: 0x792310 VA: 0x180793110
+155718: 	public float get_X() { }
+155719: 
+155720: 	// RVA: 0x793120 Offset: 0x792320 VA: 0x180793120
+155721: 	public float get_Y() { }
+155722: 
+155723: 	// RVA: 0x8D1410 Offset: 0x8D0610 VA: 0x1808D1410
+155724: 	public bool get_Contains() { }
+155725: 
+155726: 	// RVA: 0x4149F50 Offset: 0x4149150 VA: 0x184149F50
+155727: 	public void Set(float x, float y) { }
+155728: 
+155729: 	// RVA: 0x4149F40 Offset: 0x4149140 VA: 0x184149F40
+155730: 	public void Clear() { }
+155731: 
+155732: 	// RVA: 0x708710 Offset: 0x707910 VA: 0x180708710
+155733: 	public void .ctor() { }
+155734: }

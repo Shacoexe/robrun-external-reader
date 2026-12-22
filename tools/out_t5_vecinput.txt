@@ -1,0 +1,12 @@
+13391: public class ApplyInputSystem : System<ValueTuple<int, InputModel, HealthModel, VectorInputModel, LookDirectionInputModel, IEventModel, FireModel, ValueTuple<IP
+13419: 	private bool CheckUseItemOnMove(UsableItemDescription usableItem, VectorInputModel inputModel, CharacterControllerModel characterController) { }
+14487: public class CharacterControllerInputSystem : System<ValueTuple<int, CharacterControllerModel, VectorInputModel, LookDirectionModel, IPrimitiveModel<bool>>> // 
+14990: public class ClearMoveInputSystem : System<VectorInputModel> // TypeDefIndex: 406
+15845: public class MoveDirectionSystem : System<ValueTuple<BattleCharacterConfig, VectorInputModel, IMoveDirectionModel, ITransformModel>> // TypeDefIndex: 453
+16385: public class RotationYawSystem : System<ValueTuple<CharacterControllerModel, CharacterVelocityModel, IPrimitiveModel<bool>, ITransformModel, CharacterReplicated
+16401: 	private float GetDesiredYaw(BattleStanceModel battleStance, CharacterControllerStateDescription characterState, Vector2 characterMoveInput, LookDirectionModel 
+155703: public class VectorInputModel // TypeDefIndex: 3422
+197518: 	private readonly VectorInputModel <MoveInput>k__BackingField; // 0xA8
+197711: 	public VectorInputModel MoveInput { get; }
+197884: 	public VectorInputModel get_MoveInput() { }
+-- total hits: 11

@@ -1,0 +1,5 @@
+il2cpp: rip-rel @ file RVA 0x412a32c disp=0x37b6079 -> target RVA 0x78e03a9
+il2cpp: rip-rel @ file RVA 0x412a34d disp=0x37b6058 -> target RVA 0x78e03a9
+il2cpp: rip-rel @ file RVA 0x41302c0 disp=0x37b00e5 -> target RVA 0x78e03a9
+il2cpp: rip-rel @ file RVA 0x41302d8 disp=0x37b00cd -> target RVA 0x78e03a9
+total hits: 4

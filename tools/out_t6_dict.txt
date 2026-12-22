@@ -1,0 +1,14 @@
+722621: public sealed class Dictionary.KeyCollection<TKey, TValue> : ICollection<TKey>, IEnumerable<TKey>, IEnumerable, ICollection, IReadOnlyCollection<TKey> // TypeDe
+728364: public sealed class Dictionary.ValueCollection<TKey, TValue> : ICollection<TValue>, IEnumerable<TValue>, IEnumerable, ICollection, IReadOnlyCollection<TValue> /
+732679: public class Dictionary<TKey, TValue> : IDictionary<TKey, TValue>, ICollection<KeyValuePair<TKey, TValue>>, IEnumerable<KeyValuePair<TKey, TValue>>, IEnumerable
+1016151: public static class DictionaryPool<TKey, TValue> // TypeDefIndex: 16807
+1600944: public class DictionarySource : ISource // TypeDefIndex: 28228
+1763487: public class DictionaryPropertyBag<TKey, TValue> : KeyValueCollectionPropertyBag<Dictionary<TKey, TValue>, TKey, TValue> // TypeDefIndex: 31350
+1795580: public sealed class DictionaryDataProviderAddedHandler<TKey, TValue> : MulticastDelegate // TypeDefIndex: 32076
+1795643: public sealed class DictionaryDataProviderRemovedHandler<TKey> : MulticastDelegate // TypeDefIndex: 32077
+1795706: public sealed class DictionaryDataProviderClearedHandler : MulticastDelegate // TypeDefIndex: 32078
+1797427: public class DictionaryDataObserver<TKey, TValue> : DataObserver, IDictionaryDataObserverProvider<TKey>, IObservedNodeListener<TKey> // TypeDefIndex: 32117
+1800209: public class DictionaryData<TKey, TValue> : IDictionaryData<TKey, TValue>, IData, IReadOnlyDictionary<TKey, TValue>, IEnumerable<KeyValuePair<TKey, TValue>>, IE
+1852944: public class DictionaryValue : KeyValueCollectionValue<string> // TypeDefIndex: 33634
+-- total hits: 12
+-- total hits: 0

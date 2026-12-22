@@ -1,0 +1,611 @@
+ImageBase: 0x180000000  Sections:
+  .text    vaddr=0x00001000 span=0x0706e00 raw=0x0000400 rawsize=0x0706e00
+  il2cpp   vaddr=0x00708000 span=0x563ce00 raw=0x0707200 rawsize=0x563ce00
+  .rdata   vaddr=0x05d45000 span=0x152d800 raw=0x5d44000 rawsize=0x152d800
+  .data    vaddr=0x07273000 span=0x092a160 raw=0x7271800 rawsize=0x0657a00
+  .pdata   vaddr=0x07b9e000 span=0x041ae00 raw=0x78c9200 rawsize=0x041ae00
+  .tls     vaddr=0x07fb9000 span=0x0000200 raw=0x7ce4000 rawsize=0x0000200
+  .fptable vaddr=0x07fba000 span=0x0000200 raw=0x7ce4200 rawsize=0x0000200
+  .reloc   vaddr=0x07fbb000 span=0x0235600 raw=0x7ce4400 rawsize=0x0235600
+
+=== RVA 0x412fd80 (VA 0x18412fd80) -> file off 0x412ef80 ===
+  0x18412fd80: push     rbx
+  0x18412fd82: push     rdi
+  0x18412fd83: push     r13
+  0x18412fd85: push     r15
+  0x18412fd87: sub      rsp, 0x58
+  0x18412fd8b: cmp      byte ptr [rip + 0x37b0617], 0    ; rip-rel -> VA 0x1878e03a9 (RVA 0x78e03a9)
+  0x18412fd92: mov      rbx, r9
+  0x18412fd95: mov      rdi, r8
+  0x18412fd98: mov      r13, rdx
+  0x18412fd9b: mov      r15, rcx
+  0x18412fd9e: jne      0x18412fe5f
+  0x18412fda4: lea      rcx, [rip + 0x3329ef5]    ; rip-rel -> VA 0x187459ca0 (RVA 0x7459ca0)
+  0x18412fdab: call     0x18063cc30
+  0x18412fdb0: lea      rcx, [rip + 0x33959d1]    ; rip-rel -> VA 0x1874c5788 (RVA 0x74c5788)
+  0x18412fdb7: call     0x18063cc30
+  0x18412fdbc: lea      rcx, [rip + 0x335f98d]    ; rip-rel -> VA 0x18748f750 (RVA 0x748f750)
+  0x18412fdc3: call     0x18063cc30
+  0x18412fdc8: lea      rcx, [rip + 0x33df629]    ; rip-rel -> VA 0x18750f3f8 (RVA 0x750f3f8)
+  0x18412fdcf: call     0x18063cc30
+  0x18412fdd4: lea      rcx, [rip + 0x331600d]    ; rip-rel -> VA 0x187445de8 (RVA 0x7445de8)
+  0x18412fddb: call     0x18063cc30
+  0x18412fde0: lea      rcx, [rip + 0x3306e39]    ; rip-rel -> VA 0x187436c20 (RVA 0x7436c20)
+  0x18412fde7: call     0x18063cc30
+  0x18412fdec: lea      rcx, [rip + 0x335e895]    ; rip-rel -> VA 0x18748e688 (RVA 0x748e688)
+  0x18412fdf3: call     0x18063cc30
+  0x18412fdf8: lea      rcx, [rip + 0x33a6f01]    ; rip-rel -> VA 0x1874d6d00 (RVA 0x74d6d00)
+  0x18412fdff: call     0x18063cc30
+  0x18412fe04: lea      rcx, [rip + 0x32f0135]    ; rip-rel -> VA 0x18741ff40 (RVA 0x741ff40)
+  0x18412fe0b: call     0x18063cc30
+  0x18412fe10: lea      rcx, [rip + 0x3328d79]    ; rip-rel -> VA 0x187458b90 (RVA 0x7458b90)
+  0x18412fe17: call     0x18063cc30
+  0x18412fe1c: lea      rcx, [rip + 0x337f1c5]    ; rip-rel -> VA 0x1874aefe8 (RVA 0x74aefe8)
+  0x18412fe23: call     0x18063cc30
+  0x18412fe28: lea      rcx, [rip + 0x3386289]    ; rip-rel -> VA 0x1874b60b8 (RVA 0x74b60b8)
+  0x18412fe2f: call     0x18063cc30
+  0x18412fe34: lea      rcx, [rip + 0x33a484d]    ; rip-rel -> VA 0x1874d4688 (RVA 0x74d4688)
+  0x18412fe3b: call     0x18063cc30
+  0x18412fe40: lea      rcx, [rip + 0x33a4b41]    ; rip-rel -> VA 0x1874d4988 (RVA 0x74d4988)
+  0x18412fe47: call     0x18063cc30
+  0x18412fe4c: lea      rcx, [rip + 0x33a55ad]    ; rip-rel -> VA 0x1874d5400 (RVA 0x74d5400)
+  0x18412fe53: call     0x18063cc30
+  0x18412fe58: mov      byte ptr [rip + 0x37b054a], 1    ; rip-rel -> VA 0x1878e03a9 (RVA 0x78e03a9)
+  0x18412fe5f: mov      qword ptr [rsp + 0x88], rbp
+  0x18412fe67: xor      edx, edx
+  0x18412fe69: mov      qword ptr [rsp + 0x90], rsi
+  0x18412fe71: mov      rcx, r15
+  0x18412fe74: mov      qword ptr [rsp + 0x98], r12
+  0x18412fe7c: mov      qword ptr [rsp + 0x50], r14
+  0x18412fe81: call     0x180711280
+  0x18412fe86: lea      rcx, [r15 + 0x10]
+  0x18412fe8a: mov      qword ptr [r15 + 0x10], rdi
+  0x18412fe8e: mov      rdx, rdi
+  0x18412fe91: call     0x18063bf60
+  0x18412fe96: lea      rcx, [r15 + 0x18]
+  0x18412fe9a: mov      qword ptr [r15 + 0x18], rbx
+  0x18412fe9e: mov      rdx, rbx
+  0x18412fea1: call     0x18063bf60
+  0x18412fea6: mov      rdx, qword ptr [rsp + 0xe0]
+  0x18412feae: lea      rcx, [r15 + 0x20]
+  0x18412feb2: mov      qword ptr [r15 + 0x20], rdx
+  0x18412feb6: call     0x18063bf60
+  0x18412febb: lea      rcx, [r15 + 0x28]
+  0x18412febf: mov      qword ptr [r15 + 0x28], r13
+  0x18412fec3: mov      rdx, r13
+  0x18412fec6: call     0x18063bf60
+  0x18412fecb: mov      rcx, qword ptr [rip + 0x3329dce]    ; rip-rel -> VA 0x187459ca0 (RVA 0x7459ca0)
+  0x18412fed2: call     0x18063ce90
+  0x18412fed7: xor      edx, edx
+  0x18412fed9: mov      rcx, rax
+  0x18412fedc: mov      rbx, rax
+  0x18412fedf: call     0x18425d230
+  0x18412fee4: lea      rcx, [r15 + 0x30]
+  0x18412fee8: mov      qword ptr [r15 + 0x30], rbx
+  0x18412feec: mov      rdx, rbx
+  0x18412feef: call     0x18063bf60
+  0x18412fef4: mov      rcx, qword ptr [rip + 0x33a478d]    ; rip-rel -> VA 0x1874d4688 (RVA 0x74d4688)
+  0x18412fefb: call     0x18063ce90
+  0x18412ff00: xor      edx, edx
+  0x18412ff02: mov      rcx, rax
+  0x18412ff05: mov      rbx, rax
+  0x18412ff08: call     0x1841132b0
+  0x18412ff0d: lea      rcx, [r15 + 0x38]
+  0x18412ff11: mov      qword ptr [r15 + 0x38], rbx
+  0x18412ff15: mov      rdx, rbx
+  0x18412ff18: call     0x18063bf60
+  0x18412ff1d: mov      rcx, qword ptr [rip + 0x3306cfc]    ; rip-rel -> VA 0x187436c20 (RVA 0x7436c20)
+  0x18412ff24: call     0x18063ce90
+  0x18412ff29: xor      edx, edx
+  0x18412ff2b: mov      rcx, rax
+  0x18412ff2e: mov      rbx, rax
+  0x18412ff31: call     0x184199f00
+  0x18412ff36: lea      rcx, [r15 + 0x40]
+  0x18412ff3a: mov      qword ptr [r15 + 0x40], rbx
+  0x18412ff3e: mov      rdx, rbx
+  0x18412ff41: call     0x18063bf60
+  0x18412ff46: test     r13, r13
+  0x18412ff49: je       0x1841305b2
+  0x18412ff4f: mov      rax, qword ptr [r13 + 0x18]
+  0x18412ff53: test     rax, rax
+  0x18412ff56: je       0x1841305b2
+  0x18412ff5c: mov      r8, qword ptr [rax + 0xf8]
+  0x18412ff63: test     r8, r8
+  0x18412ff66: je       0x1841305b2
+  0x18412ff6c: mov      r9, qword ptr [r15 + 0x40]
+  0x18412ff70: xor      ecx, ecx
+  0x18412ff72: mov      rdx, qword ptr [rip + 0x33df47f]    ; rip-rel -> VA 0x18750f3f8 (RVA 0x750f3f8)
+  0x18412ff79: call     0x180003110
+  0x18412ff7e: lea      rcx, [r15 + 0x98]
+  0x18412ff85: mov      qword ptr [r15 + 0x98], rax
+  0x18412ff8c: mov      rdx, rax
+  0x18412ff8f: call     0x18063bf60
+  0x18412ff94: mov      r8, qword ptr [r13 + 0x18]
+  0x18412ff98: test     r8, r8
+  0x18412ff9b: je       0x1841305b2
+  0x18412ffa1: mov      r8, qword ptr [r8 + 0xf8]
+  0x18412ffa8: test     r8, r8
+  0x18412ffab: je       0x1841305b2
+  0x18412ffb1: mov      r9, qword ptr [r15 + 0x40]
+  0x18412ffb5: mov      ecx, 1
+  0x18412ffba: mov      rdx, qword ptr [rip + 0x33df437]    ; rip-rel -> VA 0x18750f3f8 (RVA 0x750f3f8)
+  0x18412ffc1: call     0x180003110
+  0x18412ffc6: lea      rcx, [r15 + 0xa0]
+  0x18412ffcd: mov      qword ptr [r15 + 0xa0], rax
+  0x18412ffd4: mov      rdx, rax
+  0x18412ffd7: call     0x18063bf60
+  0x18412ffdc: mov      r12, qword ptr [rsp + 0xb0]
+  0x18412ffe4: mov      rsi, qword ptr [r15 + 0x28]
+  0x18412ffe8: mov      rbp, qword ptr [r15 + 0x40]
+  0x18412ffec: test     r12, r12
+  0x18412ffef: je       0x1841305b2
+  0x18412fff5: xor      edx, edx
+  0x18412fff7: mov      rcx, r12
+  0x18412fffa: call     0x1837c1970
+  0x18412ffff: mov      rcx, qword ptr [rip + 0x335e682]    ; rip-rel -> VA 0x18748e688 (RVA 0x748e688)
+  0x184130006: movzx    ebx, al
+  0x184130009: call     0x18063ce90
+  0x18413000e: xor      r14d, r14d
+  0x184130011: movzx    r9d, bl
+  0x184130015: mov      r8, rbp
+  0x184130018: mov      qword ptr [rsp + 0x20], r14
+  0x18413001d: mov      rdx, rsi
+  0x184130020: mov      rcx, rax
+  0x184130023: mov      rdi, rax
+  0x184130026: call     0x184158b20
+  0x18413002b: lea      rcx, [r15 + 0x78]
+  0x18413002f: mov      qword ptr [r15 + 0x78], rdi
+  0x184130033: mov      rdx, rdi
+  0x184130036: call     0x18063bf60
+  0x18413003b: mov      rcx, qword ptr [rip + 0x32efefe]    ; rip-rel -> VA 0x18741ff40 (RVA 0x741ff40)
+  0x184130042: mov      rdi, qword ptr [r15 + 0x40]
+  0x184130046: mov      rbx, qword ptr [r15 + 0x98]
+  0x18413004d: call     0x18063ce90
+  0x184130052: xor      r9d, r9d
+  0x184130055: mov      r8, rbx
+  0x184130058: mov      rdx, rdi
+  0x18413005b: mov      rcx, rax
+  0x18413005e: mov      rsi, rax
+  0x184130061: call     0x184141f30
+  0x184130066: lea      rcx, [r15 + 0x80]
+  0x18413006d: mov      qword ptr [r15 + 0x80], rsi
+  0x184130074: mov      rdx, rsi
+  0x184130077: call     0x18063bf60
+  0x18413007c: mov      rcx, qword ptr [rip + 0x3315d65]    ; rip-rel -> VA 0x187445de8 (RVA 0x7445de8)
+  0x184130083: mov      rdi, qword ptr [r15 + 0x78]
+  0x184130087: mov      rbx, qword ptr [r15 + 0x80]
+  0x18413008e: call     0x18063ce90
+  0x184130093: mov      r9, rbx
+  0x184130096: mov      qword ptr [rsp + 0x20], r14
+  0x18413009b: mov      r8, rdi
+  0x18413009e: mov      rdx, r13
+  0x1841300a1: mov      rcx, rax
+  0x1841300a4: mov      rsi, rax
+  0x1841300a7: call     0x180856390
+  0x1841300ac: lea      rcx, [r15 + 0x90]
+  0x1841300b3: mov      qword ptr [r15 + 0x90], rsi
+  0x1841300ba: mov      rdx, rsi
+  0x1841300bd: call     0x18063bf60
+  0x1841300c2: mov      rcx, qword ptr [rip + 0x33956bf]    ; rip-rel -> VA 0x1874c5788 (RVA 0x74c5788)
+  0x1841300c9: mov      rdi, qword ptr [r15 + 0x38]
+  0x1841300cd: mov      rbx, qword ptr [r15 + 0x90]
+  0x1841300d4: call     0x18063ce90
+  0x1841300d9: xor      r9d, r9d
+  0x1841300dc: mov      r8, rbx
+  0x1841300df: mov      rdx, rdi
+  0x1841300e2: mov      rcx, rax
+  0x1841300e5: mov      rsi, rax
+  0x1841300e8: call     0x184227910
+  0x1841300ed: lea      rcx, [r15 + 0x88]
+  0x1841300f4: mov      qword ptr [r15 + 0x88], rsi
+  0x1841300fb: mov      rdx, rsi
+  0x1841300fe: call     0x18063bf60
+  0x184130103: mov      rcx, qword ptr [rip + 0x3328a86]    ; rip-rel -> VA 0x187458b90 (RVA 0x7458b90)
+  0x18413010a: call     0x18063ce90
+  0x18413010f: xor      edx, edx
+  0x184130111: mov      rcx, rax
+  0x184130114: mov      rbx, rax
+  0x184130117: call     0x180711280
+  0x18413011c: lea      rcx, [rbx + 0x10]
+  0x184130120: mov      qword ptr [rbx + 0x10], r13
+  0x184130124: mov      rdx, r13
+  0x184130127: call     0x18063bf60
+  0x18413012c: mov      rdx, qword ptr [rsp + 0xa0]
+  0x184130134: lea      rcx, [rbx + 0x18]
+  0x184130138: mov      qword ptr [rbx + 0x18], rdx
+  0x18413013c: call     0x18063bf60
+  0x184130141: lea      rcx, [r15 + 0x48]
+  0x184130145: mov      qword ptr [r15 + 0x48], rbx
+  0x184130149: mov      rdx, rbx
+  0x18413014c: call     0x18063bf60
+  0x184130151: mov      rbx, qword ptr [r15 + 0x38]
+  0x184130155: test     rbx, rbx
+  0x184130158: je       0x1841305b2
+  0x18413015e: mov      rax, qword ptr [r15 + 0x38]
+  0x184130162: mov      rcx, qword ptr [rip + 0x335f5e7]    ; rip-rel -> VA 0x18748f750 (RVA 0x748f750)
+  0x184130169: mov      rbx, qword ptr [rbx + 0x498]
+  0x184130170: mov      rdi, qword ptr [rax + 0x4d0]
+  0x184130177: call     0x18063ce90
+  0x18413017c: xor      edx, edx
+  0x18413017e: mov      rcx, rax
+  0x184130181: mov      rsi, rax
+  0x184130184: call     0x180711280
+  0x184130189: lea      rcx, [rsi + 0x10]
+  0x18413018d: mov      qword ptr [rsi + 0x10], rbx
+  0x184130191: mov      rdx, rbx
+  0x184130194: call     0x18063bf60
+  0x184130199: lea      rcx, [rsi + 0x18]
+  0x18413019d: mov      qword ptr [rsi + 0x18], rdi
+  0x1841301a1: mov      rdx, rdi
+  0x1841301a4: call     0x18063bf60
+  0x1841301a9: mov      rdx, qword ptr [rsp + 0xc0]
+  0x1841301b1: lea      rcx, [rsi + 0x20]
+  0x1841301b5: mov      qword ptr [rsi + 0x20], rdx
+  0x1841301b9: call     0x18063bf60
+  0x1841301be: lea      rcx, [r15 + 0x50]
+  0x1841301c2: mov      qword ptr [r15 + 0x50], rsi
+  0x1841301c6: mov      rdx, rsi
+  0x1841301c9: call     0x18063bf60
+  0x1841301ce: mov      rcx, qword ptr [rip + 0x33a47b3]    ; rip-rel -> VA 0x1874d4988 (RVA 0x74d4988)
+  0x1841301d5: mov      rbx, qword ptr [r15 + 0x38]
+  0x1841301d9: call     0x18063ce90
+  0x1841301de: xor      edx, edx
+  0x1841301e0: mov      rcx, rax
+  0x1841301e3: mov      rdi, rax
+  0x1841301e6: call     0x180711280
+  0x1841301eb: lea      rcx, [rdi + 0x10]
+  0x1841301ef: mov      qword ptr [rdi + 0x10], rbx
+  0x1841301f3: mov      rdx, rbx
+  0x1841301f6: call     0x18063bf60
+  0x1841301fb: lea      rcx, [r15 + 0x70]
+  0x1841301ff: mov      qword ptr [r15 + 0x70], rdi
+  0x184130203: mov      rdx, rdi
+  0x184130206: call     0x18063bf60
+  0x18413020b: mov      rcx, qword ptr [rip + 0x33a6aee]    ; rip-rel -> VA 0x1874d6d00 (RVA 0x74d6d00)
+  0x184130212: mov      rbp, qword ptr [r15 + 0x38]
+  0x184130216: mov      rsi, qword ptr [r15 + 0x40]
+  0x18413021a: mov      rdi, qword ptr [r15 + 0x80]
+  0x184130221: mov      rbx, qword ptr [r15 + 0x78]
+  0x184130225: call     0x18063ce90
+  0x18413022a: mov      qword ptr [rsp + 0x30], 0
+  0x184130233: mov      r9, rsi
+  0x184130236: mov      qword ptr [rsp + 0x28], rbx
+  0x18413023b: mov      r8, rbp
+  0x18413023e: mov      rdx, r13
+  0x184130241: mov      qword ptr [rsp + 0x20], rdi
+  0x184130246: mov      rcx, rax
+  0x184130249: mov      r14, rax
+  0x18413024c: call     0x18411df50
+  0x184130251: lea      rcx, [r15 + 0x58]
+  0x184130255: mov      qword ptr [r15 + 0x58], r14
+  0x184130259: mov      rdx, r14
+  0x18413025c: call     0x18063bf60
+  0x184130261: mov      rcx, qword ptr [rip + 0x337ed80]    ; rip-rel -> VA 0x1874aefe8 (RVA 0x74aefe8)
+  0x184130268: call     0x18063ce90
+  0x18413026d: xor      edx, edx
+  0x18413026f: mov      rcx, rax
+  0x184130272: mov      rsi, rax
+  0x184130275: call     0x180711280
+  0x18413027a: mov      rdx, qword ptr [rsp + 0xd0]
+  0x184130282: lea      rcx, [rsi + 0x10]
+  0x184130286: mov      qword ptr [rsi + 0x10], rdx
+  0x18413028a: call     0x18063bf60
+  0x18413028f: mov      rcx, qword ptr [r15 + 0x70]
+  0x184130293: mov      rax, qword ptr [r15 + 0x88]
+  0x18413029a: mov      rbp, qword ptr [r15 + 0x38]
+  0x18413029e: mov      r14, qword ptr [r15 + 0x58]
+  0x1841302a2: mov      qword ptr [rsp + 0x80], rcx
+  0x1841302aa: mov      rcx, qword ptr [rip + 0x3385e07]    ; rip-rel -> VA 0x1874b60b8 (RVA 0x74b60b8)
+  0x1841302b1: mov      qword ptr [rsp + 0xe0], rax
+  0x1841302b9: call     0x18063ce90
+  0x1841302be: cmp      byte ptr [rip + 0x37b00e5], 0    ; rip-rel -> VA 0x1878e03aa (RVA 0x78e03aa)
+  0x1841302c5: mov      rdi, rax
+  0x1841302c8: jne      0x1841302dd
+  0x1841302ca: lea      rcx, [rip + 0x32f499f]    ; rip-rel -> VA 0x187424c70 (RVA 0x7424c70)
+  0x1841302d1: call     0x18063cc30
+  0x1841302d6: mov      byte ptr [rip + 0x37b00cd], 1    ; rip-rel -> VA 0x1878e03aa (RVA 0x78e03aa)
+  0x1841302dd: mov      rcx, qword ptr [rip + 0x32f498c]    ; rip-rel -> VA 0x187424c70 (RVA 0x7424c70)
+  0x1841302e4: call     0x18063ce90
+  0x1841302e9: xor      edx, edx
+  0x1841302eb: mov      rcx, rax
+  0x1841302ee: mov      rbx, rax
+  0x1841302f1: call     0x1841956e0
+  0x1841302f6: lea      rcx, [rdi + 0x70]
+  0x1841302fa: mov      qword ptr [rdi + 0x70], rbx
+  0x1841302fe: mov      rdx, rbx
+  0x184130301: call     0x18063bf60
+  0x184130306: xor      edx, edx
+  0x184130308: mov      rcx, rdi
+  0x18413030b: call     0x180711280
+  0x184130310: lea      rcx, [rdi + 0x10]
+  0x184130314: mov      qword ptr [rdi + 0x10], rbp
+  0x184130318: mov      rdx, rbp
+  0x18413031b: call     0x18063bf60
+  0x184130320: lea      rcx, [rdi + 0x18]
+  0x184130324: mov      qword ptr [rdi + 0x18], r13
+  0x184130328: mov      rdx, r13
+  0x18413032b: call     0x18063bf60
+  0x184130330: lea      rcx, [rdi + 0x20]
+  0x184130334: mov      qword ptr [rdi + 0x20], r14
+  0x184130338: mov      rdx, r14
+  0x18413033b: call     0x18063bf60
+  0x184130340: mov      rdx, qword ptr [rsp + 0xa8]
+  0x184130348: lea      rcx, [rdi + 0x28]
+  0x18413034c: mov      qword ptr [rdi + 0x28], rdx
+  0x184130350: call     0x18063bf60
+  0x184130355: mov      rax, qword ptr [rsp + 0xe0]
+  0x18413035d: lea      rcx, [rdi + 0x30]
+  0x184130361: mov      rdx, rax
+  0x184130364: mov      qword ptr [rdi + 0x30], rax
+  0x184130368: call     0x18063bf60
+  0x18413036d: lea      rcx, [rdi + 0x38]
+  0x184130371: mov      qword ptr [rdi + 0x38], r12
+  0x184130375: mov      rdx, r12
+  0x184130378: call     0x18063bf60
+  0x18413037d: mov      rdx, qword ptr [rsp + 0xb8]
+  0x184130385: lea      rcx, [rdi + 0x40]
+  0x184130389: mov      qword ptr [rdi + 0x40], rdx
+  0x18413038d: call     0x18063bf60
+  0x184130392: mov      rax, qword ptr [rsp + 0xc0]
+  0x18413039a: lea      rcx, [rdi + 0x48]
+  0x18413039e: mov      rdx, rax
+  0x1841303a1: mov      qword ptr [rdi + 0x48], rax
+  0x1841303a5: call     0x18063bf60
+  0x1841303aa: mov      rdx, qword ptr [rsp + 0xc8]
+  0x1841303b2: lea      rcx, [rdi + 0x50]
+  0x1841303b6: mov      qword ptr [rdi + 0x50], rdx
+  0x1841303ba: call     0x18063bf60
+  0x1841303bf: lea      rcx, [rdi + 0x58]
+  0x1841303c3: mov      qword ptr [rdi + 0x58], rsi
+  0x1841303c7: mov      rdx, rsi
+  0x1841303ca: call     0x18063bf60
+  0x1841303cf: mov      rdx, qword ptr [rsp + 0xd8]
+  0x1841303d7: lea      rcx, [rdi + 0x60]
+  0x1841303db: mov      qword ptr [rdi + 0x60], rdx
+  0x1841303df: call     0x18063bf60
+  0x1841303e4: mov      rax, qword ptr [rsp + 0x80]
+  0x1841303ec: lea      rcx, [rdi + 0x68]
+  0x1841303f0: mov      rdx, rax
+  0x1841303f3: mov      qword ptr [rdi + 0x68], rax
+  0x1841303f7: call     0x18063bf60
+  0x1841303fc: lea      rcx, [r15 + 0x60]
+  0x184130400: mov      qword ptr [r15 + 0x60], rdi
+  0x184130404: mov      rdx, rdi
+  0x184130407: call     0x18063bf60
+  0x18413040c: mov      rcx, qword ptr [rip + 0x33a4fed]    ; rip-rel -> VA 0x1874d5400 (RVA 0x74d5400)
+  0x184130413: call     0x18063ce90
+  0x184130418: cmp      byte ptr [rip + 0x37aff7d], 0    ; rip-rel -> VA 0x1878e039c (RVA 0x78e039c)
+  0x18413041f: mov      rdi, rax
+  0x184130422: jne      0x184130473
+  0x184130424: lea      rcx, [rip + 0x331ac75]    ; rip-rel -> VA 0x18744b0a0 (RVA 0x744b0a0)
+  0x18413042b: call     0x18063cc30
+  0x184130430: lea      rcx, [rip + 0x32f78c1]    ; rip-rel -> VA 0x187427cf8 (RVA 0x7427cf8)
+  0x184130437: call     0x18063cc30
+  0x18413043c: lea      rcx, [rip + 0x3332d95]    ; rip-rel -> VA 0x1874631d8 (RVA 0x74631d8)
+  0x184130443: call     0x18063cc30
+  0x184130448: lea      rcx, [rip + 0x32f0169]    ; rip-rel -> VA 0x1874205b8 (RVA 0x74205b8)
+  0x18413044f: call     0x18063cc30
+  0x184130454: lea      rcx, [rip + 0x33b158d]    ; rip-rel -> VA 0x1874e19e8 (RVA 0x74e19e8)
+  0x18413045b: call     0x18063cc30
+  0x184130460: lea      rcx, [rip + 0x335ec39]    ; rip-rel -> VA 0x18748f0a0 (RVA 0x748f0a0)
+  0x184130467: call     0x18063cc30
+  0x18413046c: mov      byte ptr [rip + 0x37aff29], 1    ; rip-rel -> VA 0x1878e039c (RVA 0x78e039c)
+  0x184130473: mov      rcx, qword ptr [rip + 0x33b156e]    ; rip-rel -> VA 0x1874e19e8 (RVA 0x74e19e8)
+  0x18413047a: call     0x18063ce90
+  0x18413047f: mov      rdx, qword ptr [rip + 0x32f0132]    ; rip-rel -> VA 0x1874205b8 (RVA 0x74205b8)
+  0x184130486: mov      rcx, rax
+  0x184130489: mov      rbx, rax
+  0x18413048c: call     0x181b56a80
+  0x184130491: lea      rcx, [rdi + 0x38]
+  0x184130495: mov      qword ptr [rdi + 0x38], rbx
+  0x184130499: mov      rdx, rbx
+  0x18413049c: call     0x18063bf60
+  0x1841304a1: xor      eax, eax
+  0x1841304a3: mov      qword ptr [rsp + 0x40], 1
+  0x1841304ac: movsd    xmm0, qword ptr [rsp + 0x40]
+  0x1841304b2: xor      edx, edx
+  0x1841304b4: movsd    qword ptr [rdi + 0x40], xmm0
+  0x1841304b9: mov      rcx, rdi
+  0x1841304bc: mov      dword ptr [rdi + 0x48], eax
+  0x1841304bf: call     0x180711280
+  0x1841304c4: lea      rcx, [rdi + 0x10]
+  0x1841304c8: mov      qword ptr [rdi + 0x10], r13
+  0x1841304cc: mov      rdx, r13
+  0x1841304cf: call     0x18063bf60
+  0x1841304d4: mov      rcx, qword ptr [rip + 0x331abc5]    ; rip-rel -> VA 0x18744b0a0 (RVA 0x744b0a0)
+  0x1841304db: call     0x18063ce90
+  0x1841304e0: xor      edx, edx
+  0x1841304e2: mov      rcx, rax
+  0x1841304e5: mov      rbx, rax
+  0x1841304e8: call     0x1840bc560
+  0x1841304ed: lea      rcx, [rdi + 0x18]
+  0x1841304f1: mov      qword ptr [rdi + 0x18], rbx
+  0x1841304f5: mov      rdx, rbx
+  0x1841304f8: call     0x18063bf60
+  0x1841304fd: mov      rcx, qword ptr [rdi + 0x18]
+  0x184130501: test     rcx, rcx
+  0x184130504: je       0x1841305b2
+  0x18413050a: xor      r8d, r8d
+  0x18413050d: mov      edx, 0x3f
+  0x184130512: call     0x1840b9550
+  0x184130517: lea      rcx, [rdi + 0x20]
+  0x18413051b: mov      qword ptr [rdi + 0x20], rax
+  0x18413051f: mov      rdx, rax
+  0x184130522: call     0x18063bf60
+  0x184130527: mov      rdx, qword ptr [rip + 0x335eb72]    ; rip-rel -> VA 0x18748f0a0 (RVA 0x748f0a0)
+  0x18413052e: mov      ecx, 0x20
+  0x184130533: call     0x1813da280
+  0x184130538: lea      rcx, [rdi + 0x28]
+  0x18413053c: mov      qword ptr [rdi + 0x28], rax
+  0x184130540: mov      rdx, rax
+  0x184130543: call     0x18063bf60
+  0x184130548: mov      rcx, qword ptr [rip + 0x3332c89]    ; rip-rel -> VA 0x1874631d8 (RVA 0x74631d8)
+  0x18413054f: call     0x18063ce90
+  0x184130554: mov      r8, qword ptr [rip + 0x32f779d]    ; rip-rel -> VA 0x187427cf8 (RVA 0x7427cf8)
+  0x18413055b: mov      edx, 0x20
+  0x184130560: mov      rcx, rax
+  0x184130563: mov      rbx, rax
+  0x184130566: call     0x182c620e0
+  0x18413056b: lea      rcx, [rdi + 0x30]
+  0x18413056f: mov      qword ptr [rdi + 0x30], rbx
+  0x184130573: mov      rdx, rbx
+  0x184130576: call     0x18063bf60
+  0x18413057b: lea      rcx, [r15 + 0x68]
+  0x18413057f: mov      qword ptr [r15 + 0x68], rdi
+  0x184130583: mov      rdx, rdi
+  0x184130586: mov      r14, qword ptr [rsp + 0x50]
+  0x18413058b: mov      r12, qword ptr [rsp + 0x98]
+  0x184130593: mov      rsi, qword ptr [rsp + 0x90]
+  0x18413059b: mov      rbp, qword ptr [rsp + 0x88]
+  0x1841305a3: add      rsp, 0x58
+  0x1841305a7: pop      r15
+  0x1841305a9: pop      r13
+  0x1841305ab: pop      rdi
+  0x1841305ac: pop      rbx
+  0x1841305ad: jmp      0x18063bf60
+  0x1841305b2: call     0x18063cee0
+  0x1841305b7: int3     
+  0x1841305b8: int3     
+  0x1841305b9: int3     
+  0x1841305ba: int3     
+  0x1841305bb: int3     
+  0x1841305bc: int3     
+  0x1841305bd: int3     
+  0x1841305be: int3     
+  0x1841305bf: int3     
+  0x1841305c0: mov      qword ptr [rsp + 8], rbx
+  0x1841305c5: push     rdi
+  0x1841305c6: sub      rsp, 0x20
+  0x1841305ca: cmp      byte ptr [rip + 0x37afdd6], 0    ; rip-rel -> VA 0x1878e03a7 (RVA 0x78e03a7)
+  0x1841305d1: mov      rdi, rdx
+  0x1841305d4: mov      rbx, rcx
+  0x1841305d7: jne      0x1841305ec
+  0x1841305d9: lea      rcx, [rip + 0x32ead88]    ; rip-rel -> VA 0x18741b368 (RVA 0x741b368)
+  0x1841305e0: call     0x18063cc30
+  0x1841305e5: mov      byte ptr [rip + 0x37afdbb], 1    ; rip-rel -> VA 0x1878e03a7 (RVA 0x78e03a7)
+  0x1841305ec: mov      rcx, qword ptr [rbx + 0x10]
+  0x1841305f0: test     rcx, rcx
+  0x1841305f3: je       0x18413060e
+  0x1841305f5: mov      r8, qword ptr [rip + 0x32ead6c]    ; rip-rel -> VA 0x18741b368 (RVA 0x741b368)
+  0x1841305fc: mov      rdx, rdi
+  0x1841305ff: mov      rbx, qword ptr [rsp + 0x30]
+  0x184130604: add      rsp, 0x20
+  0x184130608: pop      rdi
+  0x184130609: jmp      0x182c04320
+  0x18413060e: call     0x18063cee0
+  0x184130613: int3     
+  0x184130614: int3     
+  0x184130615: int3     
+  0x184130616: int3     
+  0x184130617: int3     
+  0x184130618: int3     
+  0x184130619: int3     
+  0x18413061a: int3     
+  0x18413061b: int3     
+  0x18413061c: int3     
+  0x18413061d: int3     
+  0x18413061e: int3     
+  0x18413061f: int3     
+  0x184130620: mov      qword ptr [rsp + 8], rbx
+  0x184130625: push     rdi
+  0x184130626: sub      rsp, 0x20
+  0x18413062a: cmp      byte ptr [rip + 0x37afd77], 0    ; rip-rel -> VA 0x1878e03a8 (RVA 0x78e03a8)
+  0x184130631: mov      rdi, rdx
+  0x184130634: mov      rbx, rcx
+  0x184130637: jne      0x18413064c
+  0x184130639: lea      rcx, [rip + 0x3317228]    ; rip-rel -> VA 0x187447868 (RVA 0x7447868)
+  0x184130640: call     0x18063cc30
+  0x184130645: mov      byte ptr [rip + 0x37afd5c], 1    ; rip-rel -> VA 0x1878e03a8 (RVA 0x78e03a8)
+  0x18413064c: mov      rcx, qword ptr [rbx + 0x18]
+  0x184130650: test     rcx, rcx
+  0x184130653: je       0x18413066e
+  0x184130655: mov      r8, qword ptr [rip + 0x331720c]    ; rip-rel -> VA 0x187447868 (RVA 0x7447868)
+  0x18413065c: mov      rdx, rdi
+  0x18413065f: mov      rbx, qword ptr [rsp + 0x30]
+  0x184130664: add      rsp, 0x20
+  0x184130668: pop      rdi
+  0x184130669: jmp      0x182c04320
+  0x18413066e: call     0x18063cee0
+  0x184130673: int3     
+  0x184130674: int3     
+  0x184130675: int3     
+  0x184130676: int3     
+  0x184130677: int3     
+  0x184130678: int3     
+  0x184130679: int3     
+  0x18413067a: int3     
+  0x18413067b: int3     
+  0x18413067c: int3     
+  0x18413067d: int3     
+  0x18413067e: int3     
+  0x18413067f: int3     
+  0x184130680: mov      qword ptr [rsp + 0x18], rbx
+  0x184130685: mov      qword ptr [rsp + 0x20], rsi
+  0x18413068a: mov      qword ptr [rsp + 0x10], rdx
+  0x18413068f: mov      qword ptr [rsp + 8], rcx
+  0x184130694: push     rdi
+  0x184130695: push     r14
+  0x184130697: push     r15
+  0x184130699: sub      rsp, 0xd0
+  0x1841306a0: mov      r15, rdx
+  0x1841306a3: mov      r14, rcx
+  0x1841306a6: cmp      byte ptr [rip + 0x37afcf9], 0    ; rip-rel -> VA 0x1878e03a6 (RVA 0x78e03a6)
+  0x1841306ad: jne      0x1841307aa
+  0x1841306b3: lea      rcx, [rip + 0x33727be]    ; rip-rel -> VA 0x1874a2e78 (RVA 0x74a2e78)
+  0x1841306ba: call     0x18063cc30
+  0x1841306bf: lea      rcx, [rip + 0x32eab2a]    ; rip-rel -> VA 0x18741b1f0 (RVA 0x741b1f0)
+  0x1841306c6: call     0x18063cc30
+  0x1841306cb: lea      rcx, [rip + 0x331701e]    ; rip-rel -> VA 0x1874476f0 (RVA 0x74476f0)
+  0x1841306d2: call     0x18063cc30
+  0x1841306d7: lea      rcx, [rip + 0x32ea99a]    ; rip-rel -> VA 0x18741b078 (RVA 0x741b078)
+  0x1841306de: call     0x18063cc30
+  0x1841306e3: lea      rcx, [rip + 0x3316e8e]    ; rip-rel -> VA 0x187447578 (RVA 0x7447578)
+  0x1841306ea: call     0x18063cc30
+  0x1841306ef: lea      rcx, [rip + 0x32ff4fa]    ; rip-rel -> VA 0x18742fbf0 (RVA 0x742fbf0)
+  0x1841306f6: call     0x18063cc30
+  0x1841306fb: lea      rcx, [rip + 0x32f2a7e]    ; rip-rel -> VA 0x187423180 (RVA 0x7423180)
+  0x184130702: call     0x18063cc30
+  0x184130707: lea      rcx, [rip + 0x33a1272]    ; rip-rel -> VA 0x1874d1980 (RVA 0x74d1980)
+  0x18413070e: call     0x18063cc30
+  0x184130713: lea      rcx, [rip + 0x33bba76]    ; rip-rel -> VA 0x1874ec190 (RVA 0x74ec190)
+  0x18413071a: call     0x18063cc30
+  0x18413071f: lea      rcx, [rip + 0x33b5a6a]    ; rip-rel -> VA 0x1874e6190 (RVA 0x74e6190)
+  0x184130726: call     0x18063cc30
+  0x18413072b: lea      rcx, [rip + 0x33b5bde]    ; rip-rel -> VA 0x1874e6310 (RVA 0x74e6310)
+  0x184130732: call     0x18063cc30
+  0x184130737: lea      rcx, [rip + 0x33bbbd2]    ; rip-rel -> VA 0x1874ec310 (RVA 0x74ec310)
+  0x18413073e: call     0x18063cc30
+  0x184130743: lea      rcx, [rip + 0x32ea656]    ; rip-rel -> VA 0x18741ada0 (RVA 0x741ada0)
+  0x18413074a: call     0x18063cc30
+  0x18413074f: lea      rcx, [rip + 0x32edb2a]    ; rip-rel -> VA 0x18741e280 (RVA 0x741e280)
+  0x184130756: call     0x18063cc30
+  0x18413075b: lea      rcx, [rip + 0x32ea7b6]    ; rip-rel -> VA 0x18741af18 (RVA 0x741af18)
+  0x184130762: call     0x18063cc30
+  0x184130767: lea      rcx, [rip + 0x32edc8a]    ; rip-rel -> VA 0x18741e3f8 (RVA 0x741e3f8)
+  0x18413076e: call     0x18063cc30
+  0x184130773: lea      rcx, [rip + 0x32eddf6]    ; rip-rel -> VA 0x18741e570 (RVA 0x741e570)
+  0x18413077a: call     0x18063cc30
+  0x18413077f: lea      rcx, [rip + 0x32ea90a]    ; rip-rel -> VA 0x18741b090 (RVA 0x741b090)
+  0x184130786: call     0x18063cc30
+  0x18413078b: lea      rcx, [rip + 0x32fb87e]    ; rip-rel -> VA 0x18742c010 (RVA 0x742c010)
+  0x184130792: call     0x18063cc30
+  0x184130797: lea      rcx, [rip + 0x32f45f2]    ; rip-rel -> VA 0x187424d90 (RVA 0x7424d90)
+  0x18413079e: call     0x18063cc30
+  0x1841307a3: mov      byte ptr [rip + 0x37afbfc], 1    ; rip-rel -> VA 0x1878e03a6 (RVA 0x78e03a6)
+  0x1841307aa: xorps    xmm0, xmm0
+  0x1841307ad: xor      eax, eax
+  0x1841307af: movups   xmmword ptr [rsp + 0x40], xmm0
+  0x1841307b4: movups   xmmword ptr [rsp + 0x50], xmm0
+  0x1841307b9: mov      qword ptr [rsp + 0x60], rax
+  0x1841307be: xorps    xmm1, xmm1
+  0x1841307c1: movups   xmmword ptr [rsp + 0x68], xmm1
+  0x1841307c6: movups   xmmword ptr [rsp + 0x78], xmm1
+  0x1841307cb: mov      qword ptr [rsp + 0x88], rax
+  0x1841307d3: mov      rcx, qword ptr [rip + 0x32f29a6]    ; rip-rel -> VA 0x187423180 (RVA 0x7423180)
+  0x1841307da: call     0x18063ce90
+  0x1841307df: mov      rbx, rax
+  0x1841307e2: mov      rdx, qword ptr [rip + 0x32ea88f]    ; rip-rel -> VA 0x18741b078 (RVA 0x741b078)
+  0x1841307e9: mov      rcx, rax
+  0x1841307ec: call     0x182ba84e0
+  0x1841307f1: mov      qword ptr [r14 + 0x10], rbx
+  0x1841307f5: lea      rcx, [r14 + 0x10]

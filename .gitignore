@@ -1,28 +1,16 @@
-# ============ Build artifacts ============
-x64/
-.vs/
-[Bb]in/
-[Oo]bj/
-*.vcxproj.user
-*.obj
-*.sys
-*.exe
-*.pdb
-*.ilk
-*.iobj
-*.ipdb
-diag.log
-
-# ============ RE tooling (installables / bulky local artifacts) ============
+# Tool pesanti (installabili, non da tracciare)
 tools/ghidra/
 tools/ghidra_12.2.zip
 tools/ghidra_release.json
-ghidra_proj/
-Il2CppDumper-v39/
 
-# ============ Agent / session noise ============
-.qwen/tmp/
-.ai_toolbox_context.msgpack
-qwen_launch.log
-tools/out_*.txt
+# Progetto Ghidra (binario 133MB + lock/log)
+ghidra_proj/
+
+# Output temporanei tool
 tools/*.output
+qwen_launch.log
+
+# Output build external_reader (exe/obj/pdb non da tracciare)
+external_reader/x64/
+external_reader/external_reader/
+external_reader/*.vcxproj.user

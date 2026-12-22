@@ -1,0 +1,2 @@
+197476: public class BattleCharacterModel // TypeDefIndex: 4336
+-- total hits: 1
